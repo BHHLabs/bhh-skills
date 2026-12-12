@@ -7,6 +7,9 @@ Open-source AI agent skills and developer tools. Build smarter, automate workflo
 | Skill | Version | Purpose |
 | --- | --- | --- |
 | [BHH Skill Doctor](skills/bhh-skill-doctor/) | 0.1.0 | Read-only static audit of agent skills |
+| [BHH Image Creator](skills/bhh-image-creator/) | alpha | Image production and sprite export |
+| [BHH Video Creator](skills/bhh-video-creator/) | alpha | Video production and local media QA |
+| [BHH Creative Director](skills/bhh-creative-director/) | alpha | Scene planning, budget and artifact checks |
 
 [![Skill Doctor CI](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml/badge.svg)](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml)
 
@@ -111,3 +114,9 @@ The scanner does not execute target scripts or send target contents to a network
 Bộ quét không thực thi mã của Skill đích và không gửi nội dung đích qua mạng. Cảnh báo có thể sai hoặc bỏ sót nguy cơ; cần kiểm tra thủ công. Không đăng token hoặc mật khẩu thật trong báo cáo lỗi.
 
 See [detailed skill documentation](skills/bhh-skill-doctor/README.md).
+
+## Creative Studio Alpha
+
+Copy each complete creative skill folder into your agent's supported skill directory. Python 3.10+; image scripts need Pillow, video scripts need FFmpeg/ffprobe. Director: `python -m unittest discover -s skills/bhh-creative-director/scripts -v`. External generation requires actual tool access; no bundled provider API adapters. Shotcraft is an optional upstream dependency, not a bundled fork. Runtime integrations remain unverified.
+
+Tiếng Việt: Sao chép từng thư mục skill đầy đủ vào AI Agent tương thích. Các script xử lý media chạy cục bộ; API tạo ảnh/video và Shotcraft chưa được kiểm thử tích hợp.
