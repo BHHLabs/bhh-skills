@@ -72,6 +72,38 @@ Lệnh mẫu cho AI: "Dùng bhh-skill-doctor kiểm tra thư mục Skill này. C
 
 Mã thoát: 0 = không phát hiện vấn đề; 1 = cảnh báo; 2 = lỗi. Nếu Python không tìm thấy yaml, cài PyYAML vào đúng môi trường Python đang sử dụng. Nếu không tìm thấy SKILL.md, kiểm tra lại đường dẫn thư mục và tên file.
 
+## Extended AI ecosystem / Mo rong he sinh thai AI
+
+Copy the complete `bhh-skill-doctor` folder into the destination below (exclude .venv and __pycache__). These locations are documented by the respective projects, not live compatibility certifications.
+
+| Additional agent | Destination | Documentation |
+| --- | --- | --- |
+| GitHub Copilot (VS Code) | `.github/skills/` | [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) |
+| Google Antigravity App / CLI / IDE | `.agents/skills/` | [Antigravity](https://antigravity.google/docs/skills/) |
+| Amp | `.agents/skills/` | [Amp](https://ampcode.com/docs/customize/skills) |
+| Cursor | `~/.cursor/skills/` | [Cline's interoperability guide](https://github.com/cline/skills) |
+| Cline | `~/.cline/skills/` | [Cline skills](https://github.com/cline/skills) |
+| Pi | `~/.pi/agent/skills/` | [Interoperability guide](https://github.com/cline/skills) |
+| Roo Code | `.roo/skills/` | [Roo](https://roocodeinc.github.io/Roo-Code/features/skills/) |
+| Kilo Code | `.kilo/skills/` | [Kilo](https://github.com/Kilo-Org/kilocode/blob/main/packages/kilo-docs/pages/customize/skills.md) |
+| Qwen Code | `.qwen/skills/` | [Qwen](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| TRAE | `.trae/skills/` | [Community guide; verify your version](https://github.com/trae-community/trae-skills) |
+
+Paths without ~ are relative to your target project. A shared .agents/skills/ installation can serve several compatible agents; avoid duplicate copies.
+
+### Universal fallback / Cach dung cho AI khac
+
+For DeepSeek, Grok, Mistral Le Chat, Perplexity, Windsurf, or any assistant whose native skill support has not been verified here, use the standalone Python scanner described above. Provide the assistant with SKILL.md and the redacted JSON findings, then request a manual review. If the assistant cannot execute Python, run the scanner yourself. This does not install a native skill or prove agent compatibility. Never upload confidential target files or secrets.
+
+### Verify each integration / Kiem tra tich hop
+
+1. Open the target project, reload the agent and confirm skill discovery.
+2. Ask it to use bhh-skill-doctor to inspect a disposable test skill with a missing local reference.
+3. Confirm the agent actually invokes the trusted doctor.py and reports missing-reference, without executing target code.
+4. Record agent version, OS, exit code and redacted output. If discovery or execution fails, mark the integration unverified.
+
+All new agent integrations remain runtime-unverified. The existing six successful Python CI jobs are evidence of scanner portability only.
+
 ## Security and limitations / Bảo mật và giới hạn
 
 The scanner does not execute target scripts or send target contents to a network service. Its checks are heuristic and limited; a clean result is not a security guarantee. Review untrusted skills manually before installation. Do not share real secrets in issue reports.
