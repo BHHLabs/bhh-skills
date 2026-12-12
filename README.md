@@ -10,6 +10,7 @@ Open-source AI agent skills and developer tools. Build smarter, automate workflo
 | [BHH Image Creator](skills/bhh-image-creator/) | alpha | Image production and sprite export |
 | [BHH Video Creator](skills/bhh-video-creator/) | alpha | Video production and local media QA |
 | [BHH Creative Director](skills/bhh-creative-director/) | alpha | Scene planning, budget and artifact checks |
+| [BHH Context Optimizer](skills/bhh-context-optimizer/) | 0.1.0 | Context deduplication and agent checkpoints |
 
 [![Skill Doctor CI](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml/badge.svg)](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml)
 
