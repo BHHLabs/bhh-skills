@@ -1,0 +1,2 @@
+# Shot manifest template
+Use a JSON object with project, aspect_ratio, target_duration_seconds, language, budget_limit, currency and shots. Each shot contains id, seconds, subject_reference, action, camera, lighting, entry_state, exit_state, dialogue, audio, provider, job_id, status, artifact, cost and qa_notes. Unknown values remain null. Sum planned seconds; compare with actual duration after assembly. Preserve a consistent reference bible across shots. Never claim planned duration is actual duration.
