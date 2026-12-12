@@ -1,0 +1,5 @@
+interface:
+  display_name: BHH Video Creator
+  short_description: Generate, assemble and verify AI videos
+policy:
+  allow_implicit_invocation: true
