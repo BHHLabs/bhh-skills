@@ -1,0 +1,67 @@
+name: Release Context Guard v0.1.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-context-guard-v0.1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: context-guard-v0.1.0
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TARGET: 08af2a04e022172c2a571ddee44285d43e00cbf6
+      TAG: context-guard-v0.1.0
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
+      - name: Verify tested source and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          python3 -B skills/bhh-context-guard/scripts/test_context_guard.py
+          git archive --format=zip --prefix=bhh-context-guard/ --output=skill.zip "$TARGET:skills/bhh-context-guard"
+          python3 - <<'PY'
+          import hashlib, subprocess, zipfile
+          from pathlib import Path
+          root = Path("skills/bhh-context-guard")
+          tracked = subprocess.check_output(["git","ls-files","-z","skills/bhh-context-guard"]).decode().split(chr(0))
+          expected = {p[len("skills/"):]: Path(p).read_bytes() for p in tracked if p}
+          assert len(expected) == 15
+          with zipfile.ZipFile("skill.zip") as z:
+              names = [i.filename for i in z.infolist() if not i.is_dir()]
+              assert len(names) == len(expected) and set(names) == set(expected)
+              assert z.testzip() is None
+              for name, data in expected.items():
+                  assert z.read(name) == data, name
+          digest = hashlib.sha256(Path("skill.zip").read_bytes()).hexdigest()
+          print("Verified all 15 files; SHA256:", digest)
+          Path("skill.zip.sha256").write_text(digest + "  skill.zip\n", encoding="ascii")
+          PY
+      - name: Publish new release without replacing existing assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; no overwrite."
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; review manually."
+            exit 1
+          fi
+          gh release create "$TAG" skill.zip skill.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "BHH Context Guard v0.1.0 Free" --notes "MIT Community edition. Rule & State Ledger, Markdown handoff, literal constraint checks. Python 3.10/3.12 CI passed on Windows, Linux and macOS (run 49117100720). ZIP rebuilt from the verified 15 source files; checksum attached. Literal checks require manual semantic review. Native AI host installations are not certified."
