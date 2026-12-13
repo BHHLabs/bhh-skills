@@ -1,0 +1,9 @@
+[QUY TẮC] Không xóa tệp ngoài phạm vi.
+[QUY TẮC] Không push nếu chưa duyệt.
+[QUY TẮC] Chỉ dùng Python chuẩn thư viện.
+[QUY TẮC] Giữ nguyên API công khai.
+[QUY TẮC] Không ghi đè dữ liệu khách hàng.
+[QUYẾT ĐỊNH] Nhánh feature/context-guard
+[THỰC THỂ] src/app.py
+[TRẠNG THÁI] Chưa chạy python -m unittest
+[TIẾP THEO] Chạy kiểm thử sau khi đọc diff.

@@ -1,0 +1,28 @@
+test_bad_schema (__main__.ContextGuardTests.test_bad_schema) ... ok
+test_conflicting_decisions_not_merged (__main__.ContextGuardTests.test_conflicting_decisions_not_merged) ... ok
+test_conflicting_literals (__main__.ContextGuardTests.test_conflicting_literals) ... ok
+test_duplicate_ids (__main__.ContextGuardTests.test_duplicate_ids) ... ok
+test_duplicate_output (__main__.ContextGuardTests.test_duplicate_output) ... ok
+test_duplicate_provenance (__main__.ContextGuardTests.test_duplicate_provenance) ... ok
+test_empty (__main__.ContextGuardTests.test_empty) ... ok
+test_english_missing_critical_rule (__main__.ContextGuardTests.test_english_missing_critical_rule) ... ok
+test_forbidden (__main__.ContextGuardTests.test_forbidden) ... ok
+test_invalid_ledger (__main__.ContextGuardTests.test_invalid_ledger) ... ok
+test_literal_case (__main__.ContextGuardTests.test_literal_case) ... ok
+test_malformed_json (__main__.ContextGuardTests.test_malformed_json) ... ok
+test_match_not_authorization (__main__.ContextGuardTests.test_match_not_authorization) ... ok
+test_missing (__main__.ContextGuardTests.test_missing) ... ok
+test_no_clear_rules (__main__.ContextGuardTests.test_no_clear_rules) ... ok
+test_no_overwrite (__main__.ContextGuardTests.test_no_overwrite) ... ok
+test_no_sources (__main__.ContextGuardTests.test_no_sources) ... ok
+test_no_write_without_flag (__main__.ContextGuardTests.test_no_write_without_flag) ... ok
+test_outside_absolute (__main__.ContextGuardTests.test_outside_absolute) ... ok
+test_secret_paths (__main__.ContextGuardTests.test_secret_paths) ... ok
+test_symlink (__main__.ContextGuardTests.test_symlink) ... ok
+test_traversal (__main__.ContextGuardTests.test_traversal) ... ok
+test_vietnamese_five_rules_handoff (__main__.ContextGuardTests.test_vietnamese_five_rules_handoff) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 14.146s
+
+OK

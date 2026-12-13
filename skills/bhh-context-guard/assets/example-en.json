@@ -1,0 +1,1 @@
+{"entries":[{"kind":"rule","text":"Do not deploy without explicit approval.","must_include":["Do not deploy without explicit approval."]},{"kind":"entity","text":"feature/context-guard"},{"kind":"state","text":"Tests not run"}]}

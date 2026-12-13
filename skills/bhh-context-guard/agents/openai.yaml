@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Context Guard"
+  short_description: "Preserve rules and hand off session context"
+  default_prompt: "Use $bhh-context-guard to preserve the explicit rules and current state of my session before handoff."
