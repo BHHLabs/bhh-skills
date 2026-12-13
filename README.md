@@ -18,13 +18,13 @@ Open-source AI agent skills and developer tools. Build smarter, automate workflo
 
 **[Full installation guide / Hướng dẫn Anh–Việt](docs/multi-agent-install.md)**
 
-Host-specific manifests and repository marketplaces use the same 16 skill folders. Native installations have not been independently tested here; these are documented installation routes, not official marketplace listings. / Manifest dùng chung 16 thư mục skill. Chưa xác minh cài đặt trực tiếp từng Agent, không phải listing chính thức.
+Host-specific manifests and repository marketplaces use the same 17 skill folders. Native installations have not been independently tested here; these are documented installation routes, not official marketplace listings. / Manifest dùng chung 17 thư mục skill. Chưa xác minh cài đặt trực tiếp từng Agent, không phải listing chính thức.
 
 ## Community expansion v1.0.0 — Free / Miễn phí
 
 Three new standalone bilingual skills, licensed under the existing MIT license. / Ba skill song ngữ độc lập, miễn phí theo giấy phép MIT hiện có.
 
-[See all 16 skills / Xem toàn bộ 16 skill](#all-16-community-skills--danh-mục-16-skill-miễn-phí).
+[See all 17 skills / Xem toàn bộ 17 skill](#all-17-community-skills--danh-mục-17-skill-miễn-phí).
 
 [Quick start / Hướng dẫn](docs/community-expansion.md) · [CI / Kiểm thử](https://github.com/BHHLabs/bhh-skills/actions/workflows/community-expansion.yml)
 
@@ -45,7 +45,7 @@ Bộ 8 skill mới bằng tiếng Việt cho điều phối Agent, kết nối c
 Có công cụ Python chạy cục bộ để lưu bộ nhớ, tìm tài liệu và cài bộ skill. Đây là bộ quy trình và tài nguyên cho AI sử dụng; khả năng truy cập công cụ, mô hình và chạy nền phụ thuộc môi trường thực tế.
 
 
-## All 16 Community skills / Danh mục 16 skill miễn phí
+## All 17 Community skills / Danh mục 17 skill miễn phí
 
 [Development / Lập trình](#development--lập-trình) · [Agents & automation / Agent và tự động hóa](#agents--automation--agent-và-tự-động-hóa) · [Knowledge & chatbot / Tri thức và chatbot](#knowledge--chatbot--tri-thức-và-chatbot) · [Creative / Sáng tạo](#creative--sáng-tạo)
 
@@ -77,6 +77,7 @@ All entries below link to existing public SKILL.md files. The catalog is bilingu
 | [BHH Memory Manager](skills/bhh-memory-manager/SKILL.md) | 1.0.0 | Local SQLite memory with provenance and versions | Bộ nhớ SQLite có nguồn gốc và phiên bản |
 | [BHH Knowledge Grounding](skills/bhh-knowledge-grounding/SKILL.md) | 1.0.0 | Source-grounded answers and local keyword search | Trả lời có nguồn và tìm kiếm từ khóa cục bộ |
 | [BHH Context Optimizer](skills/bhh-context-optimizer/SKILL.md) | 0.1.0 | Context deduplication and agent checkpoints | Giảm trùng lặp ngữ cảnh và lưu mốc công việc |
+| [BHH Context Guard](skills/bhh-context-guard/SKILL.md) | 0.1.0 | Rule and state ledgers, handoff and literal constraint checks | Bảo toàn quy tắc, trạng thái, bàn giao và kiểm tra ràng buộc nguyên văn |
 
 ### Creative / Sáng tạo
 

@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 16,
+  "count": 17,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -134,6 +134,17 @@
         "vi": "Giảm trùng lặp ngữ cảnh và lưu mốc công việc"
       },
       "entrypoint": "skills/bhh-context-optimizer/SKILL.md"
+    },
+    {
+      "id": "bhh-context-guard",
+      "name": "BHH Context Guard",
+      "version": "0.1.0",
+      "category": "Knowledge & chatbot / Tri thức và chatbot",
+      "description": {
+        "en": "Rule and state ledgers, handoff and literal constraint checks",
+        "vi": "Bảo toàn quy tắc, trạng thái, bàn giao và kiểm tra ràng buộc nguyên văn"
+      },
+      "entrypoint": "skills/bhh-context-guard/SKILL.md"
     },
     {
       "id": "bhh-creative-brief",
