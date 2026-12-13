@@ -1,0 +1,183 @@
+{
+  "edition": "community",
+  "license": "MIT",
+  "count": 16,
+  "skills": [
+    {
+      "id": "bhh-developer-workflow",
+      "name": "BHH Developer Workflow",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Change plans, code review and test evidence",
+        "vi": "Lập kế hoạch sửa code, kiểm duyệt và kiểm thử"
+      },
+      "entrypoint": "skills/bhh-developer-workflow/SKILL.md"
+    },
+    {
+      "id": "bhh-agent-debugger",
+      "name": "BHH Agent Debugger",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Reproduce, diagnose, fix and verify agent defects",
+        "vi": "Tái hiện, chẩn đoán, sửa lỗi và kiểm tra hồi quy"
+      },
+      "entrypoint": "skills/bhh-agent-debugger/SKILL.md"
+    },
+    {
+      "id": "bhh-skill-doctor",
+      "name": "BHH Skill Doctor",
+      "version": "0.1.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Read-only static audit of agent skills",
+        "vi": "Rà soát tĩnh cấu trúc và rủi ro skill"
+      },
+      "entrypoint": "skills/bhh-skill-doctor/SKILL.md"
+    },
+    {
+      "id": "bhh-local-deployer",
+      "name": "BHH Local Deployer",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Local setup, start/stop and recovery runbooks",
+        "vi": "Cài đặt, chạy/dừng và khôi phục cục bộ"
+      },
+      "entrypoint": "skills/bhh-local-deployer/SKILL.md"
+    },
+    {
+      "id": "bhh-automation-planner",
+      "name": "BHH Automation Planner",
+      "version": "1.0.0",
+      "category": "Agents & automation / Agent và tự động hóa",
+      "description": {
+        "en": "Workflow dependency, budget and approval checks",
+        "vi": "Kiểm tra phụ thuộc, ngân sách và phê duyệt"
+      },
+      "entrypoint": "skills/bhh-automation-planner/SKILL.md"
+    },
+    {
+      "id": "bhh-agent-orchestrator",
+      "name": "BHH Agent Orchestrator",
+      "version": "1.0.0",
+      "category": "Agents & automation / Agent và tự động hóa",
+      "description": {
+        "en": "Task planning, delegation and verified completion",
+        "vi": "Điều phối nhiệm vụ và xác minh hoàn thành"
+      },
+      "entrypoint": "skills/bhh-agent-orchestrator/SKILL.md"
+    },
+    {
+      "id": "bhh-tool-integrator",
+      "name": "BHH Tool Integrator",
+      "version": "1.0.0",
+      "category": "Agents & automation / Agent và tự động hóa",
+      "description": {
+        "en": "API/MCP/CLI integration and write reconciliation",
+        "vi": "Tích hợp API/MCP/CLI và đối soát thao tác ghi"
+      },
+      "entrypoint": "skills/bhh-tool-integrator/SKILL.md"
+    },
+    {
+      "id": "bhh-agent-evaluator",
+      "name": "BHH Agent Evaluator",
+      "version": "1.0.0",
+      "category": "Agents & automation / Agent và tự động hóa",
+      "description": {
+        "en": "Behavioral evaluation and evidence rubric",
+        "vi": "Đánh giá hành vi, tiêu chí và bằng chứng"
+      },
+      "entrypoint": "skills/bhh-agent-evaluator/SKILL.md"
+    },
+    {
+      "id": "bhh-chatbot-designer",
+      "name": "BHH Chatbot Designer",
+      "version": "1.0.0",
+      "category": "Knowledge & chatbot / Tri thức và chatbot",
+      "description": {
+        "en": "Vietnamese chatbot design and conversation flows",
+        "vi": "Thiết kế chatbot tiếng Việt và luồng hội thoại"
+      },
+      "entrypoint": "skills/bhh-chatbot-designer/SKILL.md"
+    },
+    {
+      "id": "bhh-memory-manager",
+      "name": "BHH Memory Manager",
+      "version": "1.0.0",
+      "category": "Knowledge & chatbot / Tri thức và chatbot",
+      "description": {
+        "en": "Local SQLite memory with provenance and versions",
+        "vi": "Bộ nhớ SQLite có nguồn gốc và phiên bản"
+      },
+      "entrypoint": "skills/bhh-memory-manager/SKILL.md"
+    },
+    {
+      "id": "bhh-knowledge-grounding",
+      "name": "BHH Knowledge Grounding",
+      "version": "1.0.0",
+      "category": "Knowledge & chatbot / Tri thức và chatbot",
+      "description": {
+        "en": "Source-grounded answers and local keyword search",
+        "vi": "Trả lời có nguồn và tìm kiếm từ khóa cục bộ"
+      },
+      "entrypoint": "skills/bhh-knowledge-grounding/SKILL.md"
+    },
+    {
+      "id": "bhh-context-optimizer",
+      "name": "BHH Context Optimizer",
+      "version": "0.1.0",
+      "category": "Knowledge & chatbot / Tri thức và chatbot",
+      "description": {
+        "en": "Context deduplication and agent checkpoints",
+        "vi": "Giảm trùng lặp ngữ cảnh và lưu mốc công việc"
+      },
+      "entrypoint": "skills/bhh-context-optimizer/SKILL.md"
+    },
+    {
+      "id": "bhh-creative-brief",
+      "name": "BHH Creative Brief",
+      "version": "1.0.0",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Shot timelines, captions and declared rights",
+        "vi": "Phân cảnh, caption và trạng thái quyền sử dụng"
+      },
+      "entrypoint": "skills/bhh-creative-brief/SKILL.md"
+    },
+    {
+      "id": "bhh-creative-director",
+      "name": "BHH Creative Director",
+      "version": "alpha",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Scene planning, budget and artifact checks",
+        "vi": "Điều phối sản xuất sáng tạo, ngân sách, kiểm tra đầu ra"
+      },
+      "entrypoint": "skills/bhh-creative-director/SKILL.md"
+    },
+    {
+      "id": "bhh-image-creator",
+      "name": "BHH Image Creator",
+      "version": "alpha",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Image production and sprite export",
+        "vi": "Tạo ảnh và xuất tài nguyên sprite"
+      },
+      "entrypoint": "skills/bhh-image-creator/SKILL.md"
+    },
+    {
+      "id": "bhh-video-creator",
+      "name": "BHH Video Creator",
+      "version": "alpha",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Video production and local media QA",
+        "vi": "Sản xuất video và kiểm tra media cục bộ"
+      },
+      "entrypoint": "skills/bhh-video-creator/SKILL.md"
+    }
+  ]
+}

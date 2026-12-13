@@ -6,11 +6,7 @@ Open-source AI agent skills and developer tools. Build smarter, automate workflo
 
 Three new standalone bilingual skills, licensed under the existing MIT license. / Ba skill song ngữ độc lập, miễn phí theo giấy phép MIT hiện có.
 
-| Skill | English | Tiếng Việt |
-| --- | --- | --- |
-| [Developer Workflow](skills/bhh-developer-workflow/) | Change plans, code review and test evidence | Kế hoạch sửa code, kiểm thử, bàn giao |
-| [Automation Planner](skills/bhh-automation-planner/) | Workflow dependencies, budget and approval checks | Phụ thuộc, ngân sách, phê duyệt |
-| [Creative Brief](skills/bhh-creative-brief/) | Shot timelines, captions and declared rights | Phân cảnh, caption, trạng thái quyền sử dụng |
+[See all 16 skills / Xem toàn bộ 16 skill](#all-16-community-skills--danh-mục-16-skill-miễn-phí).
 
 [Quick start / Hướng dẫn](docs/community-expansion.md) · [CI / Kiểm thử](https://github.com/BHHLabs/bhh-skills/actions/workflows/community-expansion.yml)
 
@@ -31,23 +27,53 @@ Bộ 8 skill mới bằng tiếng Việt cho điều phối Agent, kết nối c
 Có công cụ Python chạy cục bộ để lưu bộ nhớ, tìm tài liệu và cài bộ skill. Đây là bộ quy trình và tài nguyên cho AI sử dụng; khả năng truy cập công cụ, mô hình và chạy nền phụ thuộc môi trường thực tế.
 
 
-## Available skills
+## All 16 Community skills / Danh mục 16 skill miễn phí
 
-| Skill | Version | Purpose |
-| --- | --- | --- |
-| [BHH Skill Doctor](skills/bhh-skill-doctor/) | 0.1.0 | Read-only static audit of agent skills |
-| [BHH Image Creator](skills/bhh-image-creator/) | alpha | Image production and sprite export |
-| [BHH Video Creator](skills/bhh-video-creator/) | alpha | Video production and local media QA |
-| [BHH Creative Director](skills/bhh-creative-director/) | alpha | Scene planning, budget and artifact checks |
-| [BHH Context Optimizer](skills/bhh-context-optimizer/) | 0.1.0 | Context deduplication and agent checkpoints |
-| [BHH Agent Orchestrator](skills/bhh-agent-orchestrator/) | 1.0.0 | Task planning, delegation and verified completion |
-| [BHH Tool Integrator](skills/bhh-tool-integrator/) | 1.0.0 | API/MCP/CLI integration and write reconciliation |
-| [BHH Memory Manager](skills/bhh-memory-manager/) | 1.0.0 | Local SQLite memory with provenance and versions |
-| [BHH Knowledge Grounding](skills/bhh-knowledge-grounding/) | 1.0.0 | Source-grounded answers and local keyword search |
-| [BHH Chatbot Designer](skills/bhh-chatbot-designer/) | 1.0.0 | Vietnamese chatbot design and conversation flows |
-| [BHH Agent Debugger](skills/bhh-agent-debugger/) | 1.0.0 | Reproduce, diagnose, fix and verify agent defects |
-| [BHH Agent Evaluator](skills/bhh-agent-evaluator/) | 1.0.0 | Behavioral cases, evidence and evaluation rubric |
-| [BHH Local Deployer](skills/bhh-local-deployer/) | 1.0.0 | Local setup, start/stop and recovery runbooks |
+[Development / Lập trình](#development--lập-trình) · [Agents & automation / Agent và tự động hóa](#agents--automation--agent-và-tự-động-hóa) · [Knowledge & chatbot / Tri thức và chatbot](#knowledge--chatbot--tri-thức-và-chatbot) · [Creative / Sáng tạo](#creative--sáng-tạo)
+
+All entries below link to existing public SKILL.md files. The catalog is bilingual; individual legacy skills may have instructions in one language. Alpha denotes early-stage components, not a production guarantee. / Mọi mục bên dưới đều trỏ đến SKILL.md công khai hiện có. Danh mục song ngữ; một số skill cũ có hướng dẫn nội bộ bằng một ngôn ngữ. Alpha là giai đoạn thử nghiệm, không phải chứng nhận production.
+
+### Development / Lập trình
+
+| Skill | Version | English | Tiếng Việt |
+| --- | --- | --- | --- |
+| [BHH Developer Workflow](skills/bhh-developer-workflow/SKILL.md) | 1.0.0 | Change plans, code review and test evidence | Lập kế hoạch sửa code, kiểm duyệt và kiểm thử |
+| [BHH Agent Debugger](skills/bhh-agent-debugger/SKILL.md) | 1.0.0 | Reproduce, diagnose, fix and verify agent defects | Tái hiện, chẩn đoán, sửa lỗi và kiểm tra hồi quy |
+| [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.1.0 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
+| [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.0 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
+
+### Agents & automation / Agent và tự động hóa
+
+| Skill | Version | English | Tiếng Việt |
+| --- | --- | --- | --- |
+| [BHH Automation Planner](skills/bhh-automation-planner/SKILL.md) | 1.0.0 | Workflow dependency, budget and approval checks | Kiểm tra phụ thuộc, ngân sách và phê duyệt |
+| [BHH Agent Orchestrator](skills/bhh-agent-orchestrator/SKILL.md) | 1.0.0 | Task planning, delegation and verified completion | Điều phối nhiệm vụ và xác minh hoàn thành |
+| [BHH Tool Integrator](skills/bhh-tool-integrator/SKILL.md) | 1.0.0 | API/MCP/CLI integration and write reconciliation | Tích hợp API/MCP/CLI và đối soát thao tác ghi |
+| [BHH Agent Evaluator](skills/bhh-agent-evaluator/SKILL.md) | 1.0.0 | Behavioral evaluation and evidence rubric | Đánh giá hành vi, tiêu chí và bằng chứng |
+
+### Knowledge & chatbot / Tri thức và chatbot
+
+| Skill | Version | English | Tiếng Việt |
+| --- | --- | --- | --- |
+| [BHH Chatbot Designer](skills/bhh-chatbot-designer/SKILL.md) | 1.0.0 | Vietnamese chatbot design and conversation flows | Thiết kế chatbot tiếng Việt và luồng hội thoại |
+| [BHH Memory Manager](skills/bhh-memory-manager/SKILL.md) | 1.0.0 | Local SQLite memory with provenance and versions | Bộ nhớ SQLite có nguồn gốc và phiên bản |
+| [BHH Knowledge Grounding](skills/bhh-knowledge-grounding/SKILL.md) | 1.0.0 | Source-grounded answers and local keyword search | Trả lời có nguồn và tìm kiếm từ khóa cục bộ |
+| [BHH Context Optimizer](skills/bhh-context-optimizer/SKILL.md) | 0.1.0 | Context deduplication and agent checkpoints | Giảm trùng lặp ngữ cảnh và lưu mốc công việc |
+
+### Creative / Sáng tạo
+
+| Skill | Version | English | Tiếng Việt |
+| --- | --- | --- | --- |
+| [BHH Creative Brief](skills/bhh-creative-brief/SKILL.md) | 1.0.0 | Shot timelines, captions and declared rights | Phân cảnh, caption và trạng thái quyền sử dụng |
+| [BHH Creative Director](skills/bhh-creative-director/SKILL.md) | alpha | Scene planning, budget and artifact checks | Điều phối sản xuất sáng tạo, ngân sách, kiểm tra đầu ra |
+| [BHH Image Creator](skills/bhh-image-creator/SKILL.md) | alpha | Image production and sprite export | Tạo ảnh và xuất tài nguyên sprite |
+| [BHH Video Creator](skills/bhh-video-creator/SKILL.md) | alpha | Video production and local media QA | Sản xuất video và kiểm tra media cục bộ |
+
+[Download repository ZIP / Tải toàn bộ kho ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Browse folders / Xem thư mục](skills/) · [JSON catalog / Danh mục máy đọc](skills-catalog.json)
+
+Copy only the required complete skill folder to a compatible host. Check its dependencies and the host's permission settings. / Sao chép toàn bộ thư mục của skill cần dùng vào môi trường tương thích; kiểm tra thư viện và quyền truy cập. ZIP của cả kho không phải gói cài một skill.
+
+[Community expansion verification / Kiểm thử ba skill mới](https://github.com/BHHLabs/bhh-skills/actions/runs/49111624691): Windows Server 2022, Ubuntu 24.04 and macOS 15 — passed with Python 3.12. This does not certify every host or legacy skill. / Ba môi trường đã đạt kiểm thử cho ba skill mới, không phải chứng nhận mọi AI Agent hoặc toàn bộ skill cũ.
 
 [![Skill Doctor CI](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml/badge.svg)](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml)
 
