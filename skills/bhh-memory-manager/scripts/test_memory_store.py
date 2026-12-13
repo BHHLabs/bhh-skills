@@ -1,5 +1,6 @@
 """Exercise persistence, isolation, conflicts, expiry and non-destructive errors."""
 from pathlib import Path
+from contextlib import closing
 import json
 import os
 import sqlite3
@@ -81,9 +82,12 @@ class MemoryStoreTests(unittest.TestCase):
         self.assertEqual(self.command("get", "--key", "runtime")["record"]["content"], "Bản tạo lại")
 
     def test_foreign_database_is_preserved(self):
-        with sqlite3.connect(self.db) as db:
-            db.execute("CREATE TABLE original(value TEXT)")
-            db.execute("INSERT INTO original VALUES ('untouched')")
+        # sqlite3.Connection.__exit__ commits but does not close the handle.
+        # Close it explicitly so TemporaryDirectory can remove it on Windows.
+        with closing(sqlite3.connect(self.db)) as db:
+            with db:
+                db.execute("CREATE TABLE original(value TEXT)")
+                db.execute("INSERT INTO original VALUES ('untouched')")
         before = self.db.read_bytes()
         self.put(ok=False)
         self.assertEqual(self.db.read_bytes(), before)
