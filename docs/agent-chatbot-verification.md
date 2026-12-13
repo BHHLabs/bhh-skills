@@ -17,6 +17,8 @@ Môi trường: Linux, Python 3.12.16. Các nhóm được chạy bằng unittes
 
 Đã sửa hai lỗi tìm thấy khi review trước phát hành: phiên bản bộ nhớ từng có thể tái dùng sau xóa rồi tạo lại; đầu ra tiếng Việt cần mã hóa UTF-8 rõ ràng khi bị chuyển hướng trên môi trường có encoding khác. Các ca hồi quy tương ứng nằm trong test_memory_store.py.
 
+Các lượt CI đầu phát hiện thêm hai giả định trong bộ kiểm thử trên Windows: context SQLite của fixture cần đóng handle rõ ràng trước khi xóa file tạm; ca nội dung injection cần đặt từ khóa cạnh đoạn đang kiểm tra để không phụ thuộc độ dài đường dẫn tạm của hệ điều hành. Đã sửa fixture, giữ nguyên các kiểm tra bảo toàn dữ liệu, giới hạn đoạn trích và không thực thi nội dung nguồn. Kết quả CI cuối cùng được hiển thị tại liên kết Actions phía trên.
+
 ## Hai lượt áp dụng bằng Agent độc lập
 
 Đầu vào chỉ gồm đường dẫn skill, yêu cầu và dữ liệu giả lập liên quan; không đưa đáp án mong đợi cho Agent.
