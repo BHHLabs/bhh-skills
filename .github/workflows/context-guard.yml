@@ -1,0 +1,32 @@
+name: Context Guard
+on:
+  push:
+    paths:
+      - 'skills/bhh-context-guard/**'
+      - '.github/workflows/context-guard.yml'
+  pull_request:
+    paths:
+      - 'skills/bhh-context-guard/**'
+      - '.github/workflows/context-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B skills/bhh-context-guard/scripts/test_context_guard.py
