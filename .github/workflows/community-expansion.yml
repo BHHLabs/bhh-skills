@@ -1,0 +1,38 @@
+name: Community expansion
+on:
+  push:
+    paths:
+      - 'skills/bhh-developer-workflow/**'
+      - 'skills/bhh-automation-planner/**'
+      - 'skills/bhh-creative-brief/**'
+      - '.github/workflows/community-expansion.yml'
+  pull_request:
+    paths:
+      - 'skills/bhh-developer-workflow/**'
+      - 'skills/bhh-automation-planner/**'
+      - 'skills/bhh-creative-brief/**'
+      - '.github/workflows/community-expansion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -B skills/bhh-developer-workflow/scripts/test_check.py
+      - run: python -B skills/bhh-automation-planner/scripts/test_check.py
+      - run: python -B skills/bhh-creative-brief/scripts/test_check.py
+      - run: python -B skills/bhh-developer-workflow/scripts/check.py skills/bhh-developer-workflow/assets/example.json
+      - run: python -B skills/bhh-automation-planner/scripts/check.py skills/bhh-automation-planner/assets/example.json
+      - run: python -B skills/bhh-creative-brief/scripts/check.py skills/bhh-creative-brief/assets/example.json

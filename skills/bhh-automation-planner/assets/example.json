@@ -1,0 +1,22 @@
+{
+  "currency": "VND",
+  "budget": 0,
+  "steps": [
+    {
+      "id": "read",
+      "depends_on": [],
+      "effect": "read",
+      "approval": false,
+      "cost": 0
+    },
+    {
+      "id": "draft",
+      "depends_on": [
+        "read"
+      ],
+      "effect": "read",
+      "approval": false,
+      "cost": 0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "files": [
+    "src/example.py"
+  ],
+  "acceptance": [
+    "Existing behavior remains intact"
+  ],
+  "checks": [
+    "python -m unittest"
+  ]
+}

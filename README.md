@@ -2,6 +2,26 @@
 Open-source AI agent skills and developer tools. Build smarter, automate workflows, and empower everyone. Born in Vietnam, built for the world. 🇻🇳
 
 
+## Community expansion v1.0.0 — Free / Miễn phí
+
+Three new standalone bilingual skills, licensed under the existing MIT license. / Ba skill song ngữ độc lập, miễn phí theo giấy phép MIT hiện có.
+
+| Skill | English | Tiếng Việt |
+| --- | --- | --- |
+| [Developer Workflow](skills/bhh-developer-workflow/) | Change plans, code review and test evidence | Kế hoạch sửa code, kiểm thử, bàn giao |
+| [Automation Planner](skills/bhh-automation-planner/) | Workflow dependencies, budget and approval checks | Phụ thuộc, ngân sách, phê duyệt |
+| [Creative Brief](skills/bhh-creative-brief/) | Shot timelines, captions and declared rights | Phân cảnh, caption, trạng thái quyền sử dụng |
+
+[Quick start / Hướng dẫn](docs/community-expansion.md) · [CI / Kiểm thử](https://github.com/BHHLabs/bhh-skills/actions/workflows/community-expansion.yml)
+
+## Donate / Ủng hộ tự nguyện
+
+If these free tools help you, consider supporting future development. Donations are optional and unlock no features. Verify the recipient in your banking app before transferring. / Nếu bộ công cụ hữu ích, bạn có thể ủng hộ để duy trì phát triển. Hoàn toàn tự nguyện, không khóa tính năng. Hãy kiểm tra tên người nhận trong ứng dụng ngân hàng trước khi chuyển.
+
+- Bank / Ngân hàng: **Techcombank**
+- Account number / Số tài khoản: **10106868888**
+- Suggested transfer note / Nội dung gợi ý: **BHH Skills Donate**
+
 ## BHH Agent & Chatbot Skills — v1.0.0
 
 Bộ 8 skill mới bằng tiếng Việt cho điều phối Agent, kết nối công cụ, quản lý bộ nhớ, chatbot theo tài liệu, thiết kế hội thoại, sửa lỗi, kiểm thử và vận hành cục bộ.

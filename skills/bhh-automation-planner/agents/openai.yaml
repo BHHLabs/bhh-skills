@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Automation Planner"
+  short_description: "Design bounded workflow automations with dependencies, cost "
+  default_prompt: "Use $bhh-automation-planner for my project."

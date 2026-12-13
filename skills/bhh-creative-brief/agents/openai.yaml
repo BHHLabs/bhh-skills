@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Creative Brief"
+  short_description: "Create production-ready bilingual creative briefs, shot time"
+  default_prompt: "Use $bhh-creative-brief for my project."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Developer Workflow"
+  short_description: "Plan, implement and review authorized software changes with "
+  default_prompt: "Use $bhh-developer-workflow for my project."
