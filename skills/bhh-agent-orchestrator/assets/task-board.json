@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "example_only": true,
+  "example_notice": "Dữ liệu giả lập để sao chép; không có công việc thật đã được thực hiện.",
+  "goal": "Tạo chatbot FAQ mẫu chạy cục bộ từ tài liệu do người dùng cung cấp",
+  "language": "vi",
+  "scope": {
+    "workspace": "demo-project/",
+    "allowed_actions": [
+      "read_project_files",
+      "write_project_files",
+      "run_local_checks"
+    ],
+    "excluded_actions": [
+      "publish_publicly",
+      "send_messages",
+      "purchase_services"
+    ]
+  },
+  "authorization": {
+    "source": "Yêu cầu giả lập của người dùng, cần thay khi bắt đầu tác vụ thật",
+    "must_recheck_against_current_request": true
+  },
+  "capabilities": [
+    {
+      "name": "filesystem",
+      "availability": "unverified",
+      "evidence": null
+    },
+    {
+      "name": "subagents",
+      "availability": "unverified",
+      "evidence": null
+    }
+  ],
+  "limits": {
+    "paid_services_allowed": false,
+    "max_attempts_per_step": 3,
+    "background_execution_confirmed": false
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Chuẩn bị tập FAQ từ tài liệu được cung cấp",
+      "owner": "coordinator",
+      "status": "queued",
+      "depends_on": [],
+      "inputs": [
+        "Tài liệu FAQ do người dùng cung cấp, chưa có trong ví dụ"
+      ],
+      "write_scope": [
+        "demo-project/knowledge/"
+      ],
+      "expected_outputs": [
+        "demo-project/knowledge/faq.json"
+      ],
+      "acceptance_criteria": [
+        "Mỗi câu trả lời có tham chiếu nguồn",
+        "Không tự tạo giá hoặc chính sách"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "next_action": "Kiểm tra tài liệu đầu vào thực tế"
+    },
+    {
+      "id": "T2",
+      "title": "Tạo chatbot cục bộ tối thiểu đọc bộ FAQ đã xác minh",
+      "owner": "coordinator",
+      "status": "queued",
+      "depends_on": [
+        "T1"
+      ],
+      "inputs": [
+        "demo-project/knowledge/faq.json"
+      ],
+      "write_scope": [
+        "demo-project/app/"
+      ],
+      "expected_outputs": [
+        "demo-project/app/"
+      ],
+      "acceptance_criteria": [
+        "Ứng dụng đọc đúng cấu trúc FAQ đã thống nhất",
+        "Câu ngoài phạm vi trả trạng thái thiếu nguồn",
+        "Có cách khởi chạy cục bộ theo môi trường đã kiểm tra"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "next_action": "Kiểm tra runtime và đầu ra của T1 trước khi triển khai"
+    },
+    {
+      "id": "T3",
+      "title": "Kiểm tra bot với các câu hỏi mẫu và câu ngoài phạm vi",
+      "owner": "coordinator",
+      "status": "queued",
+      "depends_on": [
+        "T2"
+      ],
+      "inputs": [
+        "demo-project/knowledge/faq.json",
+        "demo-project/app/"
+      ],
+      "write_scope": [
+        "demo-project/checks/"
+      ],
+      "expected_outputs": [
+        "demo-project/checks/results.json"
+      ],
+      "acceptance_criteria": [
+        "Các ca kiểm tra có kết quả quan sát được",
+        "Câu thiếu nguồn được xử lý rõ ràng"
+      ],
+      "evidence": [],
+      "blocker": null,
+      "next_action": "Chờ ứng dụng mẫu đã xác minh của T2"
+    }
+  ],
+  "overall_status": "queued",
+  "last_verified_at": null
+}

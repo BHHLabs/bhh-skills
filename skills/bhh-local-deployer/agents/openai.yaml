@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Local Deployer"
+  short_description: "Chạy Agent cục bộ trên Termux, Windows hoặc Linux"
+  default_prompt: "Hãy dùng $bhh-local-deployer để chuẩn bị cách chạy và dừng dự án trên thiết bị của tôi."

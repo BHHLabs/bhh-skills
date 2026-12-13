@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "example_only": true,
+  "example_notice": "Báo cáo giả lập về ghi trùng sau timeout; chưa điều tra hay sửa dự án thật.",
+  "title": "Có thể tạo hai ghi chú khi thao tác ghi timeout",
+  "status": "investigating",
+  "environment": {
+    "platform": "unverified",
+    "runtime_version": null,
+    "application_version": null,
+    "affected_component": "adapter tạo ghi chú giả lập"
+  },
+  "scope": {
+    "authorization_source": null,
+    "allowed_write_paths": [],
+    "live_external_mutations_allowed": false
+  },
+  "expected_behavior": "Một yêu cầu logic tạo tối đa một ghi chú, hoặc trả kết quả chưa xác định khi không thể đối soát",
+  "reported_behavior": "Ví dụ giả lập cho biết có thể tạo hai ghi chú khi retry",
+  "reproduction": {
+    "status": "not_run",
+    "steps": [
+      "Dùng mock có trạng thái ghi thành công rồi trả timeout ở lần đầu",
+      "Quan sát adapter xử lý lần gọi tiếp theo",
+      "Đếm tài nguyên và kiểm tra ID kết quả"
+    ],
+    "observed_result": null
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Adapter có thể tạo khóa mới khi thử lại cùng một hành động logic",
+      "status": "unconfirmed",
+      "discriminating_check": "So sánh khóa và payload của các lượt gọi trong mock",
+      "evidence": []
+    }
+  ],
+  "root_cause": {
+    "status": "unconfirmed",
+    "description": null,
+    "evidence": []
+  },
+  "changes": [],
+  "checks": [
+    {
+      "name": "Ghi thành công nhưng client nhận timeout",
+      "type": "stateful_mock",
+      "status": "not_run",
+      "expected": "Không tạo tài nguyên thứ hai; dùng kết quả đối soát hoặc trả unknown",
+      "observed": null,
+      "evidence": []
+    }
+  ],
+  "limitations": [
+    "Chưa có mã dự án hoặc tài liệu API thật",
+    "Mock không xác minh kết nối tới dịch vụ thật"
+  ],
+  "next_action": "Đọc mã adapter và hợp đồng API trong phạm vi được người dùng giao",
+  "last_verified_at": null
+}

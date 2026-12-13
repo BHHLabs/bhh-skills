@@ -1,0 +1,14 @@
+{
+  "example_only": true,
+  "project": "demo-chatbot",
+  "target": "termux",
+  "mode": "foreground",
+  "runtime": "python",
+  "entrypoint": null,
+  "bind_host": "127.0.0.1",
+  "port": 8080,
+  "data_dir": null,
+  "health_check": null,
+  "stop_method": "Ctrl+C after confirming foreground ownership",
+  "verification_status": "not_run"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Knowledge Grounding"
+  short_description: "Trả lời từ tài liệu và dẫn chứng kiểm tra được"
+  default_prompt: "Hãy dùng $bhh-knowledge-grounding để xây kho kiến thức cho chatbot từ tài liệu được cung cấp."

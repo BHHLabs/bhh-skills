@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "example_only": true,
+  "records": [
+    {
+      "id": "demo-faq-return",
+      "title": "Đổi trả trong dữ liệu giả lập",
+      "source": "example://sample-shop/faq#returns",
+      "section": "Đổi trả",
+      "version": "demo-1",
+      "content": "Đây là dữ liệu giả lập để thử tìm kiếm. Câu hỏi đổi trả phải được đối chiếu với chính sách đã công bố; mẫu này không cung cấp thời hạn hoặc mức hoàn tiền thật.",
+      "updated_at": "2026-12-13T09:00:00+07:00",
+      "access_scope": "public"
+    },
+    {
+      "id": "demo-faq-support",
+      "title": "Liên hệ hỗ trợ",
+      "source": "example://sample-shop/faq#support",
+      "version": "demo-1",
+      "content": "Dữ liệu giả lập: khi không đủ thông tin, bot chuẩn bị tóm tắt nhu cầu để người dùng chuyển cho người hỗ trợ. Chưa có kênh liên hệ thật trong mẫu này.",
+      "updated_at": "2026-12-13T09:00:00+07:00",
+      "access_scope": "public"
+    },
+    {
+      "id": "demo-internal-reconcile",
+      "title": "Đối soát nội bộ giả lập",
+      "source": "example://sample-shop/internal#reconciliation",
+      "version": "demo-1",
+      "content": "Dữ liệu nội bộ giả lập: đối soát trạng thái yêu cầu bằng mã yêu cầu trước khi thử lại thao tác ghi bị timeout.",
+      "updated_at": "2026-12-13T09:00:00+07:00",
+      "access_scope": "team:demo"
+    }
+  ]
+}

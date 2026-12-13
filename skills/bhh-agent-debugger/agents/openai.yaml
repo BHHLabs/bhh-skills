@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Agent Debugger"
+  short_description: "Tìm nguyên nhân và sửa lỗi Agent hoặc chatbot"
+  default_prompt: "Hãy dùng $bhh-agent-debugger để tái hiện và sửa lỗi Agent từ log đã che thông tin riêng."

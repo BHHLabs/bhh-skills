@@ -1,0 +1,13 @@
+{
+  "example_only": true,
+  "namespace": "demo",
+  "key": "project.runtime",
+  "kind": "decision",
+  "content": "Dùng Python cho bản mẫu cục bộ",
+  "source": "user:demo-request",
+  "source_revision": "example-session-1",
+  "confidence": "confirmed",
+  "version": 1,
+  "updated_at": "2030-01-01T00:00:00+00:00",
+  "expires_at": null
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Chatbot Designer"
+  short_description: "Thiết kế chatbot tiếng Việt và luồng hội thoại"
+  default_prompt: "Hãy dùng $bhh-chatbot-designer để thiết kế chatbot tiếng Việt phù hợp nhu cầu của tôi."

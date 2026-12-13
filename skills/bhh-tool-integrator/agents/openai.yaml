@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Tool Integrator"
+  short_description: "Kết nối công cụ và xử lý lỗi theo đúng quyền"
+  default_prompt: "Hãy dùng $bhh-tool-integrator để thiết kế kết nối công cụ từ API hoặc MCP đang có."

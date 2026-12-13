@@ -1,0 +1,2 @@
+# Development-only structural validation. Runtime helpers use the standard library.
+PyYAML==6.0.2

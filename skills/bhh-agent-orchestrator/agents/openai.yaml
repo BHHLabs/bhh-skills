@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Agent Orchestrator"
+  short_description: "Chia việc, phối hợp Agent và xác minh kết quả"
+  default_prompt: "Hãy dùng $bhh-agent-orchestrator để điều phối nhiệm vụ nhiều bước với bằng chứng hoàn thành."

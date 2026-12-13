@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "example_only": true,
+  "note": "Các action_id là tên hành động logic để thiết kế; không phải công cụ đã được đăng ký.",
+  "intents": [
+    {
+      "id": "product_information",
+      "examples": ["Sản phẩm này dùng để làm gì?", "Có loại phù hợp với nhu cầu của tôi không?"],
+      "required_slots": ["product_or_need"],
+      "source": "approved_product_catalog",
+      "action_id": "answer_from_catalog",
+      "transitions": {"missing_slot": "clarify", "source_missing": "handoff", "answer_found": "done"}
+    },
+    {
+      "id": "order_status",
+      "examples": ["Tôi muốn kiểm tra đơn", "Tôi nhập nhầm mã đơn rồi"],
+      "required_slots": ["order_reference"],
+      "source": "authorized_order_service",
+      "action_id": "lookup_authorized_order",
+      "transitions": {"missing_slot": "clarify", "tool_unavailable": "handoff", "ownership_not_verified": "clarify", "result_found": "done"}
+    },
+    {
+      "id": "policy_question",
+      "examples": ["Điều kiện đổi trả thế nào?"],
+      "required_slots": [],
+      "source": "approved_current_policy",
+      "action_id": "answer_from_policy",
+      "transitions": {"conflicting_sources": "handoff", "source_missing": "clarify", "answer_found": "done"}
+    },
+    {
+      "id": "human_support",
+      "examples": ["Cho tôi gặp người hỗ trợ"],
+      "required_slots": [],
+      "source": "approved_support_channel",
+      "action_id": "prepare_or_send_authorized_handoff",
+      "transitions": {"channel_missing": "clarify", "tool_unavailable": "answer", "delivery_confirmed": "done"}
+    }
+  ],
+  "global_transitions": {
+    "cancel": "done",
+    "correct_slot": "understand",
+    "change_topic": "understand",
+    "unresolved_after_two_clarifications": "handoff"
+  }
+}

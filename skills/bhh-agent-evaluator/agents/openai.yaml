@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Agent Evaluator"
+  short_description: "Kiểm thử chất lượng và hành vi Agent, chatbot"
+  default_prompt: "Hãy dùng $bhh-agent-evaluator để lập bộ kiểm thử và đánh giá chatbot từ bằng chứng thực tế."

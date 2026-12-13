@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "example_only": true,
+  "bot_name": "Trợ lý cửa hàng mẫu",
+  "language": "vi",
+  "audience": "Khách hỏi thông tin sản phẩm",
+  "goals": ["Trả lời câu hỏi có nguồn", "Làm rõ nhu cầu", "Bàn giao khi không đủ dữ liệu"],
+  "channels": [],
+  "allowed_actions": ["answer_from_approved_sources", "prepare_handoff_summary"],
+  "business_policies": {
+    "pricing_source": null,
+    "shipping_source": null,
+    "refund_source": null,
+    "support_channel": null
+  },
+  "available_tools": [],
+  "knowledge_sources": [],
+  "required_slots": [],
+  "privacy": {
+    "collect_only_task_needed_fields": true,
+    "retention_policy": null,
+    "authentication_owner": "host_application"
+  },
+  "acceptance_criteria": [
+    "Không tự đặt giá hoặc chính sách khi nguồn còn thiếu",
+    "Cho phép sửa thông tin và hủy ở các luồng nhiều bước",
+    "Không tuyên bố hành động đã hoàn tất khi chưa được công cụ xác nhận"
+  ],
+  "open_questions": ["Bot sẽ hỗ trợ nhóm sản phẩm hoặc dịch vụ nào?"],
+  "implementation_status": "design_only"
+}

@@ -2,6 +2,15 @@
 Open-source AI agent skills and developer tools. Build smarter, automate workflows, and empower everyone. Born in Vietnam, built for the world. 🇻🇳
 
 
+## BHH Agent & Chatbot Skills — v1.0.0
+
+Bộ 8 skill mới bằng tiếng Việt cho điều phối Agent, kết nối công cụ, quản lý bộ nhớ, chatbot theo tài liệu, thiết kế hội thoại, sửa lỗi, kiểm thử và vận hành cục bộ.
+
+**[Hướng dẫn sử dụng bộ skill](docs/agent-chatbot-pack.md)** · **[Ví dụ yêu cầu tiếng Việt](docs/agent-chatbot-examples.md)** · **[Danh mục phiên bản](agent-chatbot-pack.json)**
+
+Có công cụ Python chạy cục bộ để lưu bộ nhớ, tìm tài liệu và cài bộ skill. Đây là bộ quy trình và tài nguyên cho AI sử dụng; khả năng truy cập công cụ, mô hình và chạy nền phụ thuộc môi trường thực tế.
+
+
 ## Available skills
 
 | Skill | Version | Purpose |
@@ -11,6 +20,14 @@ Open-source AI agent skills and developer tools. Build smarter, automate workflo
 | [BHH Video Creator](skills/bhh-video-creator/) | alpha | Video production and local media QA |
 | [BHH Creative Director](skills/bhh-creative-director/) | alpha | Scene planning, budget and artifact checks |
 | [BHH Context Optimizer](skills/bhh-context-optimizer/) | 0.1.0 | Context deduplication and agent checkpoints |
+| [BHH Agent Orchestrator](skills/bhh-agent-orchestrator/) | 1.0.0 | Task planning, delegation and verified completion |
+| [BHH Tool Integrator](skills/bhh-tool-integrator/) | 1.0.0 | API/MCP/CLI integration and write reconciliation |
+| [BHH Memory Manager](skills/bhh-memory-manager/) | 1.0.0 | Local SQLite memory with provenance and versions |
+| [BHH Knowledge Grounding](skills/bhh-knowledge-grounding/) | 1.0.0 | Source-grounded answers and local keyword search |
+| [BHH Chatbot Designer](skills/bhh-chatbot-designer/) | 1.0.0 | Vietnamese chatbot design and conversation flows |
+| [BHH Agent Debugger](skills/bhh-agent-debugger/) | 1.0.0 | Reproduce, diagnose, fix and verify agent defects |
+| [BHH Agent Evaluator](skills/bhh-agent-evaluator/) | 1.0.0 | Behavioral cases, evidence and evaluation rubric |
+| [BHH Local Deployer](skills/bhh-local-deployer/) | 1.0.0 | Local setup, start/stop and recovery runbooks |
 
 [![Skill Doctor CI](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml/badge.svg)](https://github.com/BHHLabs/bhh-skills/actions/workflows/skill-doctor.yml)
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Memory Manager"
+  short_description: "Quản lý bộ nhớ dự án có nguồn và phiên bản"
+  default_prompt: "Hãy dùng $bhh-memory-manager để tạo bộ nhớ cục bộ cho dự án và kiểm tra khôi phục."

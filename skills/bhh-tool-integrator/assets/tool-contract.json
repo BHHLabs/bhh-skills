@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "example_only": true,
+  "example_notice": "Hợp đồng giả lập cho một adapter lưu ghi chú; không phải API có thật hoặc cấu hình đã kết nối.",
+  "name": "create_demo_note",
+  "transport": "unselected",
+  "provider_interface_version": null,
+  "documentation_source": null,
+  "interface_verified": false,
+  "endpoint": null,
+  "effect": {
+    "kind": "write",
+    "description": "Tạo một ghi chú tại kho dữ liệu được người dùng cho phép",
+    "authorized_target": null,
+    "authorization_source": null,
+    "sends_messages": false
+  },
+  "authentication": {
+    "method": "environment_variable_if_required",
+    "environment_variable_name": "BHH_DEMO_API_TOKEN",
+    "configured": false,
+    "log_secret_values": false
+  },
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "title",
+      "content"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "content": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 5000
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "status",
+      "resource_id",
+      "error_code"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "succeeded",
+          "failed",
+          "unknown"
+        ]
+      },
+      "resource_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "error_code": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "execution": {
+    "timeout_seconds": 15,
+    "total_deadline_seconds": 60,
+    "max_attempts_including_first": 3,
+    "retry_reads_with_backoff": true,
+    "retry_writes_without_reconciliation": false,
+    "respect_retry_after": true
+  },
+  "idempotency": {
+    "provider_support_verified": false,
+    "key_field_or_header": null,
+    "same_key_requires_same_payload": true,
+    "retention_seconds": null
+  },
+  "reconciliation": {
+    "read_operation": null,
+    "lookup_field": null,
+    "on_unresolved_result": "return_unknown_and_stop_mutating"
+  },
+  "logging": {
+    "allowed_fields": [
+      "operation_name",
+      "status",
+      "duration_ms",
+      "request_id"
+    ],
+    "redact_fields": [
+      "Authorization",
+      "Cookie",
+      "token",
+      "content"
+    ]
+  },
+  "verification": {
+    "mock_test_status": "not_run",
+    "live_test_status": "not_run",
+    "evidence": []
+  }
+}
