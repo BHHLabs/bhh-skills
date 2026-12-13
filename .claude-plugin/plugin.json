@@ -1,0 +1,11 @@
+{
+  "name": "bhh-skills-community",
+  "version": "1.0.0",
+  "description": "16 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog.",
+  "author": {
+    "name": "BHH Labs"
+  },
+  "homepage": "https://github.com/BHHLabs/bhh-skills",
+  "repository": "https://github.com/BHHLabs/bhh-skills",
+  "license": "MIT"
+}

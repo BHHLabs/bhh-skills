@@ -1,0 +1,12 @@
+{
+  "name": "bhh-skills-community",
+  "version": "1.0.0",
+  "description": "16 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "BHH Skills Community",
+    "shortDescription": "16 free AI agent skills",
+    "developerName": "BHH Labs",
+    "websiteURL": "https://github.com/BHHLabs/bhh-skills"
+  }
+}

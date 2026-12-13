@@ -2,6 +2,19 @@
 Open-source AI agent skills and developer tools. Build smarter, automate workflows, and empower everyone. Born in Vietnam, built for the world. 🇻🇳
 
 
+## Install as a plugin / Cài đặt plugin đa AI Agent
+
+**Antigravity · Claude Code · Codex · other Agent Skills hosts**
+
+- Antigravity: `agy plugin install https://github.com/BHHLabs/bhh-skills`
+- Claude Code: `/plugin marketplace add BHHLabs/bhh-skills` then `/plugin install bhh-skills-community@bhh-labs`
+- Codex: `codex plugin marketplace add BHHLabs/bhh-skills` then install from the BHH Labs source in the desktop Plugins Directory.
+- Other agents: `npx skills add BHHLabs/bhh-skills` (select supported agent and skills).
+
+**[Full installation guide / Hướng dẫn Anh–Việt](docs/multi-agent-install.md)**
+
+Host-specific manifests and repository marketplaces use the same 16 skill folders. Native installations have not been independently tested here; these are documented installation routes, not official marketplace listings. / Manifest dùng chung 16 thư mục skill. Chưa xác minh cài đặt trực tiếp từng Agent, không phải listing chính thức.
+
 ## Community expansion v1.0.0 — Free / Miễn phí
 
 Three new standalone bilingual skills, licensed under the existing MIT license. / Ba skill song ngữ độc lập, miễn phí theo giấy phép MIT hiện có.

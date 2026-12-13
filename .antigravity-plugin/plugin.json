@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "bhh-skills-community",
+  "version": "1.0.0",
+  "displayName": "BHH Skills Community",
+  "description": "16 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog.",
+  "author": {
+    "name": "BHH Labs",
+    "url": "https://github.com/BHHLabs"
+  },
+  "homepage": "https://github.com/BHHLabs/bhh-skills",
+  "repository": "https://github.com/BHHLabs/bhh-skills",
+  "license": "MIT"
+}

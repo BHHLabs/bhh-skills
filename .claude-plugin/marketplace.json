@@ -1,0 +1,18 @@
+{
+  "name": "bhh-labs",
+  "owner": {
+    "name": "BHH Labs"
+  },
+  "description": "16 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog.",
+  "plugins": [
+    {
+      "name": "bhh-skills-community",
+      "description": "16 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog.",
+      "source": {
+        "source": "github",
+        "repo": "BHHLabs/bhh-skills",
+        "ref": "main"
+      }
+    }
+  ]
+}
