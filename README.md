@@ -1,4 +1,9 @@
 # bhh-skills
+
+**[Website / Thư viện BHH Skills](https://bhhlabs.github.io/bhh-skills/)** · [Pages setup / Bật website](docs/website.md)
+
+The website is available after GitHub Pages is enabled for main /docs. / Website hoạt động sau khi bật GitHub Pages cho main /docs.
+
 Open-source AI agent skills and developer tools. Build smarter, automate workflows, and empower everyone. Born in Vietnam, built for the world. 🇻🇳
 
 
