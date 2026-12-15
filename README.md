@@ -57,7 +57,7 @@ All entries below link to existing public SKILL.md files. The catalog is bilingu
 | --- | --- | --- | --- |
 | [BHH Developer Workflow](skills/bhh-developer-workflow/SKILL.md) | 1.0.0 | Change plans, code review and test evidence | Lập kế hoạch sửa code, kiểm duyệt và kiểm thử |
 | [BHH Agent Debugger](skills/bhh-agent-debugger/SKILL.md) | 1.0.0 | Reproduce, diagnose, fix and verify agent defects | Tái hiện, chẩn đoán, sửa lỗi và kiểm tra hồi quy |
-| [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.1.0 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
+| [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.1.1 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
 | [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.0 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
 
 ### Agents & automation / Agent và tự động hóa

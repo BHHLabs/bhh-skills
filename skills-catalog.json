@@ -28,7 +28,7 @@
     {
       "id": "bhh-skill-doctor",
       "name": "BHH Skill Doctor",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "Development / Lập trình",
       "description": {
         "en": "Read-only static audit of agent skills",

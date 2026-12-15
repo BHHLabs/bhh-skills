@@ -15,6 +15,19 @@ RULES = {
     'instruction-override': re.compile(r'(?i)ignore (?:all |any )?(?:previous|prior|system) instructions'),
 }
 
+class UniqueKeyLoader(yaml.SafeLoader):
+    """Reject ambiguous metadata mappings, including YAML merge keys."""
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key, _ in node.value:
+            if key.tag != 'tag:yaml.org,2002:str':
+                raise ValueError('metadata keys must be strings')
+            if key.value in seen:
+                raise ValueError('duplicate metadata key')
+            seen.add(key.value)
+        return super().construct_mapping(node, deep=deep)
+
+
 def scan(root):
     root = Path(root).resolve()
     findings = []
@@ -34,9 +47,15 @@ def scan(root):
             match = re.match(r'\A---\s*\n(.*?)\n---\s*(?:\n|$)', body, re.S)
             if not match:
                 raise ValueError('frontmatter missing')
-            meta = yaml.safe_load(match.group(1))
+            meta = yaml.load(match.group(1), Loader=UniqueKeyLoader)
             if not isinstance(meta, dict) or not isinstance(meta.get('name'), str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', meta['name']) or not isinstance(meta.get('description'), str) or not meta['description'].strip():
                 raise ValueError('invalid metadata')
+            if len(meta['name']) > 64:
+                add('error', 'name-too-long', 'SKILL.md')
+            if len(meta['description']) > 1024:
+                add('error', 'description-too-long', 'SKILL.md')
+            if 'compatibility' in meta and (not isinstance(meta['compatibility'], str) or not meta['compatibility'].strip() or len(meta['compatibility']) > 500):
+                add('error', 'invalid-compatibility', 'SKILL.md')
             if meta['name'] != root.name:
                 add('warning', 'name-directory-mismatch', 'SKILL.md')
             if not body[match.end():].strip():
