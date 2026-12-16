@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH MCP Inspector"
+  short_description: "Inspect MCP tool contracts and drift offline"
+  default_prompt: "Review this redacted MCP tools/list snapshot without executing any tools."

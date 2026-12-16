@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 17,
+  "count": 18,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -35,6 +35,17 @@
         "vi": "Rà soát tĩnh cấu trúc và rủi ro skill"
       },
       "entrypoint": "skills/bhh-skill-doctor/SKILL.md"
+    },
+    {
+      "id": "bhh-mcp-inspector",
+      "name": "BHH MCP Inspector",
+      "version": "0.1.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Offline review of MCP tool schemas, risk hints and contract drift",
+        "vi": "Rà soát ngoại tuyến schema, gợi ý rủi ro và thay đổi hợp đồng MCP"
+      },
+      "entrypoint": "skills/bhh-mcp-inspector/SKILL.md"
     },
     {
       "id": "bhh-local-deployer",
