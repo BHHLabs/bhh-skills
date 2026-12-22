@@ -9,3 +9,5 @@ Nâng cấp tùy chọn: đối chiếu câu cũ qua nhiều lần ra đề, xu�
 **Gemini:** [Dùng skill ngay trong cuộc chat mới](../HUONG-DAN-GEMINI.md), không cần cài thêm.
 
 [Hướng dẫn cài và thử trên 6 nền tảng](../HUONG-DAN-CAI-SKILL.md)
+
+[Mới: thử BHH Soạn tài liệu và gửi góp ý](../bhh-soan-tai-lieu-preview/)
