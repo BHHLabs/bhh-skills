@@ -1,16 +1,12 @@
-# Dùng skill BHH trên Gemini
+# Cài skill BHH vào Gemini
 
-## Nhanh nhất: dùng ngay trong một cuộc trò chuyện
+## Tạo và lưu ngay từ chat (Gemini có mục Skills)
 
-1. Giải nén bộ Giáo viên hoặc Học sinh, rồi mở thư mục `CHAT`.
-2. Chọn **một** tệp, ví dụ `bhh-ra-de.txt`. Sao chép toàn bộ nội dung.
-3. Mở **cuộc trò chuyện mới** trong Gemini. Dán nội dung, rồi thêm việc cần làm ở cuối và gửi. Ví dụ: “Dùng nội dung trên làm kỹ năng cho cuộc trò chuyện này. Soạn đề 4 câu, tách đề và đáp án. Chỉ dùng tài liệu em gửi.”
-4. Với bộ Học sinh, có thể thử `bhh-gia-su.txt` rồi nhắn: “Hỏi em từng câu về bài này. Nếu em bí thì gợi ý, chưa đưa đáp án.”
+1. Mở Gemini và bắt đầu cuộc trò chuyện mới. Gửi: **Tạo một kỹ năng mới từ nội dung mình sắp gửi.**
+2. Mở đúng tệp `skills/<tên-skill>/SKILL.md` trong bộ đã giải nén. Sao chép nguyên tệp, từ dòng `---` mở đầu đến dòng cuối. Dán vào Gemini, kèm lời nhắn: **Tạo và lưu kỹ năng này vào mục Skills. Giữ nguyên quy tắc trong tệp.** Bấm **Gửi**.
+3. Khi Gemini báo đã tạo, mở **Menu → Tùy chỉnh (Customize) → Skills** và kiểm tra đúng tên, ví dụ `bhh-cham-va-phan-hoi`. Nếu chưa thấy, đừng coi là đã lưu. Có thể gộp hai tin thành một: “Tạo và lưu kỹ năng theo nội dung sau:” rồi dán nguyên tệp.
+4. Mở chat khác để thử và yêu cầu Gemini dùng đúng skill đã lưu. Cài skill không tự gửi bài thật; dùng bài mẫu không có thông tin cá nhân để thử.
 
-Không cần tải cả ZIP lên Gemini, không cần cài tiện ích. Cách này chỉ áp dụng trong cuộc trò chuyện đó. Muốn dùng ở cuộc chat mới khác, dán lại tệp hoặc lưu thành Gem.
+[Google xác nhận cách tạo từ chat và lưu vào Skills](https://support.google.com/gemini/answer/17094296). Nếu tài khoản hoặc trường chưa bật Skills, chỉ dán tệp `.txt` trong thư mục `CHAT` và giao việc trong chat đó; cách này không cài kỹ năng để dùng lại. Trên Gemini web có mục Skills, cũng có thể nhập trực tiếp tệp `SKILL.md` qua nút Upload nếu nút đó hiện.
 
-## Tùy chọn: lưu để dùng lại như một Gem
-
-Trên Gemini web, mở **Gems → New Gem** nếu tài khoản có mục này. Đặt tên, dán nội dung tệp vào **Instructions** và lưu. Mở Gem đó mỗi khi cần dùng. Đây là tùy chọn, không phải bước cần có để thử skill.
-
-[Tài liệu chính thức về Gemini Gems](https://support.google.com/gemini/answer/15146780)
+**Ví dụ chấm thử:** “Dùng kỹ năng bhh-cham-va-phan-hoi. Bài mẫu: ‘5% của 200 là 5’. Tiêu chí: 1 điểm cách tính, 1 điểm kết quả. Chỉ đề xuất điểm và góp ý.”
