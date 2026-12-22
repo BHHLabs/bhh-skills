@@ -7,3 +7,5 @@ Nâng cấp tùy chọn: đối chiếu câu cũ qua nhiều lần ra đề, xu�
 [Bản 0.1.0 và bộ Học sinh](../bhh-giao-duc-v0.1.0/) vẫn giữ nguyên. Đã kiểm tra cấu trúc 4 skill, CSV và nội dung ZIP; chưa thử hành vi mô hình trên từng ứng dụng.
 
 **Gemini:** [Dùng skill ngay trong cuộc chat mới](../HUONG-DAN-GEMINI.md), không cần cài thêm.
+
+[Hướng dẫn cài và thử trên 6 nền tảng](../HUONG-DAN-CAI-SKILL.md)
