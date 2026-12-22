@@ -11,3 +11,5 @@ Nâng cấp tùy chọn: đối chiếu câu cũ qua nhiều lần ra đề, xu�
 [Hướng dẫn cài và thử trên 6 nền tảng](../HUONG-DAN-CAI-SKILL.md)
 
 [Mới: thử BHH Soạn tài liệu và gửi góp ý](../bhh-soan-tai-lieu-preview/)
+
+[Bộ bổ trợ mới: BHH Lớp học thích ứng](../bhh-lop-hoc-thich-ung-v0.1.0/)
