@@ -10,3 +10,5 @@ Mở `HUONG-DAN.md` trong ZIP trước. Có hướng dẫn cho ChatGPT, Gemini, 
 Đã chạy kiểm tra cấu trúc SKILL.md và file ZIP. Chưa kiểm thử nhập và hành vi trên từng ứng dụng. Chương trình phổ thông yêu cầu đối chiếu nguồn chính thức; đây không phải tài liệu do Bộ GD&ĐT phát hành.
 
 [SHA-256 hai ZIP](SHA256SUMS.txt)
+
+**Gemini:** [Dùng skill ngay trong cuộc chat mới](../HUONG-DAN-GEMINI.md), không cần cài thêm.
