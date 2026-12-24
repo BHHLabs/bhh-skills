@@ -1,0 +1,79 @@
+[
+  {
+    "level": "tieu-hoc",
+    "role": "teacher",
+    "label": "Tiểu học (lớp 1–5)",
+    "roleLabel": "Giáo viên",
+    "count": 6,
+    "filename": "BHH-tieu-hoc-teacher-v0.2.2.zip",
+    "bytes": 73898,
+    "sha256": "c153b6ce49828197b91a3ac32c6c7993ad25bc170b468a0eaec614646e211a90",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet"
+    ],
+    "version": "0.2.2"
+  },
+  {
+    "level": "thcs",
+    "role": "teacher",
+    "label": "THCS (lớp 6–9)",
+    "roleLabel": "Giáo viên",
+    "count": 6,
+    "filename": "BHH-thcs-teacher-v0.2.2.zip",
+    "bytes": 73546,
+    "sha256": "efd67d75711b8bbb46f31ebbf17caf69906f324f2cf1c318ab9a144837dcf7b5",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet"
+    ],
+    "version": "0.2.2"
+  },
+  {
+    "level": "thpt",
+    "role": "teacher",
+    "label": "THPT (lớp 10–12)",
+    "roleLabel": "Giáo viên",
+    "count": 6,
+    "filename": "BHH-thpt-teacher-v0.2.2.zip",
+    "bytes": 74552,
+    "sha256": "4b19c9f09f001e6684ed2730a75d56f66e516949b7a81a1158669d5becc74947",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet"
+    ],
+    "version": "0.2.2"
+  },
+  {
+    "level": "dai-hoc",
+    "role": "teacher",
+    "label": "Đại học",
+    "roleLabel": "Giảng viên",
+    "count": 7,
+    "filename": "BHH-dai-hoc-teacher-v0.2.2.zip",
+    "bytes": 79970,
+    "sha256": "94ca25441d11b7f34d1cdc741f413e845ced2d907587462383538cdeb520adca",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet",
+      "bhh-de-cuong-hoc-phan"
+    ],
+    "version": "0.2.2"
+  }
+]

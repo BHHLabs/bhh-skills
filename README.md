@@ -16,16 +16,18 @@ BHH Skills cung cấp các hướng dẫn AI có thể sử dụng lại. Bạn 
 
 No separate API key is required to read or use the instructions in chat. Tool execution depends on your AI application and available permissions.
 
-## BHH Giáo dục · v0.2.1
+## BHH Giáo dục · Giáo viên v0.2.2 / Học sinh v0.2.1
 
 Dành cho giáo viên, giảng viên, học sinh và sinh viên. Mỗi gói có kỹ năng theo cấp học, hướng dẫn từng bước, danh mục môn và ví dụ thực hành. **8 gói • 4 cấp • 45 phiên bản skill theo cấp học.**
 
 | Cấp học | Người dạy | Người học |
 | --- | --- | --- |
-| Tiểu học (lớp 1–5) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-tieu-hoc-teacher-v0.2.1.zip?raw=true) | [Học sinh · 4 skill](education/bhh-giao-duc-v0.2.1/BHH-tieu-hoc-student-v0.2.1.zip?raw=true) |
-| THCS (lớp 6–9) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-thcs-teacher-v0.2.1.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thcs-student-v0.2.1.zip?raw=true) |
-| THPT (lớp 10–12) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-thpt-teacher-v0.2.1.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thpt-student-v0.2.1.zip?raw=true) |
-| Đại học | [Giảng viên · 7 skill](education/bhh-giao-duc-v0.2.1/BHH-dai-hoc-teacher-v0.2.1.zip?raw=true) | [Sinh viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-dai-hoc-student-v0.2.1.zip?raw=true) |
+| Tiểu học (lớp 1–5) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.2/BHH-tieu-hoc-teacher-v0.2.2.zip?raw=true) | [Học sinh · 4 skill](education/bhh-giao-duc-v0.2.1/BHH-tieu-hoc-student-v0.2.1.zip?raw=true) |
+| THCS (lớp 6–9) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.2/BHH-thcs-teacher-v0.2.2.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thcs-student-v0.2.1.zip?raw=true) |
+| THPT (lớp 10–12) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.2/BHH-thpt-teacher-v0.2.2.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thpt-student-v0.2.1.zip?raw=true) |
+| Đại học | [Giảng viên · 7 skill](education/bhh-giao-duc-v0.2.2/BHH-dai-hoc-teacher-v0.2.2.zip?raw=true) | [Sinh viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-dai-hoc-student-v0.2.1.zip?raw=true) |
+
+[Chấm theo ma trận và đáp án](https://bhhlabs.github.io/bhh-skills/subject-guide.html?skill=bhh-cham-va-phan-hoi) · [Bản cập nhật người dạy v0.2.2](education/bhh-giao-duc-v0.2.2/README.md) · [SHA-256 gói giáo viên](education/bhh-giao-duc-v0.2.2/SHA256SUMS.txt)
 
 ### Bắt đầu trong 3 bước
 1. [Vào trang chọn môn](https://bhhlabs.github.io/bhh-skills/subject-guide.html), chọn cấp, lớp, môn/học phần, vai trò và công việc.
