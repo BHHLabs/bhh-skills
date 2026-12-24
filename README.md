@@ -41,7 +41,7 @@ Dành cho giáo viên, giảng viên, học sinh và sinh viên. Mỗi gói có 
 
 ### Giá trị sống và Tiếng Việt
 
-Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.1/BHH-Gia-Tri-Song-v1.0.1.zip?raw=true).
+Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.2/BHH-Gia-Tri-Song-v1.0.2.zip?raw=true).
 
 ## BHH Community · v1.3.0
 

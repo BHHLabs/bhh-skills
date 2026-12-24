@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Giá trị sống và Tiếng Việt"
+  short_description: "Học giá trị sống, thành ngữ và tục ngữ"
+  default_prompt: "Dùng $bhh-gia-tri-song giúp tôi hiểu thành ngữ và tục ngữ qua ví dụ phù hợp cấp học."
