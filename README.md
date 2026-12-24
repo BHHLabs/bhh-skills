@@ -16,32 +16,32 @@ BHH Skills cung cấp các hướng dẫn AI có thể sử dụng lại. Bạn 
 
 No separate API key is required to read or use the instructions in chat. Tool execution depends on your AI application and available permissions.
 
-## BHH Giáo dục · Giáo viên v0.2.2 / Học sinh v0.2.1
+## BHH Giáo dục · v0.2.3
 
 Dành cho giáo viên, giảng viên, học sinh và sinh viên. Mỗi gói có kỹ năng theo cấp học, hướng dẫn từng bước, danh mục môn và ví dụ thực hành. **8 gói • 4 cấp • 45 phiên bản skill theo cấp học.**
 
 | Cấp học | Người dạy | Người học |
 | --- | --- | --- |
-| Tiểu học (lớp 1–5) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.2/BHH-tieu-hoc-teacher-v0.2.2.zip?raw=true) | [Học sinh · 4 skill](education/bhh-giao-duc-v0.2.1/BHH-tieu-hoc-student-v0.2.1.zip?raw=true) |
-| THCS (lớp 6–9) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.2/BHH-thcs-teacher-v0.2.2.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thcs-student-v0.2.1.zip?raw=true) |
-| THPT (lớp 10–12) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.2/BHH-thpt-teacher-v0.2.2.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thpt-student-v0.2.1.zip?raw=true) |
-| Đại học | [Giảng viên · 7 skill](education/bhh-giao-duc-v0.2.2/BHH-dai-hoc-teacher-v0.2.2.zip?raw=true) | [Sinh viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-dai-hoc-student-v0.2.1.zip?raw=true) |
+| Tiểu học (lớp 1–5) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.3/BHH-tieu-hoc-teacher-v0.2.3.zip?raw=true) | [Học sinh · 4 skill](education/bhh-giao-duc-v0.2.3/BHH-tieu-hoc-student-v0.2.3.zip?raw=true) |
+| THCS (lớp 6–9) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.3/BHH-thcs-teacher-v0.2.3.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.3/BHH-thcs-student-v0.2.3.zip?raw=true) |
+| THPT (lớp 10–12) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.3/BHH-thpt-teacher-v0.2.3.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.3/BHH-thpt-student-v0.2.3.zip?raw=true) |
+| Đại học | [Giảng viên · 7 skill](education/bhh-giao-duc-v0.2.3/BHH-dai-hoc-teacher-v0.2.3.zip?raw=true) | [Sinh viên · 6 skill](education/bhh-giao-duc-v0.2.3/BHH-dai-hoc-student-v0.2.3.zip?raw=true) |
 
-[Chấm theo ma trận và đáp án](https://bhhlabs.github.io/bhh-skills/subject-guide.html?skill=bhh-cham-va-phan-hoi) · [Bản cập nhật người dạy v0.2.2](education/bhh-giao-duc-v0.2.2/README.md) · [SHA-256 gói giáo viên](education/bhh-giao-duc-v0.2.2/SHA256SUMS.txt)
+[Chấm theo ma trận và đáp án](https://bhhlabs.github.io/bhh-skills/subject-guide.html?skill=bhh-cham-va-phan-hoi) · [Quy tắc và phạm vi v0.2.3](education/bhh-giao-duc-v0.2.3/README.md) · [SHA-256 cả 8 gói](education/bhh-giao-duc-v0.2.3/SHA256SUMS.txt)
 
 ### Bắt đầu trong 3 bước
 1. [Vào trang chọn môn](https://bhhlabs.github.io/bhh-skills/subject-guide.html), chọn cấp, lớp, môn/học phần, vai trò và công việc.
 2. Tải và giải nén gói phù hợp. Cài **một** skill theo nền tảng hoặc dán nguyên SKILL.md vào chat mới.
 3. Sao chép câu lệnh mẫu trên website và gửi cho AI. Đối chiếu đầu ra với chương trình/học liệu và yêu cầu của trường.
 
-[Hướng dẫn sử dụng 6 nền tảng](education/bhh-giao-duc-v0.2.1/HUONG-DAN-MON-HOC.md) · [Nguồn Bộ GD&ĐT](education/bhh-giao-duc-v0.2.1/NGUON.md) · [Kiểm tra SHA-256](education/bhh-giao-duc-v0.2.1/SHA256SUMS.txt) · [Phiên bản v0.2.0](education/bhh-giao-duc-v0.2.0/)
+[Hướng dẫn sử dụng 6 nền tảng](education/bhh-giao-duc-v0.2.3/HUONG-DAN-MON-HOC.md) · [Nguồn Bộ GD&ĐT](education/bhh-giao-duc-v0.2.3/NGUON.md) · [Kiểm tra SHA-256](education/bhh-giao-duc-v0.2.3/SHA256SUMS.txt)
 
 > Các gói tham chiếu chương trình và tài liệu giáo dục Việt Nam, không phải sản phẩm được Bộ GD&ĐT chứng nhận. Giáo viên cần kiểm tra lại trước khi sử dụng; tránh chia sẻ thông tin định danh người học.
 
 
 ### Giá trị sống và Tiếng Việt
 
-Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.0/BHH-Gia-Tri-Song-v1.0.0.zip?raw=true).
+Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.1/BHH-Gia-Tri-Song-v1.0.1.zip?raw=true).
 
 ## BHH Community · v1.3.0
 
