@@ -7,6 +7,14 @@ The website is available after GitHub Pages is enabled for main /docs. / Website
 Open-source AI agent skills and developer tools. Build smarter, automate workflows, and empower everyone. Born in Vietnam, built for the world. 🇻🇳
 
 
+## BHH Giáo dục v0.2.0 / Education preview
+
+[Trang tải theo cấp học / Browse education](https://bhhlabs.github.io/bhh-skills/#education) · [Hướng dẫn 6 nền tảng / Installation guide](education/bhh-giao-duc-v0.2.0/HUONG-DAN.md) · [Nguồn chính thức / Source register](education/bhh-giao-duc-v0.2.0/NGUON.md)
+
+8 gói miễn phí: Tiểu học (lớp 1–5), THCS (lớp 6–9), THPT (lớp 10–12), Đại học; mỗi cấp có gói người dạy và người học. Đã kiểm cấu trúc và nội dung ZIP; chưa thử hành vi từng nền tảng. Giáo viên/giảng viên đối chiếu văn bản hiện hành trước khi sử dụng.
+
+8 free packs for four levels, separated by teacher and learner roles. Preview, not certified curriculum compliance. [All ZIPs / Tải từng bộ](education/bhh-giao-duc-v0.2.0/). Earlier education versions are preserved.
+
 ## Install as a plugin / Cài đặt plugin đa AI Agent
 
 **Antigravity · Claude Code · Codex · other Agent Skills hosts**
