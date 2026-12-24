@@ -12,4 +12,10 @@ q("#query").addEventListener("input",update);q("#lang").addEventListener("click"
 all("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;all("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));update()}));
 all("[data-platform]").forEach(b=>b.addEventListener("click",()=>{all("[data-platform]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));all("[data-panel]").forEach(x=>x.hidden=x.dataset.panel!==b.dataset.platform)}));
 all("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy(b.dataset.copy)));
-setLanguage(store("bhh-lang")||"vi");setTheme(store("bhh-theme")||"dark");
+setLanguage(store("bhh-lang")||"vi");setTheme(store("bhh-theme")||"light");
+
+let levelFilter="all",roleFilter="all";
+function eduUpdate(){let visible=0;all(".level-card").forEach(card=>{const show=levelFilter==="all"||card.dataset.level===levelFilter;card.hidden=!show;card.querySelectorAll(".edu-pack").forEach(p=>{p.hidden=roleFilter!=="all"&&p.dataset.role!==roleFilter;if(show&&!p.hidden)visible++})});q("#eduCount").textContent=visible+" / 8"}
+all("[data-level-filter]").forEach(b=>b.addEventListener("click",()=>{levelFilter=b.dataset.levelFilter;all("[data-level-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));eduUpdate()}));
+all("[data-role-filter]").forEach(b=>b.addEventListener("click",()=>{roleFilter=b.dataset.roleFilter;all("[data-role-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));eduUpdate()}));
+eduUpdate();
