@@ -1,4 +1,4 @@
 interface:
   display_name: "BHH Web Studio Community"
   short_description: "Thiết kế UI/UX, PHP, bảng màu, phân trang và logic web"
-  default_prompt: "Dùng $bhh-web-studio-community để nghiên cứu website tham chiếu, chọn hệ màu, UI/UX, logic chức năng tích hợp và thực hiện kiểm thử."
+  default_prompt: "Dùng $bhh-web-studio-community để nghiên cứu website tham chiếu, chọn hệ màu, UI/UX, logic chức năng tích hợp kiểm thử và bàn giao đủ sáu mục."
