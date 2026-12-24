@@ -28,7 +28,7 @@
     {
       "id": "bhh-skill-doctor",
       "name": "BHH Skill Doctor",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "Development / Lập trình",
       "description": {
         "en": "Read-only static audit of agent skills",
@@ -215,7 +215,7 @@
     {
       "id": "bhh-web-studio-community",
       "name": "BHH Web Studio Community",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "category": "Development / Lập trình",
       "description": {
         "en": "UI/UX research, palettes, icons, PHP and assistant widgets",

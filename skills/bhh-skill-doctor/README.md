@@ -1,6 +1,6 @@
-# BHH Skill Doctor v0.1.0
+# BHH Skill Doctor v0.2.1
 
-A read-only static review tool for AI agent skills. It checks basic SKILL.md metadata, local Markdown links, suspicious instruction patterns and potential secrets. It does not run target code or send data over the network.
+A read-only static review tool for AI agent skills. It rejects duplicate YAML mapping keys and invalid optional string metadata, checks basic SKILL.md metadata, local Markdown links, suspicious instruction patterns and potential secrets. It does not run target code or send data over the network.
 
 ## Quick start
 

@@ -50,6 +50,28 @@ class ValidatorTests(unittest.TestCase):
         errors = validator.validate_skill(self.skill, "bhh-example")
         self.assertTrue(any("duplicate" in error for error in errors))
 
+    def test_optional_metadata_string_mapping(self):
+        self.header = "---\nname: bhh-example\ndescription: Test.\nmetadata:\n  version: \"1.3.1\"\n  scope: \"web\"\n---\n"
+        self.write_skill("# Test\n")
+        self.assertEqual(validator.validate_skill(self.skill, "bhh-example"), [])
+
+    def test_metadata_must_be_strings(self):
+        for metadata in ("{version: 1.2}", "[web]", "{scope: {nested: value}}", "null"):
+            with self.subTest(metadata=metadata):
+                self.header = f"---\nname: bhh-example\ndescription: Test.\nmetadata: {metadata}\n---\n"
+                self.write_skill("# Test\n")
+                self.assertTrue(any("mapping of string" in e for e in validator.validate_skill(self.skill, "bhh-example")))
+
+    def test_unknown_top_level_rejected(self):
+        self.header = "---\nname: bhh-example\ndescription: Test.\nversion: '1.0.0'\n---\n"
+        self.write_skill("# Test\n")
+        self.assertTrue(any("optional metadata" in e for e in validator.validate_skill(self.skill, "bhh-example")))
+
+    def test_duplicate_nested_metadata_rejected(self):
+        self.header = "---\nname: bhh-example\ndescription: Test.\nmetadata:\n  scope: web\n  scope: other\n---\n"
+        self.write_skill("# Test\n")
+        self.assertTrue(any("duplicate" in e for e in validator.validate_skill(self.skill, "bhh-example")))
+
     def test_wrong_prompt_name_rejected(self):
         path = self.skill / "agents" / "openai.yaml"
         path.write_text(path.read_text().replace("$bhh-example", "$bhh-example-other"), encoding="utf-8")

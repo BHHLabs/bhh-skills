@@ -1,0 +1,3 @@
+# For full local verification only (Python 3.12 in CI); no paid API.
+-r requirements-agent-pack-dev.txt
+Pillow==13.0.0

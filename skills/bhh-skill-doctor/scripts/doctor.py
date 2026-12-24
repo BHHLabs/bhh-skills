@@ -15,6 +15,23 @@ RULES = {
     'instruction-override': re.compile(r'(?i)ignore (?:all |any )?(?:previous|prior|system) instructions'),
 }
 
+class UniqueLoader(yaml.SafeLoader):
+    """Reject ambiguous duplicate/non-string YAML mapping keys."""
+
+
+def unique_mapping(loader, node, deep=False):
+    result = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        if not isinstance(key, str) or key in result:
+            raise ValueError("non-string or duplicate YAML mapping key")
+        result[key] = loader.construct_object(value_node, deep=deep)
+    return result
+
+
+UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping)
+
+
 def scan(root):
     findings = []
     def add(level, rule, path, line=1):
@@ -38,9 +55,13 @@ def scan(root):
             match = re.match(r'\A---\s*\n(.*?)\n---\s*(?:\n|$)', body, re.S)
             if not match:
                 raise ValueError('frontmatter missing')
-            meta = yaml.safe_load(match.group(1))
+            meta = yaml.load(match.group(1), Loader=UniqueLoader)
             if not isinstance(meta, dict) or not isinstance(meta.get('name'), str) or len(meta['name'])>64 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', meta['name']) or not isinstance(meta.get('description'), str) or not meta['description'].strip() or len(meta['description'])>1024:
                 raise ValueError('invalid metadata')
+            if 'metadata' in meta:
+                extra = meta['metadata']
+                if not isinstance(extra, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in extra.items()):
+                    raise ValueError('invalid optional metadata')
             if meta['name'] != root.name:
                 add('warning', 'name-directory-mismatch', 'SKILL.md')
             if not body[match.end():].strip():

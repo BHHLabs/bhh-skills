@@ -103,6 +103,31 @@ def unique_json(pairs):
     return result
 
 
+def validate_skill_header(text: str, expected_name: str) -> list[str]:
+    """Validate the portable name/description/metadata subset of Agent Skills."""
+    match = FRONTMATTER.match(text)
+    if not match:
+        return ["SKILL.md must begin with YAML frontmatter."]
+    try:
+        data = yaml_mapping(match.group(1))
+    except ValueError as exc:
+        return [f"SKILL.md: {exc}"]
+    errors = []
+    if not {"name", "description"} <= set(data) or set(data) - {"name", "description", "metadata"}:
+        errors.append("Frontmatter requires name and description; only optional metadata is supported by this pack.")
+    name = data.get("name")
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64 or name != expected_name:
+        errors.append("Frontmatter name must be a valid skill name matching the directory/manifest.")
+    description = data.get("description")
+    if not isinstance(description, str) or not 1 <= len(description.strip()) <= 1024:
+        errors.append("Description must contain 1–1024 characters.")
+    if "metadata" in data:
+        metadata = data["metadata"]
+        if not isinstance(metadata, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in metadata.items()):
+            errors.append("Optional metadata must be a mapping of string keys to string values.")
+    return errors
+
+
 def validate_skill(skill: Path, expected_name: str) -> list[str]:
     errors = []
     skill_md = skill / "SKILL.md"
@@ -110,21 +135,7 @@ def validate_skill(skill: Path, expected_name: str) -> list[str]:
         return ["Missing skill directory or SKILL.md."]
     try:
         text = skill_md.read_text(encoding="utf-8")
-        match = FRONTMATTER.match(text)
-        if not match:
-            errors.append("SKILL.md must begin with YAML frontmatter.")
-        else:
-            try:
-                metadata = yaml_mapping(match.group(1))
-                if set(metadata) != {"name", "description"}:
-                    errors.append("Frontmatter must contain only name and description.")
-                if metadata.get("name") != expected_name:
-                    errors.append("Frontmatter name does not match the manifest.")
-                description = metadata.get("description")
-                if not isinstance(description, str) or not 1 <= len(description.strip()) <= 1024:
-                    errors.append("Description must contain 1–1024 characters.")
-            except ValueError as exc:
-                errors.append(f"SKILL.md: {exc}")
+        errors.extend(validate_skill_header(text, expected_name))
         if len(text.splitlines()) >= 500:
             errors.append("SKILL.md must be shorter than 500 lines.")
         if re.search(r"\bTODO\b|\[Describe\b|\[Add instructions", text):

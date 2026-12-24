@@ -2,13 +2,13 @@
 name: bhh-web-studio-community
 description: "Thiết kế web responsive, nghiên cứu UI/UX và bảng màu từ website tham chiếu, chọn icon, tích hợp trợ lý, triển khai HTML/CSS/JS, PHP/MySQL, phân trang, logic chức năng và kiểm thử luồng người dùng."
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   scope: "responsive-web-design-and-fullstack"
 ---
 
 # BHH Web Studio Community
 
-v1.3.1 · BHH Labs
+v1.3.2 · BHH Labs
 
 ## Phạm vi & quy ước dùng độc lập
 Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên giao diện phù hợp ngành nghề, thiết bị di động, trải nghiệm người dùng và bảo mật.

@@ -54,7 +54,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | Tri thức & chatbot | Quản lý ngữ cảnh, khai thác tài liệu, thiết kế chatbot và theo dõi thông tin thị trường. |
 | Sáng tạo | Viết văn bản, phát triển truyện, lập kịch bản, thiết kế ảnh và dựng video. |
 
-[Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 22 skill](#all-22-community-skills--danh-mục-22-skill-miễn-phí)
+[Bảng chọn đúng skill theo công việc](docs/skill-routing.md) · [Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 22 skill](#all-22-community-skills--danh-mục-22-skill-miễn-phí)
 
 ### Kỹ năng nổi bật
 
@@ -62,7 +62,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | --- | --- | --- |
 | [BHH Viết Như Người](skills/bhh-viet-nghiem-ngat/README.md) | Viết mới, biên tập và rà văn bản theo 12 quy tắc. | [ZIP](downloads/BHH-Viet-Nhu-Nguoi-v1.0.0.zip?raw=true) |
 | [BHH Code Loop](skills/bhh-code-loop-community/README.md) | Tối ưu mã, đối chiếu thuật toán và kiểm thử hồi quy. | [ZIP](downloads/bhh-code-loop-community-v1.0.0.zip?raw=true) |
-| [BHH Web Studio](skills/bhh-web-studio-community/README.md) | Chọn nhiều loại web, stack, màu, trợ lý, phân trang và logic chức năng. [Chọn prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html) | [ZIP](downloads/bhh-web-studio-community-v1.3.1.zip?raw=true) |
+| [BHH Web Studio](skills/bhh-web-studio-community/README.md) | Chọn nhiều loại web, stack, màu, trợ lý, phân trang và logic chức năng. [Chọn prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html) | [ZIP](downloads/bhh-web-studio-community-v1.3.2.zip?raw=true) |
 | [BHH Novel Creator](skills/bhh-novel-creator-community/README.md) | Lên đề cương, viết chương và quản lý tính liên tục của truyện. | [ZIP](downloads/bhh-novel-creator-community-v1.0.0.zip?raw=true) |
 | [BHH Stock Watch](skills/bhh-stock-watch-community/README.md) | Theo dõi thị trường chứng khoán với dữ liệu có nguồn và thời điểm. | [ZIP](downloads/bhh-stock-watch-community-v1.0.0.zip?raw=true) |
 
@@ -91,10 +91,10 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | --- | --- | --- | --- |
 | [BHH Developer Workflow](skills/bhh-developer-workflow/SKILL.md) | 1.0.1 | Change plans, code review and test evidence | Lập kế hoạch sửa code, kiểm duyệt và kiểm thử |
 | [BHH Agent Debugger](skills/bhh-agent-debugger/SKILL.md) | 1.0.1 | Reproduce, diagnose, fix and verify agent defects | Tái hiện, chẩn đoán, sửa lỗi và kiểm tra hồi quy |
-| [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.2.0 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
+| [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.2.1 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
 | [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.1 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
 | [BHH Code Loop Community](skills/bhh-code-loop-community/SKILL.md) | 1.0.0 | Measured code optimization and regression testing | Tối ưu mã nguồn có đo lường, kiểm thử hồi quy |
-| [BHH Web Studio Community](skills/bhh-web-studio-community/SKILL.md) | 1.3.1 | UI/UX research, palettes, icons, PHP and assistant widgets | Nghiên cứu UI/UX, bảng màu, icon, PHP và trợ lý web |
+| [BHH Web Studio Community](skills/bhh-web-studio-community/SKILL.md) | 1.3.2 | UI/UX research, palettes, icons, PHP and assistant widgets | Nghiên cứu UI/UX, bảng màu, icon, PHP và trợ lý web |
 
 ### Agents & automation / Agent và tự động hóa
 
@@ -137,6 +137,8 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 
 
 ## Tài liệu và kiểm thử
+
+[Rà soát toàn bộ thư viện ngày 25/12/2026](docs/public-audit-2026-12-25.md) · [Kiểm tra gói, metadata và liên kết](scripts/verify_public_library.py) · [Kiểm prompt](scripts/test_page_prompts.js).
 
 - [Nhật ký phát hành v1.3.0](docs/community-v1.3.0.md) · [v1.2.0](docs/community-v1.2.0.md) · [v1.1.0](docs/community-v1.1.0.md)
 - [BHH Agent & Chatbot](docs/agent-chatbot-pack.md) · [Ví dụ tiếng Việt](docs/agent-chatbot-examples.md)

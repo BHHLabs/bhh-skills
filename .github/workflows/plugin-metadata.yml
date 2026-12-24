@@ -8,6 +8,12 @@ on:
       - '.codex-plugin/**'
       - '.agents/plugins/**'
       - 'skills/**'
+      - 'education/**'
+      - 'downloads/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'scripts/**'
+      - 'requirements-*-dev.txt'
       - 'skills-catalog.json'
       - 'scripts/check_plugin_metadata.py'
       - '.github/workflows/plugin-metadata.yml'
@@ -18,9 +24,15 @@ permissions:
 jobs:
   static:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 scripts/check_plugin_metadata.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-community-dev.txt
+      - run: python -B scripts/verify_public_library.py
+      - run: python -B scripts/verify_community.py
+      - run: node scripts/test_page_prompts.js
