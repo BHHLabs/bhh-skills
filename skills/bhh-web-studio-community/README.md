@@ -1,7 +1,14 @@
-# BHH Web Studio Community · v1.0.0
+# BHH Web Studio Community · v1.1.0
 
-Kỹ năng miễn phí dành cho người dùng AI. Chọn cách sử dụng phù hợp với ứng dụng của bạn.
+Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, hệ màu, icon, trợ lý nổi, HTML/CSS/JS, PHP/MySQL và kiểm thử.
 
-- Đọc và sao chép toàn bộ [SKILL.md](SKILL.md) vào chat mới trên ChatGPT, Claude hoặc Gemini. Nếu giao diện cho phép lưu skill, làm theo bước lưu và thử lại trong chat mới; nếu không, dùng như chỉ dẫn trong chat.
-- Nếu nền tảng hỗ trợ thư mục skill, giữ nguyên thư mục khi cài vào một dự án thử. Có thể dùng `npx skills add BHHLabs/bhh-skills --skill bhh-web-studio-community` sau khi kiểm tra CLI bên thứ ba và chọn nền tảng.
-- Thử ca mẫu ở cuối SKILL.md trước khi làm thật. Đây là tiêu chí thử thủ công, chưa xác minh hành vi trên từng nền tảng. Không mặc định được phép truy cập dữ liệu hoặc thực thi thao tác ngoài phạm vi yêu cầu.
+**[Chọn loại website và sao chép prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html)**
+
+## Cách dùng
+1. Dán toàn bộ [SKILL.md](SKILL.md) vào ChatGPT, Gemini hoặc Claude; kèm [nguồn giao diện](references/design-sources.md), [PHP/MySQL](references/php-mysql.md) và [trợ lý](references/assistant-widget.md) theo nhu cầu.
+2. Nếu nền tảng hỗ trợ thư mục skill, cài cả thư mục này, chọn đúng môi trường. CLI tùy chọn: `npx skills add BHHLabs/bhh-skills --skill bhh-web-studio-community` sau khi xem xét mã nguồn CLI.
+3. Chọn prompt hoặc dán yêu cầu, cung cấp stack và đường dẫn web tham khảo. Yêu cầu thiết kế và kiểm thử thực tế.
+
+Công cụ màu chạy không cần thư viện ngoài: `python scripts/contrast.py assets/palette.example.json`. Xem tài liệu [quy trình](SKILL.md); công cụ chỉ kiểm cặp màu sRGB đặc, không chứng nhận toàn trang.
+
+Các nguồn là ví dụ nghiên cứu; kiểm giấy phép và điều kiện phát hành trước khi tái sử dụng. Việc chạy phụ thuộc quyền môi trường AI.

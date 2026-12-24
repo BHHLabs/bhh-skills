@@ -56,7 +56,7 @@ Dành cho giáo viên, giảng viên, học sinh và sinh viên. Mỗi gói có 
 | --- | --- | --- |
 | [BHH Viết Như Người](skills/bhh-viet-nghiem-ngat/README.md) | Viết mới, biên tập và rà văn bản theo 12 quy tắc. | [ZIP](downloads/BHH-Viet-Nhu-Nguoi-v1.0.0.zip?raw=true) |
 | [BHH Code Loop](skills/bhh-code-loop-community/README.md) | Tối ưu mã, đối chiếu thuật toán và kiểm thử hồi quy. | [ZIP](downloads/bhh-code-loop-community-v1.0.0.zip?raw=true) |
-| [BHH Web Studio](skills/bhh-web-studio-community/README.md) | Thiết kế và kiểm tra website trên nhiều kích thước màn hình. | [ZIP](downloads/bhh-web-studio-community-v1.0.0.zip?raw=true) |
+| [BHH Web Studio](skills/bhh-web-studio-community/README.md) | Nghiên cứu UI/UX, bảng màu, PHP, icon và trợ lý web. [Chọn prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html) | [ZIP](downloads/bhh-web-studio-community-v1.1.0.zip?raw=true) |
 | [BHH Novel Creator](skills/bhh-novel-creator-community/README.md) | Lên đề cương, viết chương và quản lý tính liên tục của truyện. | [ZIP](downloads/bhh-novel-creator-community-v1.0.0.zip?raw=true) |
 | [BHH Stock Watch](skills/bhh-stock-watch-community/README.md) | Theo dõi thị trường chứng khoán với dữ liệu có nguồn và thời điểm. | [ZIP](downloads/bhh-stock-watch-community-v1.0.0.zip?raw=true) |
 
@@ -88,7 +88,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.2.0 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
 | [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.1 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
 | [BHH Code Loop Community](skills/bhh-code-loop-community/SKILL.md) | 1.0.0 | Measured code optimization and regression testing | Tối ưu mã nguồn có đo lường, kiểm thử hồi quy |
-| [BHH Web Studio Community](skills/bhh-web-studio-community/SKILL.md) | 1.0.0 | Responsive web design, implementation and user-flow checks | Thiết kế web responsive và kiểm thử luồng người dùng |
+| [BHH Web Studio Community](skills/bhh-web-studio-community/SKILL.md) | 1.1.0 | UI/UX research, palettes, icons, PHP and assistant widgets | Nghiên cứu UI/UX, bảng màu, icon, PHP và trợ lý web |
 
 ### Agents & automation / Agent và tự động hóa
 

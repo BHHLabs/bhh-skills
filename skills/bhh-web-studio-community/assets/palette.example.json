@@ -1,0 +1,22 @@
+{
+  "pairs": [
+    {
+      "name": "body",
+      "foreground": "#1F2937",
+      "background": "#FFFDF7",
+      "kind": "normal"
+    },
+    {
+      "name": "primary-button",
+      "foreground": "#FFFFFF",
+      "background": "#145A46",
+      "kind": "normal"
+    },
+    {
+      "name": "border-control",
+      "foreground": "#62756C",
+      "background": "#FFFDF7",
+      "kind": "nontext"
+    }
+  ]
+}

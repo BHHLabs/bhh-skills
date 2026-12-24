@@ -215,11 +215,11 @@
     {
       "id": "bhh-web-studio-community",
       "name": "BHH Web Studio Community",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Development / Lập trình",
       "description": {
-        "en": "Responsive web design, implementation and user-flow checks",
-        "vi": "Thiết kế web responsive và kiểm thử luồng người dùng"
+        "en": "UI/UX research, palettes, icons, PHP and assistant widgets",
+        "vi": "Nghiên cứu UI/UX, bảng màu, icon, PHP và trợ lý web"
       },
       "entrypoint": "skills/bhh-web-studio-community/SKILL.md"
     },
