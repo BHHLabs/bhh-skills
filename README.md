@@ -16,25 +16,25 @@ BHH Skills cung cấp các hướng dẫn AI có thể sử dụng lại. Bạn 
 
 No separate API key is required to read or use the instructions in chat. Tool execution depends on your AI application and available permissions.
 
-## BHH Giáo dục · v0.2.4
+## BHH Giáo dục · v0.2.5
 
 Dành cho giáo viên, giảng viên, học sinh và sinh viên. Mỗi gói có kỹ năng theo cấp học, hướng dẫn từng bước, danh mục môn và ví dụ thực hành. **8 gói • 4 cấp • 45 phiên bản skill theo cấp học.**
 
 | Cấp học | Người dạy | Người học |
 | --- | --- | --- |
-| Tiểu học (lớp 1–5) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.4/BHH-tieu-hoc-teacher-v0.2.4.zip?raw=true) | [Học sinh · 4 skill](education/bhh-giao-duc-v0.2.4/BHH-tieu-hoc-student-v0.2.4.zip?raw=true) |
-| THCS (lớp 6–9) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.4/BHH-thcs-teacher-v0.2.4.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.4/BHH-thcs-student-v0.2.4.zip?raw=true) |
-| THPT (lớp 10–12) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.4/BHH-thpt-teacher-v0.2.4.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.4/BHH-thpt-student-v0.2.4.zip?raw=true) |
-| Đại học | [Giảng viên · 7 skill](education/bhh-giao-duc-v0.2.4/BHH-dai-hoc-teacher-v0.2.4.zip?raw=true) | [Sinh viên · 6 skill](education/bhh-giao-duc-v0.2.4/BHH-dai-hoc-student-v0.2.4.zip?raw=true) |
+| Tiểu học (lớp 1–5) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.5/BHH-tieu-hoc-teacher-v0.2.5.zip?raw=true) | [Học sinh · 4 skill](education/bhh-giao-duc-v0.2.5/BHH-tieu-hoc-student-v0.2.5.zip?raw=true) |
+| THCS (lớp 6–9) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.5/BHH-thcs-teacher-v0.2.5.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.5/BHH-thcs-student-v0.2.5.zip?raw=true) |
+| THPT (lớp 10–12) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.5/BHH-thpt-teacher-v0.2.5.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.5/BHH-thpt-student-v0.2.5.zip?raw=true) |
+| Đại học | [Giảng viên · 7 skill](education/bhh-giao-duc-v0.2.5/BHH-dai-hoc-teacher-v0.2.5.zip?raw=true) | [Sinh viên · 6 skill](education/bhh-giao-duc-v0.2.5/BHH-dai-hoc-student-v0.2.5.zip?raw=true) |
 
-[Chấm theo ma trận và đáp án](https://bhhlabs.github.io/bhh-skills/subject-guide.html?skill=bhh-cham-va-phan-hoi) · [Quy tắc và phạm vi v0.2.4](education/bhh-giao-duc-v0.2.4/README.md) · [SHA-256 cả 8 gói](education/bhh-giao-duc-v0.2.4/SHA256SUMS.txt)
+[Chấm theo ma trận và đáp án](https://bhhlabs.github.io/bhh-skills/subject-guide.html?skill=bhh-cham-va-phan-hoi) · [Quy tắc và phạm vi v0.2.5](education/bhh-giao-duc-v0.2.5/README.md) · [SHA-256 cả 8 gói](education/bhh-giao-duc-v0.2.5/SHA256SUMS.txt)
 
 ### Bắt đầu trong 3 bước
 1. [Vào trang chọn môn](https://bhhlabs.github.io/bhh-skills/subject-guide.html), chọn cấp, lớp, môn/học phần, vai trò và công việc.
 2. Tải và giải nén gói phù hợp. Cài **một** skill theo nền tảng hoặc dán nguyên SKILL.md vào chat mới.
 3. Sao chép câu lệnh mẫu trên website và gửi cho AI. Đối chiếu đầu ra với chương trình/học liệu và yêu cầu của trường.
 
-[Hướng dẫn sử dụng 6 nền tảng](education/bhh-giao-duc-v0.2.4/HUONG-DAN-MON-HOC.md) · [Nguồn Bộ GD&ĐT](education/bhh-giao-duc-v0.2.4/NGUON.md) · [Kiểm tra SHA-256](education/bhh-giao-duc-v0.2.4/SHA256SUMS.txt)
+[Hướng dẫn sử dụng 6 nền tảng](education/bhh-giao-duc-v0.2.5/HUONG-DAN-MON-HOC.md) · [Nguồn Bộ GD&ĐT](education/bhh-giao-duc-v0.2.5/NGUON.md) · [Kiểm tra SHA-256](education/bhh-giao-duc-v0.2.5/SHA256SUMS.txt)
 
 > Các gói tham chiếu chương trình và tài liệu giáo dục Việt Nam, không phải sản phẩm được Bộ GD&ĐT chứng nhận. Giáo viên cần kiểm tra lại trước khi sử dụng; tránh chia sẻ thông tin định danh người học.
 
