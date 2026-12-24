@@ -1,11 +1,11 @@
-# BHH Web Studio Community · v1.2.1
+# BHH Web Studio Community · v1.3.0
 
-Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, hệ màu, icon, trợ lý nổi, HTML/CSS/JS, PHP/MySQL và kiểm thử. Trình chọn prompt hỗ trợ nhiều lựa chọn và ý tưởng nhập tự do, kết hợp FAQ, AI, người thật, mascot và chức năng bổ sung.
+Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, hệ màu, icon, trợ lý nổi, HTML/CSS/JS, PHP/MySQL và kiểm thử. Trình chọn prompt hỗ trợ nhiều lựa chọn và ý tưởng nhập tự do, kết hợp FAQ, AI, người thật, mascot và chức năng bổ sung. Một khung prompt dùng chung tạo đặc tả tích hợp theo nhu cầu; có logic phân trang, dữ liệu, lỗi và nghiệm thu.
 
 **[Chọn loại website và sao chép prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html)**
 
 ## Cách dùng
-1. Dán toàn bộ [SKILL.md](SKILL.md) vào ChatGPT, Gemini hoặc Claude; kèm [nguồn giao diện](references/design-sources.md), [PHP/MySQL](references/php-mysql.md) và [trợ lý](references/assistant-widget.md) theo nhu cầu.
+1. Dán toàn bộ [SKILL.md](SKILL.md) vào ChatGPT, Gemini hoặc Claude; kèm [nguồn giao diện](references/design-sources.md), [PHP/MySQL](references/php-mysql.md) và [trợ lý](references/assistant-widget.md), [phân trang](references/pagination.md) theo nhu cầu.
 2. Nếu nền tảng hỗ trợ thư mục skill, cài cả thư mục này, chọn đúng môi trường. CLI tùy chọn: `npx skills add BHHLabs/bhh-skills --skill bhh-web-studio-community` sau khi xem xét mã nguồn CLI.
 3. Chọn prompt hoặc dán yêu cầu, cung cấp stack và đường dẫn web tham khảo. Yêu cầu thiết kế và kiểm thử thực tế.
 

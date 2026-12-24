@@ -19,3 +19,9 @@ Chọn theo nhu cầu và kiểm trực tiếp trước khi áp dụng. Danh sá
 - URL và trang xem; ngày, kích thước màn hình, nguồn màu (computed/ảnh ước lượng), phần được phép dùng.
 - Quan sát cụ thể: vị trí nút chính, số bước, menu, khoảng cách, cách báo lỗi. Ghi "chưa thử" nếu không thực hiện.
 - Đề xuất palette và bố cục mới, lý do chọn, điều không áp dụng. Giữ nhận diện của dự án.
+
+## Nguồn logic tương tác (xem công khai, không cần mua)
+- [USWDS Pagination](https://designsystem.digital.gov/components/pagination/) và [GOV.UK Pagination](https://design-system.service.gov.uk/components/pagination/): điều hướng số trang, giới hạn nút, chuyển trang dễ truy cập. Phân trang là danh sách kết quả, không phải stepper của biểu mẫu.
+- [GitHub REST pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api): đọc liên kết trang thật từ API.
+- [Laravel pagination](https://github.com/laravel/docs/blob/13.x/pagination.md): chọn paginate/simplePaginate/cursorPaginate theo dữ liệu và phiên bản dự án.
+- [W3C WAI Forms](https://www.w3.org/WAI/tutorials/forms/validation/): validation và thông báo truy cập được.

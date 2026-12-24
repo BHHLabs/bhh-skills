@@ -15,3 +15,6 @@
 
 ## Nghiệm thu
 `php -l` từng tệp PHP là kiểm cú pháp, không phải xác nhận luồng. Dùng DB giả để thử tạo/sửa, từ chối quyền, SQL input, CSRF, XSS output, double submit, reload, backup/rollback; nếu không có DB/PHP, ghi rõ chưa chạy. Bàn giao schema/migration, tệp cấu hình ví dụ không bí mật và hướng dẫn chạy.
+
+## Danh sách và phân trang
+Với danh sách có trang số, truy vấn COUNT và trang dữ liệu dùng cùng điều kiện lọc/quyền; sort whitelist với ID làm khóa phụ, giới hạn page size, bind LIMIT/OFFSET bằng PDO::PARAM_INT. Với cursor, xác minh token và quyền ở mỗi request, dùng thứ tự có khóa duy nhất; không giả tổng số trang. Xem [logic phân trang](pagination.md).

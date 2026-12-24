@@ -1,11 +1,11 @@
 ---
 name: bhh-web-studio-community
-description: "Thiết kế web responsive, nghiên cứu UI/UX và bảng màu từ website tham chiếu, chọn icon, tích hợp trợ lý, triển khai HTML/CSS/JS, PHP/MySQL và kiểm thử luồng người dùng."
+description: "Thiết kế web responsive, nghiên cứu UI/UX và bảng màu từ website tham chiếu, chọn icon, tích hợp trợ lý, triển khai HTML/CSS/JS, PHP/MySQL, phân trang, logic chức năng và kiểm thử luồng người dùng."
 ---
 
 # BHH Web Studio Community
 
-v1.2.1 · BHH Labs
+v1.3.0 · BHH Labs
 
 ## Phạm vi
 Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên giao diện phù hợp ngành nghề, thiết bị di động, trải nghiệm người dùng và bảo mật.
@@ -35,6 +35,13 @@ Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên gi
 - Tách HTML/CSS/JS nếu phù hợp, tổ chức component, token và tài nguyên. Xây luồng chính: tìm kiếm, lọc, xem chi tiết, biểu mẫu, xác nhận, loading, empty, error và success.
 - Với PHP/MySQL, đọc [quy trình PHP](references/php-mysql.md). Kiểm tra phiên bản môi trường, dùng truy vấn PDO có bind tham số, thoát HTML, CSRF, session, phân quyền server, password_hash/password_verify và dữ liệu giả lập. Không nhúng bí mật trong frontend. Sao lưu, migration có kế hoạch hoàn nguyên.
 - Không tự thêm phí dịch vụ, theo dõi, tự gửi dữ liệu hoặc chức năng giả. Nếu API chưa có, dùng mock có nhãn rõ hoặc tách adapter chưa kết nối.
+
+## 4A. Logic chức năng dùng chung
+- Biến yêu cầu thành một đặc tả tích hợp, không chỉ danh sách checkbox. Mỗi chức năng có: đối tượng và quyền, điểm bắt đầu, dữ liệu đầu vào/ràng buộc, xử lý, dữ liệu lưu/đọc, đầu ra/trạng thái, lỗi và ca thử. Tạo bảng tuyến đường (route), hành động, nguồn dữ liệu và quyền; chỉ tạo trang/chức năng được yêu cầu, gom thực thể dùng chung. Khi yêu cầu mâu thuẫn, chọn cách đơn giản có lý do hoặc hỏi đúng điều còn thiếu.
+- Dữ liệu có hợp đồng rõ (schema, ID ổn định, quan hệ, trạng thái hợp lệ, validation phía server đối với dữ liệu dùng chung). Luồng gửi: kiểm hợp lệ → kiểm quyền → lưu/xử lý → xác nhận theo kết quả thật; lỗi giữ dữ liệu nhập hợp lệ, cho thử lại; chống gửi lặp và xử lý xung đột. Không giả thành công, không lưu mật khẩu/khóa bí mật ở client.
+- Điều hướng: đường dẫn thật, trang chi tiết, URL/trạng thái Back/Forward/reload phù hợp; bảo vệ route ở server, 404/403 rõ, không lộ dữ liệu người khác. Mobile không tràn ngang; trạng thái loading/empty/error/success, focus và nhãn dễ hiểu.
+- Danh sách dài dùng phân trang nếu có ích: lọc/tìm kiếm → sắp xếp ổn định → phân trang; số trang và dữ liệu phải khớp. Nút Trước/Sau, trang hiện tại, dấu …, giới hạn số nút; giữ bộ lọc/sort trong URL nếu phù hợp, về trang 1 khi thay bộ lọc/kích thước, kẹp trang sau khi xóa. Với dữ liệu lớn xử lý server, không tải cả DB về client; xem [logic phân trang](references/pagination.md). Dữ liệu nhỏ/landing không bắt buộc có phân trang.
+- Khi có nhiều lựa chọn, liên kết chúng qua thực thể, quyền, trạng thái và điều kiện chung; không tự thêm nghiệp vụ ngoài nhu cầu, không tạo backend giả. Hỗ trợ thông báo, hủy, lỗi mạng và thử lại nếu có thao tác bất đồng bộ; kết quả chỉ lấy từ yêu cầu mới nhất. Mỗi luồng chính có ca thành công, ca lỗi và ca biên; báo kết quả chạy thật.
 
 ## 5. Kiểm tra như người dùng
 - Chạy web trên môi trường thử nếu có thể. Kiểm màn hình 320/360/390/768/1280 CSS px và kích thước phù hợp, zoom 200%, chữ Việt dài, tích hợp bàn phím, focus, vùng chạm; trình duyệt thực khác với mock DOM.
