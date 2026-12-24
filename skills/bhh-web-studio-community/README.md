@@ -1,4 +1,4 @@
-# BHH Web Studio Community · v1.2.0
+# BHH Web Studio Community · v1.2.1
 
 Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, hệ màu, icon, trợ lý nổi, HTML/CSS/JS, PHP/MySQL và kiểm thử. Trình chọn prompt hỗ trợ nhiều lựa chọn và ý tưởng nhập tự do, kết hợp FAQ, AI, người thật, mascot và chức năng bổ sung.
 
@@ -11,4 +11,4 @@ Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, h�
 
 Công cụ màu chạy không cần thư viện ngoài: `python scripts/contrast.py assets/palette.example.json`. Xem tài liệu [quy trình](SKILL.md); công cụ chỉ kiểm cặp màu sRGB đặc, không chứng nhận toàn trang.
 
-Các nguồn là ví dụ nghiên cứu; kiểm giấy phép và điều kiện phát hành trước khi tái sử dụng. Việc chạy phụ thuộc quyền môi trường AI.
+Các nguồn là ví dụ nghiên cứu xem công khai. Ưu tiên tài nguyên miễn phí được cấp phép (WooCommerce Storefront để tham khảo bố cục, Flowbite core để tìm component phù hợp); không cần mua theme hoặc plugin. Kiểm giấy phép trước khi dùng mã hoặc ảnh. Việc chạy phụ thuộc quyền môi trường AI.

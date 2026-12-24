@@ -1,10 +1,10 @@
 # Nguồn tham khảo UI/UX
 
-Chọn theo nhu cầu và kiểm trực tiếp trước khi áp dụng. Danh sách là điểm bắt đầu nghiên cứu, không phải giấy phép sao chép nội dung hay mua theme.
+Chọn theo nhu cầu và kiểm trực tiếp trước khi áp dụng. Danh sách là điểm bắt đầu nghiên cứu, không phải giấy phép sao chép nội dung hay mua theme. Ưu tiên nguồn xem được miễn phí; không tải bản Pro, theme trả phí hoặc dịch vụ chưa được duyệt. Trình xem miễn phí khác với hosting/API/model miễn phí.
 
 | Nhóm | Nguồn | Điều nên học |
 | --- | --- | --- |
-| Cửa hàng, sản phẩm, thương mại điện tử | [Shopify Theme Store](https://themes.shopify.com/themes/) | Phân loại sản phẩm, lọc, chi tiết, giỏ hàng. Theme có thể trả phí; không lấy mã theme trả phí. |
+| Cửa hàng, sản phẩm, thương mại điện tử | [WooCommerce Storefront](https://wordpress.org/themes/storefront/) · [mã nguồn và giấy phép GPL](https://github.com/woocommerce/storefront) · [Flowbite Cards](https://flowbite.com/docs/components/card/) ([MIT core](https://github.com/themesberg/flowbite/blob/main/LICENSE.md)) | Storefront là theme miễn phí cho WordPress/WooCommerce; xem bố cục sản phẩm, lọc, giỏ hàng. Không cần cài WordPress nếu chỉ thiết kế tham khảo. Không sao chép mã GPL vào dự án giấy phép không tương thích. Flowbite chỉ lấy component miễn phí có quyền, không mua gói mở rộng. |
 | Doanh nghiệp, dịch vụ, portfolio, blog | [WordPress Showcase](https://wordpress.org/showcase/) | Bố cục giới thiệu, nội dung, danh mục, hệ thống trang. |
 | Giáo dục và khóa học | [Moodle Demo](https://moodle.org/demo/) | Khóa học, tiến độ, bài học, vai trò. Chỉ xem; không nhập dữ liệu thật vào demo dùng chung. |
 | Game, kho game | [Steam Store](https://store.steampowered.com/) | Khám phá game, thể loại, tìm kiếm, chi tiết và bộ lọc. Không dùng lại artwork/game assets khi chưa có quyền. |
