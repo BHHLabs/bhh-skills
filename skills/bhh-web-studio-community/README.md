@@ -1,6 +1,6 @@
-# BHH Web Studio Community · v1.1.0
+# BHH Web Studio Community · v1.2.0
 
-Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, hệ màu, icon, trợ lý nổi, HTML/CSS/JS, PHP/MySQL và kiểm thử.
+Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, hệ màu, icon, trợ lý nổi, HTML/CSS/JS, PHP/MySQL và kiểm thử. Trình chọn prompt hỗ trợ nhiều lựa chọn và ý tưởng nhập tự do, kết hợp FAQ, AI, người thật, mascot và chức năng bổ sung.
 
 **[Chọn loại website và sao chép prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html)**
 

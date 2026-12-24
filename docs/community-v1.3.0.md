@@ -10,3 +10,9 @@
 Nghiên cứu UI/UX, bảng màu theo vai trò, icon, PHP/MySQL, trợ lý và mẫu prompt theo 10 loại website. [Mở trình chọn prompt](web-studio.html).
 
 Kiểm thử Web Studio: 14 ca Python cho tỷ lệ tương phản, 2160 tổ hợp trình tạo prompt bằng Node, 11 tệp trong ZIP kiểm CRC và đối chiếu nguồn. Các ca này không chứng nhận toàn bộ UI hoặc hành vi AI trên mọi nền tảng.
+
+## BHH Web Studio 1.2.0
+
+Trình chọn prompt cho phép tích nhiều loại website, công nghệ, phong cách, kiểu hỗ trợ và chức năng. Có ô ý tưởng tùy chỉnh từng nhóm. Prompt kết hợp FAQ, AI, hỗ trợ người thật và mascot, xử lý kiến trúc và luồng hỗ trợ thay vì liệt kê rời rạc.
+
+Kiểm thử 3.237 ca tạo prompt (tổ hợp từng nhóm lựa chọn, các ca kết hợp và nhập riêng), 14 ca kiểm màu, ZIP 11 tệp khớp nguồn. Không phải kết quả thực thi AI hay web được tạo.

@@ -11,3 +11,7 @@ Dùng trình chọn tại https://bhhlabs.github.io/bhh-skills/web-studio.html h
 - Dashboard/admin: sidebar, bộ lọc, bảng, trạng thái; kiểm phân quyền server.
 - Trang đích: giá trị, CTA chính, FAQ, biểu mẫu; không bịa đánh giá.
 - Trợ lý/chat: FAQ cục bộ hoặc backend hợp lệ, mascot có nút thu gọn/tắt, không giả live.
+
+## Prompt kết hợp nhiều ý tưởng
+
+"Tạo website game kiêm cửa hàng, HTML/CSS/JS và PHP/MySQL, giao diện tối xanh tím kết hợp điểm nhấn neon. Thêm đăng nhập, quản trị, tin tức, giỏ hàng và tìm kiếm. Một widget gồm FAQ đã duyệt, AI có backend và hỗ trợ người thật: người dùng chọn kênh; FAQ không đủ thì đề nghị AI; AI không giải quyết được hoặc người dùng yêu cầu thì cho chuyển người thật sau khi đồng ý. Không giả online, không gửi bí mật, không tạo thanh toán thật. Tạo cấu trúc chạy được, schema, dữ liệu test, hướng dẫn chạy và kiểm thử từng luồng."

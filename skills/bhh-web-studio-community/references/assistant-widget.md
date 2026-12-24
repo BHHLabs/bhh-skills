@@ -15,3 +15,8 @@ Nguồn: [Rive Web Runtime](https://rive.app/docs/runtimes/web/web-js), [Live2D 
 - Mascot gắn với sự kiện thực, không giả trạng thái AI/online. CSS giảm chuyển động theo prefers-reduced-motion. Không tự phát âm thanh hay xin quyền camera/mic; chỉ kích hoạt theo yêu cầu và hành động rõ.
 - Dữ liệu chat tối thiểu; thông báo cách lưu nếu có, quyền xoá/cancel; ẩn token, không render nội dung người dùng bằng innerHTML.
 - Với API chưa sẵn sàng, giữ FAQ cục bộ hoặc bản demo ghi rõ trạng thái.
+
+## Khi bật nhiều kiểu hỗ trợ
+
+- Một widget, có menu/tab rõ: FAQ, AI, Người thật theo các kênh đã chọn; người dùng đổi kênh chủ động. FAQ dùng tri thức đã duyệt. Nếu chưa giải quyết, AI có thể trả lời khi người dùng chọn; khi AI thiếu căn cứ/hỏng hoặc người dùng yêu cầu, đề nghị hỗ trợ người thật. Chỉ chuyển thông tin tối thiểu sau đồng ý; không gửi dữ liệu hoặc tạo ticket ngầm.
+- Nếu FAQ + người thật mà không chọn AI, không gọi AI. Nếu chỉ AI + người thật, không tự tạo FAQ giả. Khi thiếu backend/kênh, hiển thị trạng thái chưa kết nối và hướng dẫn tương ứng. Mascot chỉ là giao diện; một renderer chính và fallback tĩnh hoặc CSS nhẹ.

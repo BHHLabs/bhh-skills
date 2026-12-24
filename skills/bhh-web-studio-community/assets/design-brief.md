@@ -11,3 +11,7 @@
 - Kiểu trợ lý (không/FAQ/chat/mascot), backend, dữ liệu, fallback:
 - Luồng desktop/mobile, keyboard, lỗi, empty/loading:
 - Ca thử, kết quả, phần chưa thử:
+
+- Loại website, công nghệ, phong cách và chức năng được kết hợp (kể cả tùy chỉnh):
+- Kiến trúc chính, dịch vụ bổ trợ, logic xử lý mâu thuẫn:
+- Luồng giữa FAQ, AI, người thật; fallback và quyền chuyển dữ liệu:

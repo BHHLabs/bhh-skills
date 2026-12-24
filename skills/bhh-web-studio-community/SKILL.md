@@ -5,7 +5,7 @@ description: "Thiết kế web responsive, nghiên cứu UI/UX và bảng màu t
 
 # BHH Web Studio Community
 
-v1.1.0 · BHH Labs
+v1.2.0 · BHH Labs
 
 ## Phạm vi
 Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên giao diện phù hợp ngành nghề, thiết bị di động, trải nghiệm người dùng và bảo mật.
@@ -14,6 +14,9 @@ Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên gi
 - Hỏi hoặc suy ra theo yêu cầu: đối tượng, mục tiêu chính, loại web, dữ liệu, vai trò, ngôn ngữ, thiết bị, stack và nơi triển khai. Nếu đã có dự án, đọc mã và quy ước hiện tại trước khi sửa.
 - Web tĩnh HTML/CSS/JS hoặc frontend framework phù hợp nếu không có dữ liệu dùng chung. PHP/PDO/MySQL, Laravel hoặc backend khác nếu cần tài khoản, đơn hàng, quản trị hay lưu đồng bộ. GitHub Pages chỉ phục vụ giao diện tĩnh, không chạy PHP.
 - Ưu tiên yêu cầu thực tế và bản chạy nhỏ trước, tránh cài phụ thuộc hoặc nâng phiên bản khi chưa cần thiết.
+
+- Khi người dùng chọn nhiều loại web, tạo sitemap và luồng thống nhất; gom chức năng trùng, không dựng nhiều website rời khi chưa được yêu cầu. Với nhiều công nghệ, chọn một framework/backend chính và công nghệ bổ trợ, giải quyết mâu thuẫn PHP thuần/Laravel, PHP/Node hoặc frontend tĩnh/backend trước khi làm. Hỏi nếu kiến trúc thiếu điều kiện; không tự trả phí.
+- Ghi nhận cả lựa chọn có sẵn lẫn mô tả tùy chỉnh ở mỗi nhóm và chức năng bổ sung. Khi có nhiều phong cách, ưu tiên một hệ token đồng nhất, dùng phần khác làm điểm nhấn; mã màu người dùng yêu cầu được ưu tiên sau khi kiểm tương phản.
 
 ## 2. Nghiên cứu thị trường và thiết kế
 - Chọn 2–3 website đúng loại ngành, ưu tiên trang thực hoặc demo chính thức. Mở và quan sát nếu có công cụ; nếu không, ghi giới hạn và dùng tài liệu hoặc ảnh người dùng cung cấp. Xem [nguồn UI và icon](references/design-sources.md).
@@ -25,6 +28,7 @@ Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên gi
 ## 3. Icon, điều hướng và trợ lý
 - Chọn một họ icon SVG có giấy phép phù hợp, cùng nét và kích thước. Ưu tiên Lucide, Tabler hoặc Heroicons; lưu nguồn/license. Không dùng icon thương hiệu để giả danh. Nút icon có tên truy cập; trang thật dùng link, hành động dùng button. Menu mobile gọn, đóng bằng X/Esc; hỗ trợ bàn phím, focus và trạng thái focus.
 - Chọn trợ lý theo yêu cầu: không có, FAQ cục bộ, chat hỗ trợ người thật, AI có endpoint được phép, hoặc mascot động (CSS/SVG/hình ảnh hợp lệ, Rive, Live2D nếu có quyền SDK và model). Đọc [hướng dẫn trợ lý](references/assistant-widget.md).
+- Có thể kết hợp FAQ, AI, chat người thật trong cùng widget. FAQ dùng nội dung đã duyệt; AI khi người dùng chọn hoặc FAQ không đủ; người thật khi người dùng yêu cầu, AI không chắc, lỗi hoặc không giải quyết được. Hỏi đồng ý trước khi chuyển nội dung chat cần thiết; không giả online, người trực, đã tiếp nhận hoặc đã gửi yêu cầu. Khi không có backend, gắn nhãn demo rõ. Mascot là lớp hiển thị riêng; nếu chọn CSS và Rive/Live2D thì một renderer chính và fallback nhẹ.
 - Trợ lý không tự mở/che nút chính, có thu gọn và nút đóng, vừa safe-area, hỗ trợ reduced motion và trạng thái lỗi. Không giả mạo phản hồi người thật, online, AI hoặc kết nối khi chưa có backend. Không tự phát âm thanh; chức năng thoại cần nguồn hợp lệ và hành động rõ của người dùng.
 
 ## 4. Triển khai
@@ -36,6 +40,7 @@ Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên gi
 - Chạy web trên môi trường thử nếu có thể. Kiểm màn hình 320/360/390/768/1280 CSS px và kích thước phù hợp, zoom 200%, chữ Việt dài, tích hợp bàn phím, focus, vùng chạm; trình duyệt thực khác với mock DOM.
 - Thử việc chính đầu-cuối, menu Back, link cũ, tìm kiếm, lọc, form, đăng nhập theo vai trò, reload, gửi lặp, mạng chậm/offline, lỗi dữ liệu. Với mascot thử thu gọn, tắt chuyển động, hiển thị ở mobile. Với PHP kiểm người không có quyền không đọc/sửa dữ liệu người khác, giao dịch/migration và việc khôi phục.
 - Kiểm console, request thất bại, tải ảnh, tràn ngang, nội dung che nhau; sửa rồi thử lại. Dùng dữ liệu giả, không thực thi đơn/thu phí thật khi chưa được giao.
+- Bàn giao cấu trúc tệp, ứng dụng chạy được trong phạm vi, config mẫu không bí mật, schema/migration và seed giả nếu cần; hướng dẫn cài/chạy, luồng đã hoàn thành và phần chưa tích hợp. Không báo màn hình mock là chức năng thật.
 - Báo tệp sửa, nguồn tham chiếu, bảng màu và quyết định UX, kết quả kiểm tra thật, giới hạn và hướng dẫn chạy. Nếu đã triển khai, kiểm trực tiếp URL phát hành trước khi báo thành công.
 
 ## Câu lệnh mẫu
