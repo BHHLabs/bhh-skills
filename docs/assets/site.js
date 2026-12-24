@@ -23,3 +23,20 @@ eduUpdate();
 // Use real page links, with an optional level selected by the entry link.
 const initialLevel=new URLSearchParams(location.search).get("level");
 if(["tieu-hoc","thcs","thpt","dai-hoc"].includes(initialLevel))all("[data-level-filter]").find(b=>b.dataset.levelFilter===initialLevel)?.click();
+
+/* The compact menu is shared by all six pages. */
+(() => {
+ const toggle=q("#menu-toggle"),nav=q("#main-nav"),row=q(".navrow");
+ if(!toggle||!nav||!row)return;
+ const mobile=window.matchMedia("(max-width: 980px)");
+ function updateLabel(open){toggle.setAttribute("aria-label",language==="en"?(open?"Close menu":"Open menu"):(open?"Đóng menu":"Mở menu"));}
+ function setOpen(open,focus=false){row.classList.toggle("menu-open",open);toggle.setAttribute("aria-expanded",String(open));updateLabel(open);if(focus)toggle.focus();}
+ document.documentElement.classList.add("nav-ready");
+ setOpen(false);
+ toggle.addEventListener("click",()=>setOpen(toggle.getAttribute("aria-expanded")!=="true"));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&toggle.getAttribute("aria-expanded")==="true")setOpen(false,true)});
+ document.addEventListener("pointerdown",e=>{if(toggle.getAttribute("aria-expanded")==="true"&&!nav.contains(e.target)&&!toggle.contains(e.target))setOpen(false)});
+ nav.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false)});
+ q("#lang").addEventListener("click",()=>updateLabel(toggle.getAttribute("aria-expanded")==="true"));
+ if(typeof mobile.addEventListener==="function")mobile.addEventListener("change",()=>setOpen(false));
+})();
