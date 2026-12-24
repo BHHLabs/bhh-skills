@@ -76,7 +76,7 @@ Ví dụ Việt có 5 quy tắc và 4 mục khác; script ghi đúng 2 tệp sau
 | --- | --- |
 | v0.1 Free | Explicit ledger, local handoff, literal review / sổ tay, bàn giao, kiểm chuỗi |
 | v0.2 planned | Cross-session conflict detection / đối chiếu nhiều phiên |
-| v1.0 Pro planned | Automated context regression and team templates / hồi quy và mẫu doanh nghiệp |
+| Future roadmap | Automated context regression and team templates / kiểm thử hồi quy ngữ cảnh và mẫu làm việc nhóm |
 
 ## GitHub release / Phát hành GitHub
 

@@ -8,7 +8,7 @@ description: "Tối ưu mã nguồn có đo lường, kiểm thử hồi quy. Ph
 v1.0.0 · BHH Labs
 
 ## Phạm vi
-Dùng cho phân tích, sửa lỗi, tối ưu và kiểm chứng mã nguồn người dùng được phép sửa. Bản Community độc lập; không chứa bộ thử nghiệm, mã riêng hoặc tính năng của bản cá nhân.
+Dùng cho phân tích, sửa lỗi, tối ưu và kiểm chứng mã nguồn người dùng được phép sửa.
 
 ## Vòng cải tiến
 1. Đọc yêu cầu, quy ước kho, điểm vào và test liên quan. Chốt hành vi phải giữ: thứ tự, kiểu dữ liệu, tác dụng phụ, lỗi hợp lệ và quyền thao tác. Không tự xoá dữ liệu hoặc ghi main nếu chưa được giao.

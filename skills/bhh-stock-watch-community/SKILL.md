@@ -8,7 +8,7 @@ description: "Theo dõi chứng khoán Việt Nam, dữ liệu có thời điể
 v1.0.0 · BHH Labs
 
 ## Phạm vi
-Hỗ trợ nghiên cứu thị trường, không đặt lệnh, không tự quản lý tài sản hoặc hứa lợi nhuận. Bản miễn phí độc lập, không chứa dữ liệu danh mục, tài khoản hay lịch sử riêng. Không cần API trả phí; cần nguồn thị trường chính thức hoặc dữ liệu được phép cung cấp.
+Hỗ trợ nghiên cứu thị trường, không đặt lệnh, không tự quản lý tài sản hoặc hứa lợi nhuận. Không cần API trả phí; cần nguồn thị trường chính thức hoặc dữ liệu được phép cung cấp.
 
 ## Quy trình
 1. Xác định phiên, múi giờ Việt Nam, sàn/chỉ số, khoảng theo dõi và mục đích học/nghiên cứu. Xác minh thời điểm cập nhật; phân biệt dữ liệu tức thời, trì hoãn và phiên đã đóng.

@@ -8,7 +8,7 @@ description: "Lập đề cương, viết chương và kiểm tra tính liên t�
 v1.0.0 · BHH Labs
 
 ## Phạm vi
-Sáng tác và biên tập truyện nguyên bản. Bản Community không chứa truyện, checkpoint hay dữ liệu riêng của dự án cá nhân.
+Sáng tác và biên tập truyện nguyên bản.
 
 ## Quy trình
 1. Chốt thể loại, người đọc, bối cảnh, góc nhìn, nhân vật, giọng, độ dài và giới hạn hư cấu. Nếu có canon, đọc đúng mốc gần nhất; không bịa rằng đã đọc phần thiếu.

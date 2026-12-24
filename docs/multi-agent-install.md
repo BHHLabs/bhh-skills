@@ -1,6 +1,6 @@
 # Multi-agent installation / Cài đặt đa AI Agent
 
-Free MIT Community edition; one source tree with 22 skills and separate host manifests. No bundled MCP servers, hooks, paid access or Pro source. / Bản Community miễn phí MIT, một mã nguồn với 22 skill và manifest riêng theo nền tảng; không kèm MCP server, hook, tính năng trả phí hay mã Pro.
+BHH Skills Community gồm 22 kỹ năng miễn phí theo giấy phép MIT. Chọn cách cài tương ứng với ứng dụng AI của bạn; thư viện không yêu cầu đăng ký dịch vụ trả phí. / BHH Skills Community includes 22 free MIT-licensed skills. Choose the installation instructions for your AI application. No paid service subscription is required by the library.
 
 ## Antigravity (App, CLI, IDE)
 

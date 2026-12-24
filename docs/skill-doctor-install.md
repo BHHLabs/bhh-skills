@@ -1,0 +1,109 @@
+# Hướng dẫn kỹ thuật Skill Doctor / Skill Doctor technical guide
+
+## English — Quick start
+
+Install Git and Python 3.10 or newer. Clone the repository:
+
+```bash
+git clone https://github.com/BHHLabs/bhh-skills.git
+cd bhh-skills/skills/bhh-skill-doctor
+```
+
+### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install PyYAML==6.0.2
+.\.venv\Scripts\python.exe scripts/doctor.py "D:\MySkills\example" --json
+.\.venv\Scripts\python.exe -m unittest discover -s scripts -v
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install PyYAML==6.0.2
+python scripts/doctor.py /path/to/skill --json
+python -m unittest discover -s scripts -v
+```
+
+Replace the example target with an existing skill directory containing SKILL.md. The optional --json flag returns structured findings. Exit codes: 0 = no findings, 1 = warnings, 2 = errors. No AI API key is needed for standalone scanning.
+
+## AI agent integration
+
+Copy the entire bhh-skill-doctor directory (not the .venv directory) into the appropriate skill directory of your own project. Install Python and PyYAML in the trusted environment accessible to the agent, then restart or reload the agent. Do not grant unrestricted permissions.
+
+| Agent | Project skill location | Documentation |
+| --- | --- | --- |
+| Codex | .agents/skills/bhh-skill-doctor/ | [Official docs](https://developers.openai.com/api/reference/cli) |
+| Claude Code | .claude/skills/bhh-skill-doctor/ | [Official docs](https://code.claude.com/docs/en/skills) |
+| Gemini CLI | .gemini/skills/bhh-skill-doctor/ | [Official docs](https://geminicli.com/docs/cli/using-agent-skills/) |
+| OpenCode | .opencode/skills/bhh-skill-doctor/ | [Official docs](https://opencode.ai/docs/skills) |
+| Kiro | Use the Agent Steering & Skills interface | [Official docs](https://kiro.dev/docs/skills/) |
+
+Example prompt: "Use bhh-skill-doctor to audit /path/to/skill. Run the trusted scanner, report its findings, and do not execute the target skill's scripts."
+
+In Gemini CLI, use /skills list to check discovery. For other agents, check the skill list or use the documented invocation mechanism. Agent authentication, model access, shell permissions and installation vary by platform.
+
+**Verification status:** GitHub Actions [run #1](https://github.com/BHHLabs/bhh-skills/actions/runs/48960646884) completed successfully across Windows, Linux and macOS with Python 3.10 and 3.12. The agent installation instructions above follow documented conventions; live agent execution has not been verified. Cursor, Antigravity and ChatGPT installation are not yet verified.
+
+## Tiếng Việt — Hướng dẫn sử dụng
+
+1. Cài Git và Python 3.10 trở lên.
+2. Clone kho mã nguồn bằng lệnh ở phần Quick start.
+3. Tạo môi trường ảo và cài PyYAML theo hệ điều hành.
+4. Thay đường dẫn ví dụ bằng thư mục Skill cần kiểm tra, chứa SKILL.md.
+5. Chạy doctor.py để quét; thêm --json nếu muốn kết quả JSON.
+6. Chạy unittest để kiểm tra chính công cụ.
+7. Nếu dùng AI Agent, sao chép toàn bộ thư mục Skill (không sao chép .venv) vào vị trí tương ứng trong bảng trên, rồi mở lại Agent.
+
+Lệnh mẫu cho AI: "Dùng bhh-skill-doctor kiểm tra thư mục Skill này. Chạy bộ quét đáng tin cậy, báo cáo lỗi và cách khắc phục. Không thực thi script của Skill đích."
+
+Mã thoát: 0 = không phát hiện vấn đề; 1 = cảnh báo; 2 = lỗi. Nếu Python không tìm thấy yaml, cài PyYAML vào đúng môi trường Python đang sử dụng. Nếu không tìm thấy SKILL.md, kiểm tra lại đường dẫn thư mục và tên file.
+
+## Extended AI ecosystem / Mo rong he sinh thai AI
+
+Copy the complete `bhh-skill-doctor` folder into the destination below (exclude .venv and __pycache__). These locations are documented by the respective projects, not live compatibility certifications.
+
+| Additional agent | Destination | Documentation |
+| --- | --- | --- |
+| GitHub Copilot (VS Code) | `.github/skills/` | [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) |
+| Google Antigravity App / CLI / IDE | `.agents/skills/` | [Antigravity](https://antigravity.google/docs/skills/) |
+| Amp | `.agents/skills/` | [Amp](https://ampcode.com/docs/customize/skills) |
+| Cursor | `~/.cursor/skills/` | [Cline's interoperability guide](https://github.com/cline/skills) |
+| Cline | `~/.cline/skills/` | [Cline skills](https://github.com/cline/skills) |
+| Pi | `~/.pi/agent/skills/` | [Interoperability guide](https://github.com/cline/skills) |
+| Roo Code | `.roo/skills/` | [Roo](https://roocodeinc.github.io/Roo-Code/features/skills/) |
+| Kilo Code | `.kilo/skills/` | [Kilo](https://github.com/Kilo-Org/kilocode/blob/main/packages/kilo-docs/pages/customize/skills.md) |
+| Qwen Code | `.qwen/skills/` | [Qwen](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| TRAE | `.trae/skills/` | [Community guide; verify your version](https://github.com/trae-community/trae-skills) |
+
+Paths without ~ are relative to your target project. A shared .agents/skills/ installation can serve several compatible agents; avoid duplicate copies.
+
+### Universal fallback / Cach dung cho AI khac
+
+For DeepSeek, Grok, Mistral Le Chat, Perplexity, Windsurf, or any assistant whose native skill support has not been verified here, use the standalone Python scanner described above. Provide the assistant with SKILL.md and the redacted JSON findings, then request a manual review. If the assistant cannot execute Python, run the scanner yourself. This does not install a native skill or prove agent compatibility. Never upload confidential target files or secrets.
+
+### Verify each integration / Kiem tra tich hop
+
+1. Open the target project, reload the agent and confirm skill discovery.
+2. Ask it to use bhh-skill-doctor to inspect a disposable test skill with a missing local reference.
+3. Confirm the agent actually invokes the trusted doctor.py and reports missing-reference, without executing target code.
+4. Record agent version, OS, exit code and redacted output. If discovery or execution fails, mark the integration unverified.
+
+All new agent integrations remain runtime-unverified. The existing six successful Python CI jobs are evidence of scanner portability only.
+
+## Security and limitations / Bảo mật và giới hạn
+
+The scanner does not execute target scripts or send target contents to a network service. Its checks are heuristic and limited; a clean result is not a security guarantee. Review untrusted skills manually before installation. Do not share real secrets in issue reports.
+
+Bộ quét không thực thi mã của Skill đích và không gửi nội dung đích qua mạng. Cảnh báo có thể sai hoặc bỏ sót nguy cơ; cần kiểm tra thủ công. Không đăng token hoặc mật khẩu thật trong báo cáo lỗi.
+
+See [detailed skill documentation](../skills/bhh-skill-doctor/README.md).
+
+## Creative Studio Alpha
+
+Copy each complete creative skill folder into your agent's supported skill directory. Python 3.10+; image scripts need Pillow, video scripts need FFmpeg/ffprobe. Director: `python -m unittest discover -s skills/bhh-creative-director/scripts -v`. External generation requires actual tool access; no bundled provider API adapters. Shotcraft is an optional upstream dependency, not a bundled fork. Runtime integrations remain unverified.
+
+Tiếng Việt: Sao chép từng thư mục skill đầy đủ vào AI Agent tương thích. Các script xử lý media chạy cục bộ; API tạo ảnh/video và Shotcraft chưa được kiểm thử tích hợp.

@@ -1,6 +1,6 @@
 # BHH Stock Watch Community · v1.0.0
 
-Bản miễn phí độc lập, không phải bản sao plugin cá nhân hay Pro.
+Kỹ năng miễn phí dành cho người dùng AI. Chọn cách sử dụng phù hợp với ứng dụng của bạn.
 
 - Đọc và sao chép toàn bộ [SKILL.md](SKILL.md) vào chat mới trên ChatGPT, Claude hoặc Gemini. Nếu giao diện cho phép lưu skill, làm theo bước lưu và thử lại trong chat mới; nếu không, dùng như chỉ dẫn trong chat.
 - Nếu nền tảng hỗ trợ thư mục skill, giữ nguyên thư mục khi cài vào một dự án thử. Có thể dùng `npx skills add BHHLabs/bhh-skills --skill bhh-stock-watch-community` sau khi kiểm tra CLI bên thứ ba và chọn nền tảng.

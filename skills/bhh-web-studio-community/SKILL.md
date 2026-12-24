@@ -8,7 +8,7 @@ description: "Thiết kế web responsive và kiểm thử luồng người dùn
 v1.0.0 · BHH Labs
 
 ## Phạm vi
-Thiết kế web, giao diện và luồng nghiệp vụ cho dự án được phép chỉnh. Bản Community độc lập; không chứa mã riêng hoặc mẫu trả phí.
+Thiết kế web, giao diện và luồng nghiệp vụ cho dự án được phép chỉnh.
 
 ## Quy trình
 1. Xác định đối tượng, thiết bị, mục đích chính, tác vụ ưu tiên, nội dung bắt buộc và stack hiện có. Tận dụng cấu trúc dự án, không đổi nền tảng vô cớ.
