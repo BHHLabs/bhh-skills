@@ -35,3 +35,15 @@ all("[data-open-subject]").forEach(a=>a.addEventListener("click",()=>choose(a.da
 all("[data-level-filter]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.levelFilter!=="all")choose(b.dataset.levelFilter)}));
 q("#lang").addEventListener("click",()=>update());update(true);
 })();
+
+(() => {
+const select=document.querySelector("#sg-subject"),picker=document.querySelector("#sg-subject-picker"),current=document.querySelector("#sg-subject-current"),dialog=document.querySelector("#subject-dialog"),search=document.querySelector("#subject-dialog-search"),list=document.querySelector("#subject-dialog-list"),close=document.querySelector("#subject-dialog-close");
+if(!select||!picker||!dialog||typeof dialog.showModal!=="function")return;
+const label=()=>select.selectedOptions[0]?.textContent||"—";
+function sync(){current.textContent=label();picker.setAttribute("aria-label",(language==="en"?"Choose subject: ":"Chọn môn: ")+label());search.placeholder=language==="en"?"Search subjects…":"Tìm môn học…"}
+const clean=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+function display(){const term=clean(search.value.trim());const rows=Array.from(select.options).filter(o=>clean(o.textContent).includes(term));list.replaceChildren(...rows.map(o=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(o.value===select.value));const name=document.createElement("span");name.textContent=o.textContent;const tick=document.createElement("span");tick.textContent=o.value===select.value?"✓":"○";tick.setAttribute("aria-hidden","true");b.append(name,tick);b.addEventListener("click",()=>{select.value=o.value;select.dispatchEvent(new Event("change",{bubbles:true}));sync();dialog.close()});return b}));if(!rows.length){const p=document.createElement("p");p.textContent=language==="en"?"No matching subject.":"Không tìm thấy môn.";list.append(p)}}
+select.hidden=true;picker.hidden=false;sync();
+new MutationObserver(sync).observe(select,{childList:true,subtree:true});select.addEventListener("change",sync);q("#lang").addEventListener("click",sync);
+picker.addEventListener("click",()=>{search.value="";sync();display();picker.setAttribute("aria-expanded","true");dialog.showModal();close.focus()});search.addEventListener("input",display);close.addEventListener("click",()=>dialog.close());dialog.addEventListener("close",()=>{picker.setAttribute("aria-expanded","false");picker.focus()});dialog.addEventListener("click",e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
+})();
