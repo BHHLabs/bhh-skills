@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Viết Như Người"
+  short_description: "Viết tự nhiên và rà lỗi theo 12 quy tắc"
+  default_prompt: "Dùng $bhh-viet-nghiem-ngat để biên tập văn bản này, giữ nguyên ý, giọng và dữ kiện."

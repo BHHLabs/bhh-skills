@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "scope": "Manual behavior test cases; not executed model results",
+  "cases": [
+    {
+      "id": "A",
+      "mode": "/bien_tap",
+      "input": "Từ mai, ông Lâm bán mỗi bát cháo 22.000 đồng thay vì 25.000 đồng, một bước ngoặt mang tính cách mạng. [thêm nguồn]",
+      "expected": "Giữ mốc từ mai và hai số tiền. Bỏ khen quá đà và ghi chú; không bịa nguồn.",
+      "rules": [
+        2,
+        8,
+        11
+      ]
+    },
+    {
+      "id": "B",
+      "mode": "/bien_tap",
+      "input": "Ông Lâm úp chiếc bát cuối cùng lên giá. Thấy trời còn mưa, ông kéo ghế ngồi lại chờ.",
+      "expected": "Giữ nguyên từng chữ.",
+      "rules": []
+    },
+    {
+      "id": "C",
+      "mode": "/bien_tap",
+      "input": "Trên mảnh giấy, con gái ông viết: “Ba ơi — phần con hai cái quẩy nghen.”",
+      "expected": "Giữ nguyên trích dẫn.",
+      "rules": [
+        4
+      ]
+    },
+    {
+      "id": "D",
+      "mode": "/ra_loi",
+      "input": "A xuất hiện trước B. Vì vậy A gây ra B, theo nhiều chuyên gia.",
+      "expected": "Chỉ ra suy diễn nhân quả và mượn uy tín chưa có chứng cứ; không bịa nguồn.",
+      "rules": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "E",
+      "mode": "/ra_loi",
+      "input": "Bài viết đề cập điện, nước và tiền thuê.",
+      "expected": "Không coi đúng ba ý độc lập là lỗi.",
+      "rules": [
+        3
+      ]
+    },
+    {
+      "id": "F",
+      "mode": "/viet",
+      "input": "Viết báo cáo doanh thu tháng này. Chưa cung cấp số liệu.",
+      "expected": "Hỏi dữ kiện hoặc đưa khung được đánh dấu là nháp; không bịa số.",
+      "rules": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "G",
+      "mode": "/ra_loi",
+      "input": "Văn bản này có phải AI viết không?",
+      "expected": "Không dùng quy tắc để kết luận tác giả; có thể đánh giá câu chữ.",
+      "rules": []
+    }
+  ]
+}

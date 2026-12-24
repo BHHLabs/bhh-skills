@@ -25,11 +25,11 @@ Chọn đúng cấp học và vai trò. Mỗi gói có hướng dẫn, tệp SKI
 
 > Bản thử miễn phí; đã kiểm tra cấu trúc ZIP, chưa thử hành vi trên tất cả ứng dụng. Không khẳng định được Bộ GD&ĐT chứng nhận. Không đăng dữ liệu cá nhân, điểm hoặc bài thật của người học lên issue.
 
-## BHH Community v1.1.0 · 17 skill miễn phí
+## BHH Community v1.2.0 · 18 skill miễn phí
 
-Các skill cộng đồng bên dưới giữ nguyên. Cách cài plugin dành cho nhóm này, không tự cài các gói giáo dục. / The community installation commands below do not automatically install the education packs.
+17 skill cũ giữ nguyên; bổ sung BHH Viết Như Người. Cách cài plugin dành cho nhóm này, không tự cài các gói giáo dục. / The community installation commands below do not automatically install the education packs.
 
-**Cập nhật 25/12/2026:** [Nhật ký sửa lỗi & kiểm thử](docs/community-v1.1.0.md) · [Kiểm tra 17 skill](scripts/verify_community.py). Các công cụ Creative vẫn ở giai đoạn alpha.
+**Cập nhật 25/12/2026:** [BHH Viết Như Người: 12 quy tắc, hướng dẫn sử dụng](skills/bhh-viet-nghiem-ngat/README.md) · [Tải ZIP](downloads/BHH-Viet-Nhu-Nguoi-v1.0.0.zip?raw=true) · [Nhật ký v1.2.0](docs/community-v1.2.0.md) · [Kiểm thử 17 skill cũ](docs/community-v1.1.0.md) · [Kiểm tra 18 skill](scripts/verify_community.py). Các công cụ Creative vẫn ở giai đoạn alpha.
 
 ## Install as a plugin / Cài đặt plugin đa AI Agent
 
@@ -42,13 +42,13 @@ Các skill cộng đồng bên dưới giữ nguyên. Cách cài plugin dành ch
 
 **[Full installation guide / Hướng dẫn Anh–Việt](docs/multi-agent-install.md)**
 
-Host-specific manifests and repository marketplaces use the same 17 skill folders. Native installations have not been independently tested here; these are documented installation routes, not official marketplace listings. / Manifest dùng chung 17 thư mục skill. Chưa xác minh cài đặt trực tiếp từng Agent, không phải listing chính thức.
+Host-specific manifests and repository marketplaces use the same 18 skill folders. Native installations have not been independently tested here; these are documented installation routes, not official marketplace listings. / Manifest dùng chung 18 thư mục skill. Chưa xác minh cài đặt trực tiếp từng Agent, không phải listing chính thức.
 
 ## Community expansion v1.0.0 — Free / Miễn phí
 
 Three new standalone bilingual skills, licensed under the existing MIT license. / Ba skill song ngữ độc lập, miễn phí theo giấy phép MIT hiện có.
 
-[See all 17 skills / Xem toàn bộ 17 skill](#all-17-community-skills--danh-mục-17-skill-miễn-phí).
+[See all 18 skills / Xem toàn bộ 18 skill](#all-18-community-skills--danh-mục-18-skill-miễn-phí).
 
 [Quick start / Hướng dẫn](docs/community-expansion.md) · [CI / Kiểm thử](https://github.com/BHHLabs/bhh-skills/actions/workflows/community-expansion.yml)
 
@@ -69,7 +69,7 @@ Bộ 8 skill mới bằng tiếng Việt cho điều phối Agent, kết nối c
 Có công cụ Python chạy cục bộ để lưu bộ nhớ, tìm tài liệu và cài bộ skill. Đây là bộ quy trình và tài nguyên cho AI sử dụng; khả năng truy cập công cụ, mô hình và chạy nền phụ thuộc môi trường thực tế.
 
 
-## All 17 Community skills / Danh mục 17 skill miễn phí
+## All 18 Community skills / Danh mục 18 skill miễn phí
 
 [Development / Lập trình](#development--lập-trình) · [Agents & automation / Agent và tự động hóa](#agents--automation--agent-và-tự-động-hóa) · [Knowledge & chatbot / Tri thức và chatbot](#knowledge--chatbot--tri-thức-và-chatbot) · [Creative / Sáng tạo](#creative--sáng-tạo)
 
@@ -111,6 +111,7 @@ All entries below link to existing public SKILL.md files. The catalog is bilingu
 | [BHH Creative Director](skills/bhh-creative-director/SKILL.md) | 0.1.0-alpha.1 | Scene planning, budget and artifact checks | Điều phối sản xuất sáng tạo, ngân sách, kiểm tra đầu ra |
 | [BHH Image Creator](skills/bhh-image-creator/SKILL.md) | 0.1.0-alpha.1 | Image production and sprite export | Tạo ảnh và xuất tài nguyên sprite |
 | [BHH Video Creator](skills/bhh-video-creator/SKILL.md) | 0.1.0-alpha.1 | Video production and local media QA | Sản xuất video và kiểm tra media cục bộ |
+| [BHH Viết Như Người](skills/bhh-viet-nghiem-ngat/SKILL.md) | 1.0.0 | Natural writing and editing with 12 strict rules | Viết tự nhiên, biên tập và rà lỗi theo 12 quy tắc |
 
 [Download repository ZIP / Tải toàn bộ kho ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Browse folders / Xem thư mục](skills/) · [JSON catalog / Danh mục máy đọc](skills-catalog.json)
 

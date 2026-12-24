@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 17,
+  "count": 18,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -189,6 +189,17 @@
         "vi": "Sản xuất video và kiểm tra media cục bộ"
       },
       "entrypoint": "skills/bhh-video-creator/SKILL.md"
+    },
+    {
+      "id": "bhh-viet-nghiem-ngat",
+      "name": "BHH Viết Như Người",
+      "version": "1.0.0",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Natural Vietnamese writing and editing with 12 strict rules",
+        "vi": "Viết tự nhiên, biên tập và rà lỗi theo 12 quy tắc"
+      },
+      "entrypoint": "skills/bhh-viet-nghiem-ngat/SKILL.md"
     }
   ]
 }
