@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Code Loop Community"
+  short_description: "Tối ưu code và kiểm thử có bằng chứng"
+  default_prompt: "Dùng $bhh-code-loop-community để rà hàm và đề xuất bản tối ưu, kiểm thử trước khi sửa."

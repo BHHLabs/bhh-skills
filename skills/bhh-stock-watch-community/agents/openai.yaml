@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Stock Watch Community"
+  short_description: "Theo dõi thị trường và đối chiếu nguồn"
+  default_prompt: "Dùng $bhh-stock-watch-community để lập bản tin thị trường từ nguồn có thời điểm."

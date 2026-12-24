@@ -33,7 +33,7 @@ function choose(lv){el("level").value=lv;el("course").value="";el("topic").value
 all("[data-book-level]").forEach(a=>a.addEventListener("click",()=>{const lv=a.dataset.bookLevel;all("[data-level-filter]").find(b=>b.dataset.levelFilter===lv)?.click();all("[data-role-filter]").find(b=>b.dataset.roleFilter==="all")?.click();choose(lv)}));
 all("[data-open-subject]").forEach(a=>a.addEventListener("click",()=>choose(a.dataset.openSubject)));
 all("[data-level-filter]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.levelFilter!=="all")choose(b.dataset.levelFilter)}));
-q("#lang").addEventListener("click",()=>update());update(true);
+q("#lang").addEventListener("click",()=>update());const fromPage=new URLSearchParams(location.search).get("level");if(Object.hasOwn(levels,fromPage))choose(fromPage);else update(true);
 })();
 
 (() => {

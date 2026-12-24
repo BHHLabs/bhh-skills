@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 18,
+  "count": 22,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -200,6 +200,50 @@
         "vi": "Viết tự nhiên, biên tập và rà lỗi theo 12 quy tắc"
       },
       "entrypoint": "skills/bhh-viet-nghiem-ngat/SKILL.md"
+    },
+    {
+      "id": "bhh-code-loop-community",
+      "name": "BHH Code Loop Community",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Measured code optimization and regression testing",
+        "vi": "Tối ưu mã nguồn có đo lường, kiểm thử hồi quy"
+      },
+      "entrypoint": "skills/bhh-code-loop-community/SKILL.md"
+    },
+    {
+      "id": "bhh-web-studio-community",
+      "name": "BHH Web Studio Community",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Responsive web design, implementation and user-flow checks",
+        "vi": "Thiết kế web responsive và kiểm thử luồng người dùng"
+      },
+      "entrypoint": "skills/bhh-web-studio-community/SKILL.md"
+    },
+    {
+      "id": "bhh-novel-creator-community",
+      "name": "BHH Novel Creator Community",
+      "version": "1.0.0",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Novel outlining, chapter drafts and continuity checks",
+        "vi": "Lập đề cương, viết chương và kiểm tra tính liên tục"
+      },
+      "entrypoint": "skills/bhh-novel-creator-community/SKILL.md"
+    },
+    {
+      "id": "bhh-stock-watch-community",
+      "name": "BHH Stock Watch Community",
+      "version": "1.0.0",
+      "category": "Knowledge & chatbot / Tri thức và chatbot",
+      "description": {
+        "en": "Vietnam stock market monitoring with dated, cited evidence",
+        "vi": "Theo dõi chứng khoán Việt Nam, dữ liệu có thời điểm và nguồn"
+      },
+      "entrypoint": "skills/bhh-stock-watch-community/SKILL.md"
     }
   ]
 }

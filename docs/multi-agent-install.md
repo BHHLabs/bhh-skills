@@ -1,6 +1,6 @@
 # Multi-agent installation / Cài đặt đa AI Agent
 
-Free MIT Community edition; one source tree with 18 skills and separate host manifests. No bundled MCP servers, hooks, paid access or Pro source. / Bản Community miễn phí MIT, một mã nguồn với 18 skill và manifest riêng theo nền tảng; không kèm MCP server, hook, tính năng trả phí hay mã Pro.
+Free MIT Community edition; one source tree with 22 skills and separate host manifests. No bundled MCP servers, hooks, paid access or Pro source. / Bản Community miễn phí MIT, một mã nguồn với 22 skill và manifest riêng theo nền tảng; không kèm MCP server, hook, tính năng trả phí hay mã Pro.
 
 ## Antigravity (App, CLI, IDE)
 

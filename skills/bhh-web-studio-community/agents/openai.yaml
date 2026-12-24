@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Web Studio Community"
+  short_description: "Thiết kế web đẹp, dễ dùng và kiểm thử"
+  default_prompt: "Dùng $bhh-web-studio-community để thiết kế hoặc sửa website, kiểm tra trên điện thoại."

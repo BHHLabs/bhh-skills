@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Novel Creator Community"
+  short_description: "Viết truyện, quản lý canon và tiến độ"
+  default_prompt: "Dùng $bhh-novel-creator-community để lập đề cương và viết chương mới theo canon."
