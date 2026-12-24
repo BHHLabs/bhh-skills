@@ -1,19 +1,33 @@
-# bhh-skills
+# BHH Skills 📚
+**Thư viện AI Skill miễn phí, do BHH Labs phát triển tại Việt Nam.**
 
-**[Website / Thư viện BHH Skills](https://bhhlabs.github.io/bhh-skills/)** · [Pages setup / Bật website](docs/website.md)
+[🌐 Mở website](https://bhhlabs.github.io/bhh-skills/) · [🎓 Chọn cấp học & môn](https://bhhlabs.github.io/bhh-skills/#subject-guide) · [🧰 Skill cộng đồng](https://bhhlabs.github.io/bhh-skills/#library) · [💬 Góp ý](https://github.com/BHHLabs/bhh-skills/issues)
 
-The website is available after GitHub Pages is enabled for main /docs. / Website hoạt động sau khi bật GitHub Pages cho main /docs.
+Free AI skill instructions for education, software development, agent workflows, knowledge and creativity. Vietnamese-first, with English navigation.
 
-Open-source AI agent skills and developer tools. Build smarter, automate workflows, and empower everyone. Born in Vietnam, built for the world. 🇻🇳
+## BHH Giáo dục v0.2.1 — FREE PREVIEW
 
+Chọn đúng cấp học và vai trò. Mỗi gói có hướng dẫn, tệp SKILL.md, TXT để dán vào chat, ZIP riêng cho Claude, danh mục môn, nguồn tham chiếu và ca thử. **8 gói • 4 cấp • 45 phiên bản skill theo cấp học.**
 
-## BHH Giáo dục v0.2.0 / Education preview
+| Cấp học | Người dạy | Người học |
+| --- | --- | --- |
+| Tiểu học (lớp 1–5) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-tieu-hoc-teacher-v0.2.1.zip?raw=true) | [Học sinh · 4 skill](education/bhh-giao-duc-v0.2.1/BHH-tieu-hoc-student-v0.2.1.zip?raw=true) |
+| THCS (lớp 6–9) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-thcs-teacher-v0.2.1.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thcs-student-v0.2.1.zip?raw=true) |
+| THPT (lớp 10–12) | [Giáo viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-thpt-teacher-v0.2.1.zip?raw=true) | [Học sinh · 5 skill](education/bhh-giao-duc-v0.2.1/BHH-thpt-student-v0.2.1.zip?raw=true) |
+| Đại học | [Giảng viên · 7 skill](education/bhh-giao-duc-v0.2.1/BHH-dai-hoc-teacher-v0.2.1.zip?raw=true) | [Sinh viên · 6 skill](education/bhh-giao-duc-v0.2.1/BHH-dai-hoc-student-v0.2.1.zip?raw=true) |
 
-[Trang tải theo cấp học / Browse education](https://bhhlabs.github.io/bhh-skills/#education) · [Hướng dẫn 6 nền tảng / Installation guide](education/bhh-giao-duc-v0.2.0/HUONG-DAN.md) · [Nguồn chính thức / Source register](education/bhh-giao-duc-v0.2.0/NGUON.md)
+### Bắt đầu trong 3 bước
+1. [Vào trang chọn môn](https://bhhlabs.github.io/bhh-skills/#subject-guide), chọn cấp, lớp, môn/học phần, vai trò và công việc.
+2. Tải và giải nén gói phù hợp. Cài **một** skill theo nền tảng hoặc dán nguyên SKILL.md vào chat mới.
+3. Sao chép câu lệnh mẫu trên website và gửi cho AI. Đối chiếu đầu ra với chương trình/học liệu và yêu cầu của trường.
 
-8 gói miễn phí: Tiểu học (lớp 1–5), THCS (lớp 6–9), THPT (lớp 10–12), Đại học; mỗi cấp có gói người dạy và người học. Đã kiểm cấu trúc và nội dung ZIP; chưa thử hành vi từng nền tảng. Giáo viên/giảng viên đối chiếu văn bản hiện hành trước khi sử dụng.
+[Hướng dẫn sử dụng 6 nền tảng](education/bhh-giao-duc-v0.2.1/HUONG-DAN-MON-HOC.md) · [Nguồn Bộ GD&ĐT](education/bhh-giao-duc-v0.2.1/NGUON.md) · [Kiểm tra SHA-256](education/bhh-giao-duc-v0.2.1/SHA256SUMS.txt) · [Bản cũ v0.2.0](education/bhh-giao-duc-v0.2.0/)
 
-8 free packs for four levels, separated by teacher and learner roles. Preview, not certified curriculum compliance. [All ZIPs / Tải từng bộ](education/bhh-giao-duc-v0.2.0/). Earlier education versions are preserved.
+> Bản thử miễn phí; đã kiểm tra cấu trúc ZIP, chưa thử hành vi trên tất cả ứng dụng. Không khẳng định được Bộ GD&ĐT chứng nhận. Không đăng dữ liệu cá nhân, điểm hoặc bài thật của người học lên issue.
+
+## BHH Community · 17 skill miễn phí
+
+Các skill cộng đồng bên dưới giữ nguyên. Cách cài plugin dành cho nhóm này, không tự cài các gói giáo dục. / The community installation commands below do not automatically install the education packs.
 
 ## Install as a plugin / Cài đặt plugin đa AI Agent
 

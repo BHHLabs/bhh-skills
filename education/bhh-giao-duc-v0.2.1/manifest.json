@@ -1,0 +1,143 @@
+[
+  {
+    "level": "tieu-hoc",
+    "role": "teacher",
+    "label": "Tiểu học (lớp 1–5)",
+    "roleLabel": "Giáo viên",
+    "count": 6,
+    "filename": "BHH-tieu-hoc-teacher-v0.2.1.zip",
+    "bytes": 51887,
+    "sha256": "bdc00b8de0ca1723f6161137c2e4af6eaed71ffb2c3086c905764c561263e088",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet"
+    ]
+  },
+  {
+    "level": "tieu-hoc",
+    "role": "student",
+    "label": "Tiểu học (lớp 1–5)",
+    "roleLabel": "Học sinh",
+    "count": 4,
+    "filename": "BHH-tieu-hoc-student-v0.2.1.zip",
+    "bytes": 36330,
+    "sha256": "9740282b453c146d11f27195af9038b9f4779d864f837161a330e35e00bf687c",
+    "skills": [
+      "bhh-gia-su",
+      "bhh-on-tap",
+      "bhh-ra-bai-va-thuyet-trinh",
+      "bhh-so-loi-hoc-tap"
+    ]
+  },
+  {
+    "level": "thcs",
+    "role": "teacher",
+    "label": "THCS (lớp 6–9)",
+    "roleLabel": "Giáo viên",
+    "count": 6,
+    "filename": "BHH-thcs-teacher-v0.2.1.zip",
+    "bytes": 51694,
+    "sha256": "fabe4df1ea026058b80ad060b35e42c434718cf55b067313267d653bcce87966",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet"
+    ]
+  },
+  {
+    "level": "thcs",
+    "role": "student",
+    "label": "THCS (lớp 6–9)",
+    "roleLabel": "Học sinh",
+    "count": 5,
+    "filename": "BHH-thcs-student-v0.2.1.zip",
+    "bytes": 42537,
+    "sha256": "cf24ba2b18d19663ea0de27e9ad6868a9d1dda1bbae0ff02749b93460b62c526",
+    "skills": [
+      "bhh-gia-su",
+      "bhh-luyen-nghe",
+      "bhh-on-tap",
+      "bhh-ra-bai-va-thuyet-trinh",
+      "bhh-so-loi-hoc-tap"
+    ]
+  },
+  {
+    "level": "thpt",
+    "role": "teacher",
+    "label": "THPT (lớp 10–12)",
+    "roleLabel": "Giáo viên",
+    "count": 6,
+    "filename": "BHH-thpt-teacher-v0.2.1.zip",
+    "bytes": 52433,
+    "sha256": "54b880275cd338e5360938d20be78d0683486fce4eff5097d590e9edbc34fdb5",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet"
+    ]
+  },
+  {
+    "level": "thpt",
+    "role": "student",
+    "label": "THPT (lớp 10–12)",
+    "roleLabel": "Học sinh",
+    "count": 5,
+    "filename": "BHH-thpt-student-v0.2.1.zip",
+    "bytes": 43264,
+    "sha256": "1ea98399af9361bd5d116d7b026e8682455f21a25a5036cf4dc7774124210420",
+    "skills": [
+      "bhh-gia-su",
+      "bhh-luyen-nghe",
+      "bhh-on-tap",
+      "bhh-ra-bai-va-thuyet-trinh",
+      "bhh-so-loi-hoc-tap"
+    ]
+  },
+  {
+    "level": "dai-hoc",
+    "role": "teacher",
+    "label": "Đại học",
+    "roleLabel": "Giảng viên",
+    "count": 7,
+    "filename": "BHH-dai-hoc-teacher-v0.2.1.zip",
+    "bytes": 57821,
+    "sha256": "db089ae2c7ab5f966eccb32815ce37ee3927f3654002a556bcc2c17156d7b674",
+    "skills": [
+      "bhh-cham-va-phan-hoi",
+      "bhh-ra-de",
+      "bhh-soan-giao-an",
+      "bhh-soan-tai-lieu",
+      "bhh-phan-hoa",
+      "bhh-phieu-cuoi-tiet",
+      "bhh-de-cuong-hoc-phan"
+    ]
+  },
+  {
+    "level": "dai-hoc",
+    "role": "student",
+    "label": "Đại học",
+    "roleLabel": "Sinh viên",
+    "count": 6,
+    "filename": "BHH-dai-hoc-student-v0.2.1.zip",
+    "bytes": 48993,
+    "sha256": "7f220e723c981185661b0083c0676f0349ec0fed04db07747c3ad9a9522f477c",
+    "skills": [
+      "bhh-gia-su",
+      "bhh-luyen-nghe",
+      "bhh-on-tap",
+      "bhh-ra-bai-va-thuyet-trinh",
+      "bhh-so-loi-hoc-tap",
+      "bhh-nghien-cuu-hoc-thuat"
+    ]
+  }
+]
