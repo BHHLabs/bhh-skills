@@ -96,3 +96,5 @@ body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;min-width:0
  .nav-ready #main-nav>a[aria-current=page]::after{content:"✓";font-size:14px;color:var(--accent)}
 }
 @media(max-width:380px){.navrow .brand small{display:none}.navrow .brand{font-size:16px}.navrow .brand img{width:34px;height:34px}.navrow .tools>button{min-width:38px;min-height:40px}.navrow .menu-toggle{width:40px;height:40px}}
+
+.culture-feature{margin:0 0 24px;padding:20px;border-radius:14px}.culture-feature h2{font-size:clamp(22px,3vw,30px)}.culture-feature>div:last-child{display:flex;justify-content:flex-end}@media(max-width:760px){.culture-feature{padding:16px;gap:12px}.culture-feature>div:last-child{justify-content:flex-start}}
