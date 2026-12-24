@@ -64,6 +64,9 @@ Khi có công cụ giao agent:
 - Chỉ thử lại thao tác ghi khi đã xác nhận chưa xảy ra, hoặc công cụ bảo đảm cùng khóa sẽ không tạo tác động trùng.
 - Nếu không thể đối soát, giữ `needs_verification`, ghi điều chưa biết và tránh tuyên bố thất bại hay thành công chắc chắn.
 
+## Bàn giao trạng thái có phiên bản
+Ghi commit hoặc hash đầu vào mà mỗi agent đã dùng. Nếu nguồn thay trong lúc làm, đánh dấu kết quả cũ cần đối chiếu; không ghi đè vào công việc mới chỉ vì agent hoàn thành muộn. Khi tích hợp file chung, đọc HEAD/phiên bản hiện tại trước thao tác ghi, giải quyết xung đột trong phạm vi được giao.
+
 ## 5. Tích hợp và nghiệm thu
 
 1. Đọc đầu ra thực; đối chiếu đủ tiêu chí, tương thích giữa các phần và phạm vi đã giao.

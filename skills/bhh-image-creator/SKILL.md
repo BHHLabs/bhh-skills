@@ -13,13 +13,13 @@ Giao tiếp bằng tiếng Việt mặc định. Xác định đầu ra: ảnh m
 - Nếu chỉ yêu cầu prompt, cung cấp prompt; nếu yêu cầu ảnh, ưu tiên ảnh. Nếu yêu cầu file ZIP, thực hiện xử lý file thực tế khi có ảnh nguồn.
 
 ## Asset game
-Đọc [quy chuẩn NRO](references/nro.md). Lập danh sách sprite và trạng thái trước khi tạo. Vẽ sprite sheet riêng, không cắt từ screenshot gameplay. Yêu cầu các sprite không chạm nhau, có khoảng trống, không chữ, nền alpha thực sự, góc nhìn trực diện. Chia thành nhiều sheet nếu cần độ chi tiết.
+Đọc [quy chuẩn NRO](references/nro.md). Lập danh sách sprite và trạng thái trước khi tạo. Vẽ sprite sheet riêng, không cắt từ screenshot gameplay. Yêu cầu các sprite không chạm nhau, có khoảng trống, không chữ, nền alpha thực sự, góc nhìn đúng yêu cầu game (ngang, trực diện, isometric hoặc 2.5D), không ép trực diện. Chia thành nhiều sheet nếu cần độ chi tiết.
 
 ## Tách và xuất
 1. Mở ảnh nguồn, kiểm tra kích thước và alpha thực tế; checkerboard vẽ trong ảnh không phải alpha. Xác định bounding box từng sprite bằng quan sát, không cắt lưới tùy tiện. Nếu nền không trong suốt, xử lý mask có kiểm tra hoặc tạo lại; không xóa màu hàng loạt làm mất chi tiết. Giữ ảnh gốc.
-2. Tạo manifest JSON gồm danh sách đối tượng có name và box [left,top,right,bottom], tọa độ pixel nguồn. Dùng `python scripts/export_sprites.py sheet.png manifest.json output.zip` sau khi alpha đã đạt. Script từ chối crop không có alpha hoặc chạm biên, thêm padding trong suốt để kích thước chia hết cho 4. x4 là kích thước gốc (không phóng), x3 75%, x2 50%, x1 25%. Dùng Lanczos trực tiếp từ x4; pixel art có thể chọn --pixel-art.
+2. Tham khảo `assets/sprites.example.json`. Tạo manifest JSON gồm danh sách đối tượng có name và box [left,top,right,bottom], tọa độ pixel nguồn. Dùng `python scripts/export_sprites.py sheet.png manifest.json output.zip` sau khi alpha đã đạt. Script từ chối crop không có alpha hoặc chạm biên, thêm padding trong suốt để kích thước chia hết cho 4. x4 là kích thước gốc (không phóng), x3 75%, x2 50%, x1 25%. Dùng Lanczos trực tiếp từ x4; pixel art có thể chọn --pixel-art.
 3. Kiểm tra trực quan từng sprite, đặc biệt viền, lỗ trong, trạng thái và chi tiết nhỏ; kiểm tra đủ tên và kích thước ở bốn mức. Kiểm tra ZIP mở được. Báo số file thực tế và mục còn thiếu. Không gọi bộ thiếu là full.
-4. Nếu tích hợp Unity, phối hợp skill BHH NRO UI Designer, đọc loader và source thực tế, giữ UI1 và logic game. Không tuyên bố đã build nếu chưa chạy.
+4. Nếu tích hợp Unity, phối hợp skill BHH NRO UI Designer nếu được cài và có sẵn; nếu không, đọc loader và source thực tế, giữ UI1 và logic game. Không tuyên bố đã build nếu chưa chạy.
 
 ## Bàn giao
 Chỉ gửi đường dẫn file đã tạo và xác minh. Phân biệt ảnh concept, sprite sheet, sprite đã tách, ZIP và bản tích hợp. Nếu thiếu công cụ, file nguồn hoặc quyền, nêu blocker cụ thể; không giả lập thành công.
@@ -37,7 +37,7 @@ Chỉ gửi đường dẫn file đã tạo và xác minh. Phân biệt ảnh co
 2. Establish art direction (composition, focal point, palette, material, lighting, lens and negative space). For edits identify changes and preserved elements. Do not invent product features or replace user references.
 3. Render via selected provider. Where possible generate a low-cost preview before expensive batches; do not create extra variants unless useful and authorized. Use references/seed/control images only when supported; seeds do not guarantee identical output across models.
 4. Inspect actual output for anatomy, text, logo accuracy, crop, artifacts, transparency and consistency. Correct only the defective region when supported. Do not claim factual cartographic accuracy for decorative AI maps.
-5. Export appropriate PNG/JPEG/WebP; maintain source and alpha, avoid unnecessary upscaling. Run `python scripts/inspect_image.py FILE` (Pillow) for local metadata and full decode. Visual QA remains mandatory. For sprites retain the existing NRO pipeline above.
+5. Export appropriate PNG/JPEG/WebP; maintain source and alpha, avoid unnecessary upscaling. Run `python scripts/inspect_image.py FILE` (Pillow) for metadata and first-frame decode. Visual QA remains mandatory. For sprites retain the existing NRO pipeline above.
 
 ## Cross-skill continuity
 For video keyframes or recurring characters, save a continuity specification (identity, silhouette, wardrobe, palette, camera, reference hashes and approved output paths) and a distinct input version for each asset. Coordinate with BHH Creative Director if installed for budget and scene manifest preflight. Use actual reference-image features supported by the chosen provider; do not promise identity locking from text or seeds alone. Revalidate dependent scenes if a reference changes. Preserve original files and check rights before external uploads.

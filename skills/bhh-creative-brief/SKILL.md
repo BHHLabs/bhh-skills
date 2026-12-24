@@ -16,4 +16,7 @@ description: "Create production-ready bilingual creative briefs, shot timelines,
 - Giữ nhất quán nhân vật, thương hiệu; ghi trạng thái quyền/đồng ý cho từng tài nguyên, không đăng khi chưa rõ quyền. Dùng công cụ tạo ảnh/video thực khi được yêu cầu và có sẵn. Phân biệt prompt, storyboard và sản phẩm đã render.
 - Bàn giao bản Anh/Việt khi yêu cầu, thời lượng, caption, danh sách tài nguyên và ghi chú kiểm tra. Nếu có media, kiểm chính tả, khung cắt, âm thanh, thời lượng cuối. Chỉ đăng khi được phép.
 
+## Rights review / Rà quyền sử dụng
+A failed preflight due to unresolved rights is a request for a real source or permission, not permission to relabel the asset “original”. Separate draft timings from final rendered timing and keep unresolved assets out of publication. / Không tự đổi nhãn quyền để vượt kiểm tra.
+
 Python 3.10+; standard library only. Use `python3` if needed. / Bộ kiểm tra chạy offline.

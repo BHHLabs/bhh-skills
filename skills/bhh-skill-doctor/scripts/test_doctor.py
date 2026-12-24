@@ -25,7 +25,9 @@ class DoctorTests(unittest.TestCase):
             self.assertEqual(scan(d)[0]['rule'], 'missing-or-linked-entrypoint')
     def test_symlink(self):
         with tempfile.TemporaryDirectory() as d:
-            root = Path(d); (root/'SKILL.md').symlink_to('/etc/passwd')
+            root = Path(d); target=root/'fixture.txt'; target.write_text('dummy')
+            try:(root/'SKILL.md').symlink_to(target)
+            except OSError:self.skipTest('symlink unavailable')
             self.assertIn('missing-or-linked-entrypoint', [f['rule'] for f in scan(root)])
 
 if __name__ == '__main__':

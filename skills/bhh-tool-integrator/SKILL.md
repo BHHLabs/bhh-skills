@@ -66,6 +66,9 @@ Nếu đã thành công, trả tài nguyên hiện có. Nếu chắc chắn chư
 Nếu không thể đối soát và API không bảo đảm chống trùng, dừng ghi lặp, trả `unknown` cùng cách kiểm tra tiếp.
 Không tự gọi hoàn tác/xóa để “dọn” kết quả chưa rõ; thao tác bù cần đúng quyền và trạng thái đã xác minh.
 
+## Phân biệt request ID và khóa chống trùng
+Request ID phục vụ truy vết chưa chắc là khóa idempotency. Chỉ tái sử dụng khóa trong đúng endpoint, tài khoản và payload theo hợp đồng nhà cung cấp. Nếu người dùng hủy trong khi ghi đang diễn ra, đọc trạng thái đích và báo đã ghi/đang chờ/chưa rõ; không tự hoàn tác hay gửi lại.
+
 ## 5. Kiểm tra kết nối
 
 - Kiểm tra ít nhất một ca thành công, một đầu vào sai và lỗi quan trọng đối với tích hợp này.

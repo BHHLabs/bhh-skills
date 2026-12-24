@@ -50,6 +50,9 @@ python scripts/memory_store.py --db ./project-memory.sqlite3 --namespace demo ge
 3. Chỉ báo phần đã xóa được kiểm chứng. `forget` xóa bản ghi logic; không bảo đảm tẩy dữ liệu khỏi trang SQLite cũ, WAL, bản sao lưu hoặc hệ thống ngoài khả năng truy cập.
 4. Không tiếp tục dùng thông tin vừa bị yêu cầu quên. Không tạo bản sao mới trong báo cáo xóa.
 
+## Kiểm tra tối thiểu trước khi dùng lâu dài
+Trong cơ sở dữ liệu thử, tạo bản ghi, đọc phiên bản, cập nhật với phiên bản đúng, thử ghi bằng phiên bản cũ và xác nhận bị từ chối. Dùng get cho khóa cần thiết thay vì list toàn bộ khi không cần. Bản ghi hết hạn chỉ dùng để xem xét, không đưa lại vào ngữ cảnh mặc định. Nếu backup, kiểm chứng khôi phục trên bản sao và áp dụng quyền tương đương.
+
 ## Đầu ra
 
 Báo ngắn gọn dữ kiện nào đã lưu/sửa/quên, phạm vi dự án, nguồn, phiên bản, kiểm tra đã chạy và phần chưa xác minh. Che nội dung riêng tư nếu báo cáo được chia sẻ.

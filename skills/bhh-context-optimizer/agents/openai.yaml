@@ -1,3 +1,5 @@
 interface:
   display_name: BHH Context Optimizer Community
   short_description: Reduce avoidable context while preserving task evidence
+  default_prompt: Use $bhh-context-optimizer to compact this authorized export without
+    losing references or constraints.

@@ -16,10 +16,14 @@ RULES = {
 }
 
 def scan(root):
-    root = Path(root).resolve()
     findings = []
     def add(level, rule, path, line=1):
         findings.append(dict(severity=level, rule=rule, path=str(path), line=line))
+    try:
+        root = Path(root).resolve()
+    except (OSError,RuntimeError):
+        add('error','invalid-root','.')
+        return findings
     if not root.is_dir():
         add('error', 'not-directory', '.')
         return findings
@@ -35,7 +39,7 @@ def scan(root):
             if not match:
                 raise ValueError('frontmatter missing')
             meta = yaml.safe_load(match.group(1))
-            if not isinstance(meta, dict) or not isinstance(meta.get('name'), str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', meta['name']) or not isinstance(meta.get('description'), str) or not meta['description'].strip():
+            if not isinstance(meta, dict) or not isinstance(meta.get('name'), str) or len(meta['name'])>64 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', meta['name']) or not isinstance(meta.get('description'), str) or not meta['description'].strip() or len(meta['description'])>1024:
                 raise ValueError('invalid metadata')
             if meta['name'] != root.name:
                 add('warning', 'name-directory-mismatch', 'SKILL.md')
@@ -79,11 +83,17 @@ def scan(root):
                     if pattern.search(line):
                         add('warning', rule, rel, i)
                 if p.suffix == '.md':
-                    for dest in re.findall(r'\]\(([^\s)]+)\)', line):
+                    links = re.findall(r'\]\(([^\s)]+)\)', line)
+                    if rel.as_posix()=='SKILL.md':
+                        links += re.findall(r'(?<![\w/])(?:scripts/|references/|assets/)[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:py|md|json|txt|ya?ml)',line)
+                    for dest in dict.fromkeys(links):
                         dest = dest.split('#', 1)[0]
                         if not dest or re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:', dest):
                             continue
-                        target = (p.parent / dest).resolve()
+                        try:
+                            target = (p.parent / dest).resolve()
+                        except (RuntimeError,OSError):
+                            add('warning','unresolvable-reference',rel,i);continue
                         if not target.is_relative_to(root):
                             add('warning', 'external-local-reference', rel, i)
                         elif not target.exists():

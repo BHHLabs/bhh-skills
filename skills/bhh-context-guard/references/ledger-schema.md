@@ -7,3 +7,5 @@ Input: UTF-8 JSON array or object with `entries`, each with `kind`, `text`, opti
 Output `schema_version: 1`, `status: DRAFT | REVIEW_REQUIRED`, `entries` with stable IDs within this build, `kind`, `text`, literal arrays, `sources` (workspace relative file, classified record ordinal, SHA-256 of decoded text), `warnings`. Exact duplicates merge sources; conflicting decisions remain separate, not adjudicated. Hashes identify input snapshots; they do not authenticate authority or lock data. IDs may change across rebuilds. Review original sources manually.
 
 Verifier emits `WARN` for missing/forbidden literals, `REVIEW_REQUIRED` for incomplete coverage, `PASS_LITERAL_ONLY` for all selected literals matched. Exit 0 means no detected literal violation, 1 means findings, 2 input/execution error. Semantic review always required. A candidate can contain the rule while proposing a contradictory action; inspect it manually. No semantic guarantee.
+
+Optional `--require-checked` changes exit to 1 on REVIEW_REQUIRED, for callers that need incomplete literal coverage to block the next step. This does not prove semantic compliance.

@@ -36,13 +36,14 @@ def main():
     p.add_argument('--root', required=True)
     p.add_argument('--ledger', required=True)
     p.add_argument('--candidate', required=True)
+    p.add_argument('--require-checked', action='store_true', help='exit 1 when literal coverage is incomplete')
     a = p.parse_args()
     try:
         ledger, _ = read_text(a.root, a.ledger)
         candidate, _ = read_text(a.root, a.candidate)
         result = verify(json.loads(ledger), candidate)
         print(dump(result), end='')
-        return 1 if result['findings'] else 0
+        return 1 if result['findings'] or (a.require_checked and result['status']!='PASS_LITERAL_ONLY') else 0
     except (OSError, ValueError) as e:
         print(f'{type(e).__name__}: {e}', file=sys.stderr)
         return 2

@@ -11,4 +11,6 @@ description: Audit AI agent skill directories before installation or publication
 5. Report scope, scanner status, severity, file and line, rule, explanation and suggested fix. Never echo secret values. Use the user's language. Mark untested compatibility explicitly.
 6. Only modify files if requested; preserve originals, minimize changes, rerun the scan and any trusted tests. Do not publish or install without authorization.
 
+The scanner also checks literal inline paths in SKILL.md and bounds name/description length. If a local reference cannot resolve (for example a link cycle), report it; do not follow it. A warning is not proof of abuse. A code snippet or fixture may legitimately match a heuristic; confirm before suggesting removal. / Kiểm tra cả đường dẫn lệnh nội bộ; không tắt cảnh báo chỉ để đạt xanh.
+
 See [review checklist](references/review.md) for manual checks. This is a static heuristic review, not a sandbox or security certification.

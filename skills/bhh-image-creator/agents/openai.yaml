@@ -1,0 +1,5 @@
+interface:
+  display_name: BHH Image Creator
+  short_description: Create and inspect image assets, export sprites
+  default_prompt: Use $bhh-image-creator to inspect source images and export validated
+    sprite assets.

@@ -1,2 +1,4 @@
 # Record format and workflow
 Supply a UTF-8 JSON array of objects with `role`, `content`, optional `source`, `pinned`, and `disposable`. Mark tool outputs disposable only after verifying they contain no unique required constraints, evidence or errors and can be retrieved again. Example: [{"role":"user","content":"Fix login"},{"role":"tool","source":"log@abc","content":"repeatable log","disposable":true}]. Keep the original unchanged. Omitted indices are zero-based. Do not use output as a substitute for platform instructions. Byte measurements exclude JSON overhead; actual token billing varies by model and caching. Avoid saving secrets. For native agent use, copy the skill to the platform's documented directory and test discovery; compatibility is not certified.
+
+Exact deduplication includes all record keys and values, not only source/content. Distinct IDs, revisions or scopes remain. Invalid shapes fail instead of producing a partial result.

@@ -1,3 +1,5 @@
 interface:
-  display_name: "BHH Creative Director"
-  short_description: "Coordinate creative AI scenes, budgets and media QA"
+  display_name: BHH Creative Director
+  short_description: Coordinate creative AI scenes, budgets and media QA
+  default_prompt: Use $bhh-creative-director to plan scenes, review the budget and
+    verify real media.

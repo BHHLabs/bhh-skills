@@ -30,6 +30,9 @@ description: Chuẩn bị và vận hành AI Agent hoặc chatbot cục bộ tr�
 5. Nếu cần migrate dữ liệu, xem diff, sao lưu và phạm vi đã được phép trước khi chạy; tránh migrate phá hủy trên dữ liệu duy nhất.
 6. Chỉ chuyển sang background hoặc service manager khi người dùng muốn vận hành lâu hơn và môi trường có khả năng hỗ trợ. Ghi giới hạn khi máy tắt, mất mạng hoặc hệ điều hành dừng ứng dụng.
 
+## Thử nhanh trước khi chạy dài
+Dùng dữ liệu giả và cổng loopback của đúng thiết bị. Kiểm tra lệnh khởi động và dừng, một truy vấn chức năng, log lỗi và phục hồi từ bản sao tách riêng. Termux không mặc định có systemd; khi thiếu dịch vụ nền, giữ chế độ chạy thủ công. Không mở cổng công khai chỉ để thử.
+
 ## Dừng, cập nhật và phục hồi
 
 1. Dừng bằng cơ chế của ứng dụng hoặc Ctrl+C khi chạy foreground; chờ công việc và giao dịch đóng.

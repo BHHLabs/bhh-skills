@@ -43,6 +43,9 @@ Kết quả chứa đoạn trích, nguồn, phiên bản, thời gian và `match
 Xem điểm này là tín hiệu xếp hạng; điểm cao không chứng minh tài liệu đúng, còn hiệu lực hoặc trả lời đủ câu hỏi.
 Helper giữ dấu tiếng Việt và chuẩn hóa Unicode NFC; truy vấn không dấu có thể không khớp với tài liệu có dấu.
 
+## Kiểm tra kết quả khớp từ khóa
+Nếu một từ chỉ xuất hiện ở tiêu đề, đoạn trích chưa đủ chứng minh nội dung. Mở nguồn gốc và xác định điều kiện áp dụng trước khi trích dẫn. Không dùng điểm khớp để bỏ qua kiểm tra scope hoặc thời hiệu.
+
 ## 4. Đọc bằng chứng trước khi trả lời
 
 1. Kiểm tra đoạn trích có hỗ trợ trực tiếp từng kết luận không; mở phần gốc khi đoạn trích thiếu ngữ cảnh.

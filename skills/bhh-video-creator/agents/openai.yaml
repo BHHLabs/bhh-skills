@@ -1,5 +1,7 @@
 interface:
   display_name: BHH Video Creator
   short_description: Generate, assemble and verify AI videos
+  default_prompt: Use $bhh-video-creator to assemble and inspect authorized local
+    video clips.
 policy:
   allow_implicit_invocation: true

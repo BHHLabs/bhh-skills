@@ -70,6 +70,9 @@ Tiếp tục bước lưu/cập nhật đã được người dùng cho phép, s
 Dừng mở rộng kiểm tra khi đã giải quyết rủi ro cụ thể và đáp ứng yêu cầu dự án.
 Nếu kết quả còn chưa rõ, giữ trạng thái chưa xác nhận, nêu kiểm tra nào sẽ phân biệt các nguyên nhân còn lại.
 
+## Ca lỗi khó tái hiện
+Với phản hồi AI thay đổi theo lần chạy, ghi model/host, fixture, trạng thái công cụ và số lượt thử trên cùng tiêu chí. Không thay đổi nguồn hoặc prompt giữa hai bản rồi coi kết quả là đối chứng. Với lỗi có tác động ghi, mock timeout sau khi ghi thành công và đối chiếu số bản ghi thực, không gửi lại yêu cầu thật.
+
 ## Bàn giao bản sửa
 
 Nêu triệu chứng, nguyên nhân được chứng minh, file/hành vi đã đổi và kết quả kiểm tra.

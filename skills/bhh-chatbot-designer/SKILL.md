@@ -54,6 +54,9 @@ Với dữ liệu riêng tư, lọc theo người dùng/tenant trước khi truy
 Không yêu cầu gửi mật khẩu, mã xác thực hoặc khóa API vào hội thoại.
 Nếu người dùng yêu cầu thao tác ngoài phạm vi, chuẩn bị phần hợp lệ và chỉ làm rõ đúng phần quyền còn thiếu.
 
+## Phục hồi phiên và đổi ý
+Gắn trạng thái với phiên và danh tính đã xác thực bởi host; người dùng sửa mã đơn hoặc hủy thì kiểm tra lại hành động đang chờ, không dùng giá trị cũ để ghi. Không tự chuyển dữ liệu của khách trước sang khách mới. Nếu công cụ trả kết quả chưa rõ, thông báo trạng thái kiểm tra thay vì lặp lời hứa hoặc ghi lần nữa.
+
 ## 5. Tạo hội thoại mẫu và kiểm tra
 
 Tạo tối thiểu các ca: hỏi rõ ràng, thiếu dữ kiện, nguồn không có câu trả lời, sửa thông tin, ngoài phạm vi, công cụ lỗi và chuyển người thật.

@@ -1,55 +1,55 @@
 {
   "name": "BHH Agent & Chatbot Skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "language": "vi",
   "schema_version": 1,
   "skills": [
     {
       "name": "bhh-agent-orchestrator",
       "path": "skills/bhh-agent-orchestrator",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Điều phối nhiệm vụ và phối hợp nhiều Agent"
     },
     {
       "name": "bhh-tool-integrator",
       "path": "skills/bhh-tool-integrator",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Kết nối API, MCP và công cụ theo đúng quyền"
     },
     {
       "name": "bhh-memory-manager",
       "path": "skills/bhh-memory-manager",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Bộ nhớ dự án có nguồn, phiên bản và thời hạn"
     },
     {
       "name": "bhh-knowledge-grounding",
       "path": "skills/bhh-knowledge-grounding",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Trả lời bám tài liệu và truy xuất kiến thức"
     },
     {
       "name": "bhh-chatbot-designer",
       "path": "skills/bhh-chatbot-designer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Thiết kế chatbot tiếng Việt và hội thoại mẫu"
     },
     {
       "name": "bhh-agent-debugger",
       "path": "skills/bhh-agent-debugger",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Tái hiện, tìm nguyên nhân và sửa lỗi"
     },
     {
       "name": "bhh-agent-evaluator",
       "path": "skills/bhh-agent-evaluator",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Đánh giá chất lượng từ ca kiểm thử và bằng chứng"
     },
     {
       "name": "bhh-local-deployer",
       "path": "skills/bhh-local-deployer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "summary": "Chuẩn bị chạy và dừng trên Termux, Windows, Linux"
     }
   ]

@@ -1,4 +1,5 @@
 interface:
-  display_name: "BHH Skill Doctor"
-  short_description: "Audit AI skills for quality and risk"
-  default_prompt: "Audit this skill directory without executing its code."
+  display_name: BHH Skill Doctor
+  short_description: Audit AI skills for quality and risk
+  default_prompt: Use $bhh-skill-doctor to audit this skill without executing its
+    scripts.

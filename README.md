@@ -25,9 +25,11 @@ Chọn đúng cấp học và vai trò. Mỗi gói có hướng dẫn, tệp SKI
 
 > Bản thử miễn phí; đã kiểm tra cấu trúc ZIP, chưa thử hành vi trên tất cả ứng dụng. Không khẳng định được Bộ GD&ĐT chứng nhận. Không đăng dữ liệu cá nhân, điểm hoặc bài thật của người học lên issue.
 
-## BHH Community · 17 skill miễn phí
+## BHH Community v1.1.0 · 17 skill miễn phí
 
 Các skill cộng đồng bên dưới giữ nguyên. Cách cài plugin dành cho nhóm này, không tự cài các gói giáo dục. / The community installation commands below do not automatically install the education packs.
+
+**Cập nhật 25/12/2026:** [Nhật ký sửa lỗi & kiểm thử](docs/community-v1.1.0.md) · [Kiểm tra 17 skill](scripts/verify_community.py). Các công cụ Creative vẫn ở giai đoạn alpha.
 
 ## Install as a plugin / Cài đặt plugin đa AI Agent
 
@@ -58,7 +60,7 @@ If these free tools help you, consider supporting future development. Donations 
 - Account number / Số tài khoản: **10106868888**
 - Suggested transfer note / Nội dung gợi ý: **BHH Skills Donate**
 
-## BHH Agent & Chatbot Skills — v1.0.0
+## BHH Agent & Chatbot Skills — v1.0.1
 
 Bộ 8 skill mới bằng tiếng Việt cho điều phối Agent, kết nối công cụ, quản lý bộ nhớ, chatbot theo tài liệu, thiết kế hội thoại, sửa lỗi, kiểm thử và vận hành cục bộ.
 
@@ -77,38 +79,38 @@ All entries below link to existing public SKILL.md files. The catalog is bilingu
 
 | Skill | Version | English | Tiếng Việt |
 | --- | --- | --- | --- |
-| [BHH Developer Workflow](skills/bhh-developer-workflow/SKILL.md) | 1.0.0 | Change plans, code review and test evidence | Lập kế hoạch sửa code, kiểm duyệt và kiểm thử |
-| [BHH Agent Debugger](skills/bhh-agent-debugger/SKILL.md) | 1.0.0 | Reproduce, diagnose, fix and verify agent defects | Tái hiện, chẩn đoán, sửa lỗi và kiểm tra hồi quy |
-| [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.1.0 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
-| [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.0 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
+| [BHH Developer Workflow](skills/bhh-developer-workflow/SKILL.md) | 1.0.1 | Change plans, code review and test evidence | Lập kế hoạch sửa code, kiểm duyệt và kiểm thử |
+| [BHH Agent Debugger](skills/bhh-agent-debugger/SKILL.md) | 1.0.1 | Reproduce, diagnose, fix and verify agent defects | Tái hiện, chẩn đoán, sửa lỗi và kiểm tra hồi quy |
+| [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.2.0 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
+| [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.1 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
 
 ### Agents & automation / Agent và tự động hóa
 
 | Skill | Version | English | Tiếng Việt |
 | --- | --- | --- | --- |
-| [BHH Automation Planner](skills/bhh-automation-planner/SKILL.md) | 1.0.0 | Workflow dependency, budget and approval checks | Kiểm tra phụ thuộc, ngân sách và phê duyệt |
-| [BHH Agent Orchestrator](skills/bhh-agent-orchestrator/SKILL.md) | 1.0.0 | Task planning, delegation and verified completion | Điều phối nhiệm vụ và xác minh hoàn thành |
-| [BHH Tool Integrator](skills/bhh-tool-integrator/SKILL.md) | 1.0.0 | API/MCP/CLI integration and write reconciliation | Tích hợp API/MCP/CLI và đối soát thao tác ghi |
-| [BHH Agent Evaluator](skills/bhh-agent-evaluator/SKILL.md) | 1.0.0 | Behavioral evaluation and evidence rubric | Đánh giá hành vi, tiêu chí và bằng chứng |
+| [BHH Automation Planner](skills/bhh-automation-planner/SKILL.md) | 1.0.1 | Workflow dependency, budget and approval checks | Kiểm tra phụ thuộc, ngân sách và phê duyệt |
+| [BHH Agent Orchestrator](skills/bhh-agent-orchestrator/SKILL.md) | 1.0.1 | Task planning, delegation and verified completion | Điều phối nhiệm vụ và xác minh hoàn thành |
+| [BHH Tool Integrator](skills/bhh-tool-integrator/SKILL.md) | 1.0.1 | API/MCP/CLI integration and write reconciliation | Tích hợp API/MCP/CLI và đối soát thao tác ghi |
+| [BHH Agent Evaluator](skills/bhh-agent-evaluator/SKILL.md) | 1.0.1 | Behavioral evaluation and evidence rubric | Đánh giá hành vi, tiêu chí và bằng chứng |
 
 ### Knowledge & chatbot / Tri thức và chatbot
 
 | Skill | Version | English | Tiếng Việt |
 | --- | --- | --- | --- |
-| [BHH Chatbot Designer](skills/bhh-chatbot-designer/SKILL.md) | 1.0.0 | Vietnamese chatbot design and conversation flows | Thiết kế chatbot tiếng Việt và luồng hội thoại |
-| [BHH Memory Manager](skills/bhh-memory-manager/SKILL.md) | 1.0.0 | Local SQLite memory with provenance and versions | Bộ nhớ SQLite có nguồn gốc và phiên bản |
-| [BHH Knowledge Grounding](skills/bhh-knowledge-grounding/SKILL.md) | 1.0.0 | Source-grounded answers and local keyword search | Trả lời có nguồn và tìm kiếm từ khóa cục bộ |
-| [BHH Context Optimizer](skills/bhh-context-optimizer/SKILL.md) | 0.1.0 | Context deduplication and agent checkpoints | Giảm trùng lặp ngữ cảnh và lưu mốc công việc |
-| [BHH Context Guard](skills/bhh-context-guard/SKILL.md) | 0.1.0 | Rule and state ledgers, handoff and literal constraint checks | Bảo toàn quy tắc, trạng thái, bàn giao và kiểm tra ràng buộc nguyên văn |
+| [BHH Chatbot Designer](skills/bhh-chatbot-designer/SKILL.md) | 1.0.1 | Vietnamese chatbot design and conversation flows | Thiết kế chatbot tiếng Việt và luồng hội thoại |
+| [BHH Memory Manager](skills/bhh-memory-manager/SKILL.md) | 1.0.1 | Local SQLite memory with provenance and versions | Bộ nhớ SQLite có nguồn gốc và phiên bản |
+| [BHH Knowledge Grounding](skills/bhh-knowledge-grounding/SKILL.md) | 1.0.1 | Source-grounded answers and local keyword search | Trả lời có nguồn và tìm kiếm từ khóa cục bộ |
+| [BHH Context Optimizer](skills/bhh-context-optimizer/SKILL.md) | 0.2.0 | Context deduplication and agent checkpoints | Giảm trùng lặp ngữ cảnh và lưu mốc công việc |
+| [BHH Context Guard](skills/bhh-context-guard/SKILL.md) | 0.1.1 | Rule and state ledgers, handoff and literal constraint checks | Bảo toàn quy tắc, trạng thái, bàn giao và kiểm tra ràng buộc nguyên văn |
 
 ### Creative / Sáng tạo
 
 | Skill | Version | English | Tiếng Việt |
 | --- | --- | --- | --- |
-| [BHH Creative Brief](skills/bhh-creative-brief/SKILL.md) | 1.0.0 | Shot timelines, captions and declared rights | Phân cảnh, caption và trạng thái quyền sử dụng |
-| [BHH Creative Director](skills/bhh-creative-director/SKILL.md) | alpha | Scene planning, budget and artifact checks | Điều phối sản xuất sáng tạo, ngân sách, kiểm tra đầu ra |
-| [BHH Image Creator](skills/bhh-image-creator/SKILL.md) | alpha | Image production and sprite export | Tạo ảnh và xuất tài nguyên sprite |
-| [BHH Video Creator](skills/bhh-video-creator/SKILL.md) | alpha | Video production and local media QA | Sản xuất video và kiểm tra media cục bộ |
+| [BHH Creative Brief](skills/bhh-creative-brief/SKILL.md) | 1.0.1 | Shot timelines, captions and declared rights | Phân cảnh, caption và trạng thái quyền sử dụng |
+| [BHH Creative Director](skills/bhh-creative-director/SKILL.md) | 0.1.0-alpha.1 | Scene planning, budget and artifact checks | Điều phối sản xuất sáng tạo, ngân sách, kiểm tra đầu ra |
+| [BHH Image Creator](skills/bhh-image-creator/SKILL.md) | 0.1.0-alpha.1 | Image production and sprite export | Tạo ảnh và xuất tài nguyên sprite |
+| [BHH Video Creator](skills/bhh-video-creator/SKILL.md) | 0.1.0-alpha.1 | Video production and local media QA | Sản xuất video và kiểm tra media cục bộ |
 
 [Download repository ZIP / Tải toàn bộ kho ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Browse folders / Xem thư mục](skills/) · [JSON catalog / Danh mục máy đọc](skills-catalog.json)
 

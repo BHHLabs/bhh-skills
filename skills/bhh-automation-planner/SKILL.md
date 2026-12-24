@@ -16,4 +16,7 @@ description: "Design bounded workflow automations with dependencies, cost contro
 - Mọi thao tác ghi ngoài cần phê duyệt hợp lệ và chống ghi trùng. Timeout chưa rõ kết quả phải đối soát trước thử lại; giới hạn lượt thử và thời gian. Không đưa bí mật vào prompt, kế hoạch hoặc log. Kiểm tra quyền kết nối thực tế.
 - Bàn giao quy trình, dữ liệu mẫu, kết quả quan sát và hướng dẫn dừng/khôi phục. Không báo đã lên lịch hoặc thao tác ngoài khi chưa xác nhận.
 
+## Cost and dependency gate / Cổng chi phí và phụ thuộc
+Use integer minor units and a single currency; “unknown” is not zero. Confirm approval against the actual operation, not the approval flag. The validator checks graph reachability in topological order, including long dependency chains; no steps run. / Không xem cờ phê duyệt là quyền thật; đo chi phí trước mỗi thao tác.
+
 Python 3.10+; standard library only. Use `python3` if needed. / Không cần API trả phí cho bộ kiểm tra.

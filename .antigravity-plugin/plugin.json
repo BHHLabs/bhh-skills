@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "bhh-skills-community",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "BHH Skills Community",
   "description": "17 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog.",
   "author": {
