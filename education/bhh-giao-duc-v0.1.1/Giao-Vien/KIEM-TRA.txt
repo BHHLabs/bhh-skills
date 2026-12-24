@@ -1,1 +1,0 @@
-Đã kiểm tra cấu trúc 4 skill, CSV mẫu, nội dung ZIP Claude khớp nguồn và 3 skill còn lại không đổi. Hai tình huống mới trong CA-THU.txt là tiêu chí nghiệm thu, chưa chạy mô hình trên các ứng dụng.
