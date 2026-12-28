@@ -86,7 +86,7 @@ def public_repo_target(url):
 
 def audit(root):
     errors = []
-    counts = dict(community=0, education=0, culture=0, education_zips=0, community_zips=0, culture_zips=0, markdown=0, html_links=0, repository_links=0)
+    counts = dict(community=0, education=0, culture=0, digital_verification=0, digital_verification_zips=0, education_zips=0, community_zips=0, culture_zips=0, markdown=0, html_links=0, repository_links=0)
     def check(ok, msg):
         if not ok: errors.append(msg)
     def guard(label, func):
@@ -167,7 +167,21 @@ def audit(root):
         with checked_zip(culture / f"BHH-Gia-Tri-Song-v{version}.zip") as z: exact_skill_zip(z, folder, folder.name)
         counts["culture_zips"] += 1
     guard("culture", culture_check)
-    active_dirs = {edu, culture}
+    digital = parse_release(root, "bhh-kiem-chung-thong-tin-so-v")
+    def digital_check():
+        folder = digital / "bhh-kiem-chung-thong-tin-so"
+        version = digital.name.split("-v", 1)[1]
+        label = f"BHH-Kiem-Chung-Thong-Tin-So-v{version}.zip"
+        errors.extend(validate_skill_header((folder / "SKILL.md").read_text(encoding="utf-8"), folder.name))
+        check((folder / "references/CA-THU.md").is_file(), "digital verification practice cases missing")
+        data = (digital / label).read_bytes()
+        expected = f"{hashlib.sha256(data).hexdigest()}  {label}"
+        check((digital / "SHA256SUMS.txt").read_text(encoding="utf-8").strip() == expected, "digital verification SHA-256 mismatch")
+        with checked_zip(io.BytesIO(data)) as z: exact_skill_zip(z, folder, folder.name)
+        counts["digital_verification"] += 1
+        counts["digital_verification_zips"] += 1
+    guard("digital verification", digital_check)
+    active_dirs = {edu, culture, digital}
     for f in root.rglob("*.md"):
         if ".git" in f.parts or "__pycache__" in f.parts: continue
         # Skip archives of older staged releases; audit active files only.

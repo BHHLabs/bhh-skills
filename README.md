@@ -39,6 +39,10 @@ Dành cho giáo viên, giảng viên, học sinh và sinh viên. Mỗi gói có 
 > Các gói tham chiếu chương trình và tài liệu giáo dục Việt Nam, không phải sản phẩm được Bộ GD&ĐT chứng nhận. Giáo viên cần kiểm tra lại trước khi sử dụng; tránh chia sẻ thông tin định danh người học.
 
 
+### Kiểm chứng thông tin số (v0.1.0)
+
+Tài nguyên bổ trợ THCS–THPT, tìm nguồn gốc tin và kiểm tra câu trả lời AI; phân biệt bằng chứng độc lập, ý kiến và thông tin chưa đủ căn cứ. [Hướng dẫn](education/bhh-kiem-chung-thong-tin-so-v0.1.0/bhh-kiem-chung-thong-tin-so/README.md) · [Tải ZIP](education/bhh-kiem-chung-thong-tin-so-v0.1.0/BHH-Kiem-Chung-Thong-Tin-So-v0.1.0.zip?raw=true) · [Ca thử](education/bhh-kiem-chung-thong-tin-so-v0.1.0/bhh-kiem-chung-thong-tin-so/references/CA-THU.md). Không tự cài cùng 8 gói.
+
 ### Giá trị sống và Tiếng Việt
 
 Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.2/BHH-Gia-Tri-Song-v1.0.2.zip?raw=true).

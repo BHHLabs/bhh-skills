@@ -31,7 +31,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 
 Vào [trang chọn môn và vai trò](https://bhhlabs.github.io/bhh-skills/subject-guide.html). Phần người dạy: giáo án trọn buổi → Soạn giáo án; học liệu không lấy điểm → Soạn tài liệu; hai mức hỗ trợ → Phân hóa; phiếu nhanh cuối tiết không điểm → Phiếu cuối tiết; đề lấy điểm/ma trận/đáp án → Ra đề; bài đã nộp → Chấm và phản hồi. Chấm chỉ đề xuất; người dạy chốt điểm. Đề cương học phần dùng cho Đại học.
 
-Phần người học: một điểm vướng → Gia sư; nhiều chủ đề/lịch ôn → Ôn tập; lỗi đã có bằng chứng → Sổ lỗi; nháp hoặc bài thuyết trình → Ra bài và thuyết trình; sản phẩm nghề an toàn → Luyện nghề; nghiên cứu học thuật → Nghiên cứu học thuật. Giá trị sống bổ trợ luyện không điểm; không xếp hạng phẩm chất. Đối chiếu [gói hiện hành](../education/README.md).
+Phần người học: một điểm vướng → Gia sư; nhiều chủ đề/lịch ôn → Ôn tập; lỗi đã có bằng chứng → Sổ lỗi; nháp hoặc bài thuyết trình → Ra bài và thuyết trình; sản phẩm nghề an toàn → Luyện nghề; nghiên cứu học thuật → Nghiên cứu học thuật. Giá trị sống bổ trợ luyện không điểm; không xếp hạng phẩm chất. Kiểm chứng tin mạng và câu trả lời AI ở THCS–THPT → Kiểm chứng thông tin số (skill độc lập, không lấy điểm); nghiên cứu nguồn cho luận văn → Nghiên cứu học thuật. Đối chiếu [gói hiện hành](../education/README.md).
 
 ## Ca ranh giới để đánh giá qua AI
 
