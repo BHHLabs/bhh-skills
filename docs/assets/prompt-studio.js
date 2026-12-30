@@ -5,7 +5,7 @@ function buildBhhSkillPrompt(current,d,answerLanguage,workMode){
   parts.push("THÔNG TIN CÔNG VIỆC:",...entries.map(x=>"- "+x.label+": "+x.value));
   if(entries.length!==current.fields.length)parts.push("- Thông tin chưa nhập: "+current.fields.filter((f,i)=>!(d.values[i]||"").trim()).map(f=>f.vi).join("; ")+". Chỉ hỏi nếu thiếu dữ kiện ảnh hưởng lớn; nếu không nêu giả định.");
   if(d.extra.trim())parts.push("- Yêu cầu thêm: "+d.extra.trim());
-  parts.push("QUY TRÌNH VÀ TIÊU CHÍ:",current.rule);
+  parts.push("QUY TRÌNH VÀ TIÊU CHÍ:",current.rule,"SẢN PHẨM BÀN GIAO:",current.deliverable);
   parts.push(workMode==="plan"?"Chỉ lập phương án hoặc bản nháp, không ghi ra hệ thống bên ngoài.":"Làm trực tiếp khi đủ dữ kiện và quyền; mọi thao tác bên ngoài phạm vi cho phép cần phê duyệt.");
   parts.push("Trả lời bằng "+(answerLanguage==="en"?"tiếng Anh":"tiếng Việt")+". Không bịa số liệu, tệp, kết quả kiểm thử hoặc quyền truy cập. Không sử dụng dữ liệu riêng tư, token hoặc dịch vụ trả phí nếu chưa được phép. Nêu kết quả thực, hạn chế và bước tiếp theo.");
   return parts.join("\n")

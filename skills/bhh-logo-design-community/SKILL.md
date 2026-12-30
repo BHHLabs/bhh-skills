@@ -2,7 +2,7 @@
 name: bhh-logo-design-community
 description: "Thiết kế logo app, shop, shop game, game, esports, mascot, thương hiệu, monogram, wordmark, favicon và app icon; rà soát hoặc làm mới logo, xây bộ nhận diện, xuất SVG/PNG và kiểm thử kích thước nhỏ. Logo/brand-mark design, redesign, critique and deliverable assets. Ưu tiên nguyên bản, tiếng Việt và công cụ cục bộ miễn phí."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   scope: "logo-design-and-brand-assets"
 ---
 

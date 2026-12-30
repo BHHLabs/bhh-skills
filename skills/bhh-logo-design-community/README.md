@@ -1,4 +1,4 @@
-# BHH Logo Design Community v1.1.0
+# BHH Logo Design Community v1.1.1
 
 Thiết kế logo nguyên bản, biểu tượng ứng dụng, favicon và bộ nhận diện. Hỗ trợ 12 nhóm ngành, đặc biệt logo Shop Game phong cách anime/chibi, hiệu ứng 3D nổi, lettering, mascot và bản dấu hiệu giản lược. Dùng phương pháp thiết kế từ brief, ý tưởng, dựng vector, kiểm tra thu nhỏ trước khi bàn giao. Không yêu cầu API riêng hoặc dịch vụ trả phí.
 

@@ -27,3 +27,21 @@ Mỗi nhóm có bản chính và biến thể theo nơi sử dụng. Kích thư�
 
 ## Chọn phong cách
 Anime/chibi, esports, 3D nổi/metallic, mascot hoạt hình, flat/geometric, premium, retro, huy hiệu, gradient/neon hoặc phong cách tự mô tả. Không tự trộn tất cả. Chọn một hướng chính, một đặc điểm khác biệt, một dấu hiệu nhận diện có thể thu nhỏ.
+
+## Brief nâng cao (dùng khi cần kết quả chi tiết)
+1. Tên hiển thị chính xác, viết hoa/thường, domain và slogan nếu có.
+2. Loại sản phẩm/thương hiệu, tệp người xem, định vị và cảm xúc muốn gợi.
+3. Dấu hiệu chủ đạo, mascot nguyên bản, vật thể và chi tiết trang trí được phép.
+4. Kiểu chữ, trọng tâm tên chính, slogan phụ, bố cục ngang/dọc/vuông, khoảng trống, độ dày viền và màu.
+5. Hiệu ứng (nếu có): chuyển sắc, khối nổi, viền, bóng, lửa/sóng; giới hạn để không che chữ.
+6. Nguồn tham khảo: chỉ rõ yếu tố học hỏi (bố cục, trọng lượng chữ, độ tương phản) và yếu tố tuyệt đối không chép.
+7. Nơi dùng, kích thước thực, nền alpha hoặc nền đặc, biến thể màu/đen/trắng, bản nhỏ, bộ icon.
+8. Kiểm ảnh thật trước bàn giao: tên chính tả, dấu, ký tự domain, cạnh cắt, alpha, độ tương phản nền, hình khối nhỏ, nền sáng/tối, quyền sử dụng.
+
+### Ví dụ yêu cầu theo thể loại
+- **Shop game anime:** chữ chính hư cấu HẢI TRÌNH SHOP, mascot thuyền trưởng chibi tự thiết kế và rương kho báu phía sau, chữ đậm nghiêng nổi xanh biển/vàng, viền có tương phản, sóng nhỏ không che chữ. Logo ngang PNG alpha, bản avatar chỉ biểu tượng, bản mono. Không sao chép logo, nhân vật hay domain của mẫu.
+- **Game phiêu lưu:** tên HÀNH TRÌNH SAO giả định, biểu tượng cửa sao và chữ custom, không khí cổ tích; full title màn hình mở và app icon 512 không chữ dài, favicon giản lược, SVG nếu thực dựng vector.
+- **App công nghệ:** tên ứng dụng hư cấu, symbol nhận ra ở 16px, đặc điểm hình khối duy nhất. PNG 192/512, icon maskable có khoảng an toàn, SVG đen/trắng; xem thử trong lưới app và nền sáng/tối.
+- **Shop ẩm thực:** tên giả định, lettering thân thiện có dấu tiếng Việt, biểu tượng gợi món nhưng không minh họa quá literal; bản tem 25mm, avatar, bảng hiệu, nền sáng/tối; kiểm legibility khi in nhỏ.
+
+Đây là mẫu lập brief, không phải logo đã tạo hoặc chứng nhận pháp lý.

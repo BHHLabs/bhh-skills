@@ -18,7 +18,7 @@ for(const item of data){
     if(f.choices){assert.ok(f.choices.includes(f.example));assert.equal(new Set(f.choices).size,f.choices.length)}
   }
   const prompt=buildBhhSkillPrompt(item,{values,extra:"Không dùng API trả phí."},"vi","direct");
-  assert.ok(prompt.includes(item.id)&&prompt.includes(item.rule)&&prompt.includes("tiếng Việt"));
+  assert.ok(prompt.includes(item.id)&&prompt.includes(item.rule)&&prompt.includes(item.deliverable)&&prompt.includes("tiếng Việt"));
   for(const v of values)assert.ok(prompt.includes(v));
   assert.ok(!prompt.includes("Thông tin chưa nhập"));
   const partial=buildBhhSkillPrompt(item,{values:[],extra:""},"en","plan");
@@ -27,5 +27,6 @@ for(const item of data){
   count+=2;
 }
 const logo=data.find(x=>x.id==="bhh-logo-design-community");
+assert.ok(logo.fields.length>=12);
 assert.ok(logo.fields[0].choices.length>=12&&logo.fields[1].choices.includes("Anime / chibi + lettering nổi"));
 console.log(count+" filled/empty prompt cases passed; catalog coverage, logo category/style, links verified (not model behavior).");
