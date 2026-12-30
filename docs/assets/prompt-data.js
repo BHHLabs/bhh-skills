@@ -721,8 +721,8 @@ const BHH_PROMPT_DATA = [
     "name": "BHH Minecraft Pack Bridge",
     "category": "Development / Lập trình",
     "description": {
-      "vi": "Kiểm và chuyển icon Java sang Bedrock/PE, tạo mapping Geyser",
-      "en": "Java-to-Bedrock 2D pack export, Geyser mapping and audit"
+      "vi": "Tải link ZIP có quyền, audit và chuyển icon Java sang Bedrock/PE, mapping Geyser",
+      "en": "Authorized ZIP download, Java-to-Bedrock 2D export and Geyser mapping"
     },
     "fields": [
       {
@@ -744,9 +744,14 @@ const BHH_PROMPT_DATA = [
         "example": "Paper 1.21.4, Geyser API v2.9.3+, Bedrock mục tiêu (xác minh thật)."
       },
       {
-        "vi": "Nguồn pack và mapping hiện có",
-        "en": "Pack files and mapping evidence",
-        "example": "Pack Java đã merge ZIP, base item + item_model hoặc CMD đã xác minh, PNG quyền sử dụng."
+        "vi": "Link ZIP trực tiếp HTTPS công khai hoặc tệp pack (không token riêng)",
+        "en": "Public direct HTTPS ZIP URL or pack file (no private token)",
+        "example": "Đính kèm Java pack ZIP đã merge; nếu có link HTTPS trực tiếp, tôi cho phép tải/chuyển texture có quyền."
+      },
+      {
+        "vi": "Quyền tải/chuyển và mapping hiện có",
+        "en": "Download/conversion authorization and mapping evidence",
+        "example": "Tôi có quyền tải/chuyển. Base item + item_model/CMD thật, PNG phẳng, spec.json nếu đã xác minh; không tải nhạc."
       },
       {
         "vi": "Loại tài nguyên cần chuyển",
@@ -759,8 +764,8 @@ const BHH_PROMPT_DATA = [
         "example": "PC thấy item nhưng PE thấy đồ vanilla; muốn .mcpack + custom_mappings, test server riêng."
       }
     ],
-    "rule": "Kiểm pack không giải nén tùy tiện; chốt version, namespace, mapping và texture thật. Chỉ build 2D với bằng chứng exact và spec đã xác minh, dùng Rainbow cho phần phức tạp; không hứa chuyển toàn bộ. Kiểm manifest UUID, atlas, mapping v2; giữ plugin và server gốc, sao lưu trước thử.",
-    "deliverable": "Audit JSON, pack.mcpack và custom_mappings nếu đủ dữ liệu phẳng, báo cáo file và SHA, hướng dẫn triển khai và checklist PE; liệt kê nội dung chưa hỗ trợ hoặc chưa test trong game."
+    "rule": "Nếu thiếu nguồn hãy hỏi link ZIP trực tiếp HTTPS hoặc tệp local và quyền tải/chuyển; không dán token/cookie/link private vào prompt công khai. Chỉ tải trực tiếp sau khi có quyền: process --url-stdin --authorized-download --out thư-mục-mới; giới hạn ZIP 128 MiB/60s, public IP được xác minh/TLS, không redirect/proxy/login/TeraBox. Link Drive/Library private dùng connector được cấp quyền hoặc tệp local. Luôn audit, không giải nén/chạy pack. Nếu có mapping exact và spec đã xác minh, thêm --spec spec.json để tự build và verify 2D thực. Thiếu spec: mapping draft từ model phẳng trực tiếp; hỏi base item/CMD/ID còn thiếu, không bịa. Chọn Rainbow cho phần phức tạp; không chuyển audio/3D/furniture/UI tự động. Kiểm manifest UUID, atlas, mapping v2; không sửa server gốc.",
+    "deliverable": "audit.json, mapping-draft.json, pipeline-report.json; pack.mcpack và custom_mappings thật chỉ khi spec đủ điều kiện, báo cáo SHA và verify, hướng dẫn triển khai và checklist PE; liệt kê nội dung chưa hỗ trợ và chưa test trong game."
   },
   {
     "id": "bhh-web-qa",

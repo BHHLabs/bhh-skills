@@ -9,7 +9,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Agent Debugger | Agent/chatbot đang lỗi có log, trạng thái, ca tái hiện | Chatbot Designer cho thiết kế hội thoại mới; Evaluator cho đánh giá tập ca |
 | Skill Doctor | Kiểm tra tĩnh skill trước khi cài/phát hành | Agent Evaluator cho hành vi thật; không chạy mã lạ |
 | Local Deployer | Dự án đã có, cần setup/chạy/dừng/khôi phục | Tool Integrator cho hợp đồng API; Developer Workflow cho sửa mã |
-| Minecraft Pack Bridge | PC Java → Bedrock/PE, resource pack và Geyser mappings | Image Creator cho ảnh độc lập; Developer Workflow cho plugin/game server mới |
+| Minecraft Pack Bridge | Link ZIP có quyền / pack PC Java → audit, Bedrock/PE 2D và Geyser mappings | Image Creator cho ảnh độc lập; Developer Workflow cho plugin/game server mới |
 | Web QA | Web đã có lỗi trình duyệt/mobile/PWA cần tái hiện và nghiệm thu | Web Studio để thiết kế mới; không báo thiết bị thật từ viewport giả lập |
 | Cloudflare Deploy | Publish Pages/Workers, domain, HTTPS, Admin/D1 | Local Deployer cho local; Web Studio xây giao diện |
 | Web Studio | Thiết kế/xây website responsive có luồng chức năng | Developer Workflow cho sửa code không liên quan website |

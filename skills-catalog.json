@@ -259,11 +259,11 @@
     {
       "id": "bhh-minecraft-pack-bridge",
       "name": "BHH Minecraft Pack Bridge",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Development / Lập trình",
       "description": {
-        "en": "Java-to-Bedrock 2D pack export, Geyser mapping and audit",
-        "vi": "Kiểm và chuyển icon Java sang Bedrock/PE, tạo mapping Geyser"
+        "vi": "Tải link ZIP có quyền, audit và chuyển icon Java sang Bedrock/PE, mapping Geyser",
+        "en": "Authorized ZIP download, Java-to-Bedrock 2D export and Geyser mapping"
       },
       "entrypoint": "skills/bhh-minecraft-pack-bridge/SKILL.md"
     },

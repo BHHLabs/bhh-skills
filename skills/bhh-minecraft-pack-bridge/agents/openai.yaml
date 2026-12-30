@@ -1,4 +1,4 @@
 interface:
   display_name: "BHH Minecraft Pack Bridge"
-  short_description: "Kiểm và chuyển pack Java sang Bedrock cho Geyser"
-  default_prompt: "Dùng $bhh-minecraft-pack-bridge kiểm pack Java và mapping Geyser, phân loại nội dung chuyển được thực tế."
+  short_description: "Nhận link/ZIP và chuyển icon Java sang Bedrock"
+  default_prompt: "Dùng $bhh-minecraft-pack-bridge hỏi link ZIP HTTPS trực tiếp hoặc tệp pack Java có quyền; tải an toàn, audit, chuyển icon 2D khi đủ mapping Geyser thật và báo phần cần xác minh."

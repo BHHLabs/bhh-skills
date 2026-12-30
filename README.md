@@ -49,7 +49,7 @@ Tài nguyên bổ trợ THCS–THPT, tìm nguồn gốc tin và kiểm tra câu 
 
 Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.2/BHH-Gia-Tri-Song-v1.0.2.zip?raw=true).
 
-## BHH Community · v1.6.0
+## BHH Community · v1.7.0
 
 **27 kỹ năng miễn phí** giúp bạn làm việc có phương pháp, từ ý tưởng đến kết quả. Thư viện gồm bốn nhóm:
 
@@ -72,7 +72,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | [BHH Novel Creator](skills/bhh-novel-creator-community/README.md) | Lên đề cương, viết chương và quản lý tính liên tục của truyện. | [ZIP](downloads/bhh-novel-creator-community-v1.0.0.zip?raw=true) |
 | [BHH Stock Watch](skills/bhh-stock-watch-community/README.md) | Theo dõi thị trường chứng khoán với dữ liệu có nguồn và thời điểm. | [ZIP](downloads/bhh-stock-watch-community-v1.0.0.zip?raw=true) |
 | [BHH Logo Design](skills/bhh-logo-design-community/README.md) | Thiết kế logo, favicon, app icon và kiểm thử SVG. | [ZIP](downloads/bhh-logo-design-community-v1.1.1.zip?raw=true) |
-| [BHH Minecraft Pack Bridge](skills/bhh-minecraft-pack-bridge/README.md) | Chuyển pack Java sang Bedrock/PE, tạo mapping Geyser và kiểm lỗi. | [ZIP](downloads/bhh-minecraft-pack-bridge-v1.0.0.zip?raw=true) |
+| [BHH Minecraft Pack Bridge](skills/bhh-minecraft-pack-bridge/README.md) | Nhận link ZIP/tệp pack có quyền, tự audit và chuyển icon 2D với mapping thật. | [ZIP](downloads/bhh-minecraft-pack-bridge-v1.1.0.zip?raw=true) |
 | [BHH Web QA](skills/bhh-web-qa/README.md) | Kiểm thử web/PWA trên trình duyệt thật, responsive và hồi quy. | [ZIP](downloads/bhh-web-qa-v1.0.0.zip?raw=true) |
 | [BHH Cloudflare Deploy](skills/bhh-cloudflare-deploy/README.md) | Triển khai Cloudflare Pages/Workers, domain, D1 và admin. | [ZIP](downloads/bhh-cloudflare-deploy-v1.0.0.zip?raw=true) |
 | [BHH Game Asset Studio](skills/bhh-game-asset-studio/README.md) | Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game. | [ZIP](downloads/bhh-game-asset-studio-v1.0.0.zip?raw=true) |
@@ -106,7 +106,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.1 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
 | [BHH Code Loop Community](skills/bhh-code-loop-community/SKILL.md) | 1.0.0 | Measured code optimization and regression testing | Tối ưu mã nguồn có đo lường, kiểm thử hồi quy |
 | [BHH Web Studio Community](skills/bhh-web-studio-community/SKILL.md) | 1.3.3 | UI/UX research, palettes, icons, PHP and assistant widgets | Nghiên cứu UI/UX, bảng màu, icon, PHP và trợ lý web |
-| [BHH Minecraft Pack Bridge](skills/bhh-minecraft-pack-bridge/SKILL.md) | 1.0.0 | Java-to-Bedrock 2D pack export, Geyser mapping and audit | Kiểm và chuyển icon Java sang Bedrock/PE, tạo mapping Geyser |
+| [BHH Minecraft Pack Bridge](skills/bhh-minecraft-pack-bridge/SKILL.md) | 1.1.0 | Authorized ZIP download, Java-to-Bedrock 2D export and Geyser mapping | Tải link ZIP có quyền, audit và chuyển icon Java sang Bedrock/PE, mapping Geyser |
 | [BHH Web QA](skills/bhh-web-qa/SKILL.md) | 1.0.0 | Browser smoke, responsive and web regression QA | Kiểm thử web/PWA trên trình duyệt thật, responsive và hồi quy |
 | [BHH Cloudflare Deploy](skills/bhh-cloudflare-deploy/SKILL.md) | 1.0.0 | Cloudflare deployment, domains, Worker, D1 and admin | Triển khai Cloudflare Pages/Workers, domain, D1 và admin |
 
@@ -157,7 +157,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 
 [Rà soát toàn bộ thư viện ngày 25/12/2026](docs/public-audit-2026-12-25.md) · [Kiểm tra gói, metadata và liên kết](scripts/verify_public_library.py) · [Kiểm prompt](scripts/test_page_prompts.js).
 
-- [Nhật ký phát hành v1.6.0](docs/community-v1.6.0.md) · [v1.5.0](docs/community-v1.5.0.md) · [v1.4.0](docs/community-v1.4.0.md) · [v1.3.0](docs/community-v1.3.0.md) · [v1.2.0](docs/community-v1.2.0.md) · [v1.1.0](docs/community-v1.1.0.md)
+- [Nhật ký phát hành v1.7.0](docs/community-v1.7.0.md) · [v1.6.0](docs/community-v1.6.0.md) · [v1.5.0](docs/community-v1.5.0.md) · [v1.4.0](docs/community-v1.4.0.md) · [v1.3.0](docs/community-v1.3.0.md) · [v1.2.0](docs/community-v1.2.0.md) · [v1.1.0](docs/community-v1.1.0.md)
 - [BHH Agent & Chatbot](docs/agent-chatbot-pack.md) · [Ví dụ tiếng Việt](docs/agent-chatbot-examples.md)
 - [Hướng dẫn Community Expansion](docs/community-expansion.md)
 - [Kiểm tra cấu trúc và các bộ test cục bộ](scripts/verify_community.py) · [Hướng dẫn kỹ thuật Skill Doctor (Việt–Anh)](docs/skill-doctor-install.md)

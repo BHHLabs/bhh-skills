@@ -1,14 +1,19 @@
 ---
 name: bhh-minecraft-pack-bridge
-description: "Chuyển tài nguyên Minecraft Java PC sang Bedrock/PE cho Geyser, kiểm pack ItemsAdder, Nexo, Oraxen, tạo .mcpack và Geyser custom_mappings cho icon 2D đã xác minh, hướng dẫn Rainbow cho model 3D/khối/âm thanh; phân tích lỗi PC thấy nhưng PE không thấy. Java-to-Bedrock resource pack bridge and diagnostics."
+description: "Nhận link ZIP HTTPS trực tiếp hoặc tệp pack Java PC, tải có quyền, audit và chuyển tài nguyên sang Bedrock/PE cho Geyser, kiểm pack ItemsAdder, Nexo, Oraxen, tạo .mcpack và Geyser custom_mappings cho icon 2D đã xác minh, hướng dẫn Rainbow cho model 3D/khối/âm thanh; phân tích lỗi PC thấy nhưng PE không thấy. Java-to-Bedrock resource pack bridge and diagnostics."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   scope: "minecraft-java-bedrock-pack-conversion"
 ---
 
 # BHH Minecraft Pack Bridge
 
 Dành cho chủ server Minecraft Java dùng Geyser để người chơi Bedrock/PE kết nối. Không thay đổi plugin hoặc server gốc chỉ vì cần đổi giao diện trên PE.
+
+## Bắt đầu: hỏi nguồn pack
+Nếu chưa có tệp, hỏi: **"Anh gửi link HTTPS tải trực tiếp ZIP resource pack Java đã merge, hoặc đính kèm ZIP cho em nhé; anh có quyền tải và chuyển pack này không?"** Không đòi URL có token riêng, cookie, mật khẩu; nếu link Drive riêng hoặc Library, dùng connector được cấp quyền hoặc người dùng tải ZIP bằng ứng dụng chính thức và đính kèm. Không vượt đăng nhập/CAPTCHA/TeraBox, không tự theo redirect, không fetch nguồn khác. Không tự tải nhạc bảo hộ từ bên ngoài; chỉ cần texture/icon có quyền, không xuất âm thanh.
+
+Khi người dùng cho phép tải direct HTTPS, chạy `process --url-stdin --authorized-download --out output-new` (nhập URL ở stdin; tránh lộ query trong lịch sử shell/log). Tự audit ngay khi có ZIP hợp lệ. Nếu có `--spec spec.json` với mapping thật do người dùng cung cấp hoặc xác minh, tự build và verify .mcpack + JSON. Nếu chưa đủ, ghi bản nháp mapping từ các model phẳng trực tiếp có bằng chứng, không bịa base item/CMD hoặc Bedrock ID, hỏi đúng mục còn thiếu. Không dựng spec tự xác nhận từ JSON do pack mang theo. Đây là pipeline tự động có điều kiện, không phải converter toàn bộ pack.
 
 ## Chế độ và điều kiện
 - **Audit:** kiểm ZIP hoặc thư mục pack đã xuất. Xác định pack.mcmeta, assets, namespace, texture, model, item definitions, blockstate, font, âm thanh; phân biệt pack Java, pack Bedrock và thư mục plugin/config. Ghi loại bằng chứng, không đoán plugin từ tên file tùy ý.
@@ -29,6 +34,8 @@ Dành cho chủ server Minecraft Java dùng Geyser để người chơi Bedrock/
 6. Bàn giao file, danh sách item đã chuyển/không chuyển, lỗi và hướng dẫn sao lưu/cài đặt. Dùng đúng thư mục Geyser thực tế; custom content bật theo cấu hình phiên bản. Chỉ restart test khi được phép.
 
 ## Công cụ cục bộ
+- `python scripts/pack_bridge.py process --url-stdin --authorized-download --out output-new` → nhập URL ZIP HTTPS đã được cho phép; tải vào thư mục tạm, nghiệm thu giới hạn (128 MiB, 60 giây; chỉ public IP được xác minh, TLS, không proxy/redirect/login), audit, mapping-draft.json, pipeline-report.json. Không lưu URL/query bí mật trong báo cáo. Link không phù hợp thì dùng file local.
+- `python scripts/pack_bridge.py process input.zip --spec spec.json --out output-new` (hoặc thư mục pack local). Khi spec đủ dữ liệu xác minh, tự audit → build → verify → bàn giao .mcpack thật, custom_mappings JSON, báo cáo và hash. Với link, thêm `--spec spec.json` vào lệnh stdin trên. Không spec → audit + draft, không tạo .mcpack giả.
 - `python scripts/pack_bridge.py audit input.zip` hoặc thư mục → JSON inventory đọc tĩnh, không giải nén ZIP, không chạy nội dung.
 - `python scripts/pack_bridge.py build-2d input.zip spec.json --out output-new` → thật sự tạo `pack.mcpack`, `custom_mappings/bhh_items.json`, `report.json` trong thư mục mới. Chỉ chuyển PNG 2D với mapping xác minh, Geyser v2. Không convert 3D tự động, không ghi server.
 - `python scripts/pack_bridge.py verify output-new/pack.mcpack output-new/custom_mappings/bhh_items.json` → kiểm tĩnh manifest, atlas và mapping v2 thuộc phạm vi hẹp. Không đánh giá render/client.

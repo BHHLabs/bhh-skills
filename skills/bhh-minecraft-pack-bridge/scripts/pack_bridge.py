@@ -20,6 +20,7 @@ import zlib
 MAX_FILES=30000
 MAX_TOTAL=512*1024*1024
 MAX_MEMBER=16*1024*1024
+MAX_ARCHIVE=512*1024*1024
 MAX_SPEC=1024*1024
 MAX_ITEMS=1000
 ID=re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+")
@@ -58,19 +59,23 @@ def safe_path(name):
 
 class Pack:
     def __init__(self,source):
-        self.source=Path(source);self.z=None;self.entries={};self.fold=set();self.total=0
+        self.source=Path(source);self.z=None;self.entries={};self.fold=set();self.folders={};self.total=0
         try:
             if self.source.is_symlink():fail("source cannot be a symlink")
             if self.source.is_dir():
                 for folder,dirs,files in os.walk(self.source,followlinks=False):
                     for d in dirs:
                         if (Path(folder)/d).is_symlink():fail("symlink directory rejected")
+                        self.add_folder((Path(folder)/d).relative_to(self.source).as_posix())
                     for n in files:
                         p=Path(folder)/n
                         if p.is_symlink() or not p.is_file():fail("nonregular file rejected")
                         self.add(p.relative_to(self.source).as_posix(),p.stat().st_size,p)
             else:
+                if not self.source.is_file() or self.source.stat().st_size>MAX_ARCHIVE:fail("ZIP source missing or too large")
                 self.z=zipfile.ZipFile(self.source)
+                if len(self.z.infolist())>MAX_FILES:fail("ZIP entry count limit exceeded")
+                explicit_dirs=set()
                 for info in self.z.infolist():
                     n=info.filename.rstrip("/") if info.is_dir() else info.filename
                     safe_path(n)
@@ -78,7 +83,10 @@ class Pack:
                     if stat.S_ISLNK(info.external_attr>>16) or kind not in (0,stat.S_IFREG,stat.S_IFDIR):
                         fail("nonregular ZIP member rejected")
                     if info.flag_bits&1:fail("encrypted ZIP member not supported")
-                    if not info.is_dir():self.add(n,info.file_size,info)
+                    if info.is_dir():
+                        if n.casefold() in explicit_dirs:fail("duplicate directory entry")
+                        explicit_dirs.add(n.casefold());self.add_folder(n)
+                    else:self.add(n,info.file_size,info)
             for name in self.entries:
                 p=PurePosixPath(name)
                 if any(parent.as_posix() in self.entries for parent in p.parents if str(parent)!="."):
@@ -86,9 +94,19 @@ class Pack:
         except Exception:
             self.close();raise
 
+    def add_folder(self,name):
+        safe_path(name)
+        for folder in [name,*[p.as_posix() for p in PurePosixPath(name).parents if str(p)!="."]]:
+            key=folder.casefold()
+            if key in self.fold or (key in self.folders and self.folders[key]!=folder):fail("file/folder or case-colliding directory path")
+            self.folders[key]=folder
+            if len(self.folders)>MAX_FILES:fail("directory count limit exceeded")
+
     def add(self,name,size,ref):
         safe_path(name)
-        if name.casefold() in self.fold:fail(f"duplicate or case-colliding path: {name!r}")
+        if name.casefold() in self.fold or name.casefold() in self.folders:fail(f"duplicate or case-colliding path: {name!r}")
+        parent=PurePosixPath(name).parent
+        if str(parent)!=".":self.add_folder(parent.as_posix())
         if size>MAX_MEMBER:fail(f"file exceeds {MAX_MEMBER} bytes: {name}")
         self.total+=size
         if len(self.entries)>=MAX_FILES or self.total>MAX_TOTAL:fail("pack exceeds bounded inspection limits")
@@ -318,16 +336,22 @@ def main(argv=None):
     a=sub.add_parser("audit");a.add_argument("source",type=Path)
     b=sub.add_parser("build-2d");b.add_argument("source",type=Path);b.add_argument("spec",type=Path);b.add_argument("--out",required=True,type=Path)
     v=sub.add_parser("verify");v.add_argument("source",type=Path);v.add_argument("mapping",type=Path)
+    q=sub.add_parser("process");q.add_argument("source",nargs="?");q.add_argument("--url-stdin",action="store_true");q.add_argument("--authorized-download",action="store_true");q.add_argument("--spec",type=Path);q.add_argument("--out",required=True,type=Path)
     args=p.parse_args(argv)
     try:
-        with Pack(args.source) as pack:
-            if args.cmd=="audit":res=audit(pack)
-            elif args.cmd=="build-2d":
-                if args.spec.stat().st_size>MAX_SPEC:fail("spec too large")
-                res=build(pack,loads(args.spec.read_bytes()),args.out)
-            else:
-                if args.mapping.stat().st_size>MAX_SPEC:fail("mapping too large")
-                res=verify(pack,loads(args.mapping.read_bytes()))
+        if args.cmd=="process":
+            from pipeline import process
+            # This module may be launched as __main__; provide the existing bridge API.
+            res=process(args,sys.modules[__name__])
+        else:
+            with Pack(args.source) as pack:
+                if args.cmd=="audit":res=audit(pack)
+                elif args.cmd=="build-2d":
+                    if args.spec.stat().st_size>MAX_SPEC:fail("spec too large")
+                    res=build(pack,loads(args.spec.read_bytes()),args.out)
+                else:
+                    if args.mapping.stat().st_size>MAX_SPEC:fail("mapping too large")
+                    res=verify(pack,loads(args.mapping.read_bytes()))
         print(json.dumps(res,ensure_ascii=False,indent=2));return 0
     except (ValueError,OSError,RuntimeError,zipfile.BadZipFile,UnicodeError) as exc:
         print("Error: "+str(exc),file=sys.stderr);return 2
