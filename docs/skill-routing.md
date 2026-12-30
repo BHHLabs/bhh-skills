@@ -23,6 +23,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Creative Brief | Brief, storyboard, timeline, quyền tài nguyên, caption trước sản xuất | Creative Director quản lý nhiều cảnh; không báo đã render |
 | Creative Director | Điều phối nhiều cảnh, liên tục hình/âm, ngân sách và manifest | Image/Video Creator render tài nguyên cụ thể |
 | Image Creator | Tạo/chỉnh ảnh, sprite, asset và kiểm ảnh thực | Creative Brief cho kế hoạch; Video Creator cho clip |
+| Logo Design | Thiết kế logo, làm mới, phê bình, favicon và bộ nhận diện | Image Creator cho minh họa/sprite; Web Studio cho giao diện website |
 | Video Creator | Dựng/render video có kiểm media, lời đọc/caption nếu được phép | Creative Director cho quản lý dự án nhiều cảnh; không báo video từ prompt |
 | Viết Như Người | Rà/biên tập văn bản tự nhiên theo 12 quy tắc, giữ dữ kiện và giọng | Novel Creator cho canon, chương, mốc dài hạn; không nhận diện tác giả AI |
 | Novel Creator | Sáng tác truyện và quản lý canon/chương/checkpoint | Viết Như Người rà văn bản độc lập; không tự xuất bản |

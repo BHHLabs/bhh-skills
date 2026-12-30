@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 22,
+  "count": 23,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -244,6 +244,17 @@
         "vi": "Theo dõi chứng khoán Việt Nam, dữ liệu có thời điểm và nguồn"
       },
       "entrypoint": "skills/bhh-stock-watch-community/SKILL.md"
+    },
+    {
+      "id": "bhh-logo-design-community",
+      "name": "BHH Logo Design Community",
+      "version": "1.0.0",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Original logo design, SVG checks and brand assets",
+        "vi": "Thiết kế logo nguyên bản, kiểm SVG và bộ nhận diện"
+      },
+      "entrypoint": "skills/bhh-logo-design-community/SKILL.md"
     }
   ]
 }

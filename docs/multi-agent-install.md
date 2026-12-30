@@ -1,6 +1,6 @@
 # Multi-agent installation / Cài đặt đa AI Agent
 
-BHH Skills Community gồm 22 kỹ năng miễn phí theo giấy phép MIT. Chọn cách cài tương ứng với ứng dụng AI của bạn; thư viện không yêu cầu đăng ký dịch vụ trả phí. / BHH Skills Community includes 22 free MIT-licensed skills. Choose the installation instructions for your AI application. No paid service subscription is required by the library.
+BHH Skills Community gồm 23 kỹ năng miễn phí theo giấy phép MIT. Chọn cách cài tương ứng với ứng dụng AI của bạn; thư viện không yêu cầu đăng ký dịch vụ trả phí. / BHH Skills Community includes 23 free MIT-licensed skills. Choose the installation instructions for your AI application. No paid service subscription is required by the library.
 
 ## Antigravity (App, CLI, IDE)
 

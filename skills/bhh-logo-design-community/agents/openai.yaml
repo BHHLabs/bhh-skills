@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Logo Design"
+  short_description: "Thiết kế logo, kiểm SVG và xuất bộ nhận diện"
+  default_prompt: "Dùng $bhh-logo-design-community để thiết kế logo nguyên bản và kiểm tra các kích thước thực tế."

@@ -6,7 +6,7 @@
 
 BHH Skills cung cấp các hướng dẫn AI có thể sử dụng lại. Bạn có thể chọn đúng kỹ năng cho nhu cầu của mình, từ soạn giáo án, luyện tập và ra đề đến lập trình, thiết kế website, viết truyện và quản lý công việc.
 
-**22 skill Community · 8 gói giáo dục · 4 cấp học · MIT License**
+**23 skill Community · 8 gói giáo dục · 4 cấp học · MIT License**
 
 ## Bắt đầu nhanh
 
@@ -47,9 +47,9 @@ Tài nguyên bổ trợ THCS–THPT, tìm nguồn gốc tin và kiểm tra câu 
 
 Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.2/BHH-Gia-Tri-Song-v1.0.2.zip?raw=true).
 
-## BHH Community · v1.3.0
+## BHH Community · v1.4.0
 
-**22 kỹ năng miễn phí** giúp bạn làm việc có phương pháp, từ ý tưởng đến kết quả. Thư viện gồm bốn nhóm:
+**23 kỹ năng miễn phí** giúp bạn làm việc có phương pháp, từ ý tưởng đến kết quả. Thư viện gồm bốn nhóm:
 
 | Nhóm | Công việc |
 | --- | --- |
@@ -58,7 +58,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | Tri thức & chatbot | Quản lý ngữ cảnh, khai thác tài liệu, thiết kế chatbot và theo dõi thông tin thị trường. |
 | Sáng tạo | Viết văn bản, phát triển truyện, lập kịch bản, thiết kế ảnh và dựng video. |
 
-[Bảng chọn đúng skill theo công việc](docs/skill-routing.md) · [Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 22 skill](#all-22-community-skills--danh-mục-22-skill-miễn-phí)
+[Bảng chọn đúng skill theo công việc](docs/skill-routing.md) · [Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 23 skill](#all-23-community-skills--danh-mục-22-skill-miễn-phí)
 
 ### Kỹ năng nổi bật
 
@@ -69,6 +69,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | [BHH Web Studio](skills/bhh-web-studio-community/README.md) | Chọn nhiều loại web, stack, màu, trợ lý, phân trang và logic chức năng. [Chọn prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html) | [ZIP](downloads/bhh-web-studio-community-v1.3.2.zip?raw=true) |
 | [BHH Novel Creator](skills/bhh-novel-creator-community/README.md) | Lên đề cương, viết chương và quản lý tính liên tục của truyện. | [ZIP](downloads/bhh-novel-creator-community-v1.0.0.zip?raw=true) |
 | [BHH Stock Watch](skills/bhh-stock-watch-community/README.md) | Theo dõi thị trường chứng khoán với dữ liệu có nguồn và thời điểm. | [ZIP](downloads/bhh-stock-watch-community-v1.0.0.zip?raw=true) |
+| [BHH Logo Design](skills/bhh-logo-design-community/README.md) | Thiết kế logo, favicon, app icon và kiểm thử SVG. | [ZIP](downloads/bhh-logo-design-community-v1.0.0.zip?raw=true) |
 
 ### Cài đặt bộ Community
 
@@ -83,7 +84,7 @@ Chọn cách phù hợp với ứng dụng AI của bạn. Các gói Giáo dục
 
 > Việc cài trực tiếp tùy phiên bản và tài khoản AI; chưa kiểm thử trên mọi nền tảng. Nếu không có chức năng cài skill, dùng cách dán SKILL.md vào chat.
 
-## All 22 Community skills / Danh mục 22 skill miễn phí
+## All 23 Community skills / Danh mục 23 skill miễn phí
 
 [Development / Lập trình](#development--lập-trình) · [Agents & automation / Agent và tự động hóa](#agents--automation--agent-và-tự-động-hóa) · [Knowledge & chatbot / Tri thức và chatbot](#knowledge--chatbot--tri-thức-và-chatbot) · [Creative / Sáng tạo](#creative--sáng-tạo)
 
@@ -130,6 +131,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | [BHH Video Creator](skills/bhh-video-creator/SKILL.md) | 0.1.0-alpha.1 | Video production and local media QA | Sản xuất video và kiểm tra media cục bộ |
 | [BHH Viết Như Người](skills/bhh-viet-nghiem-ngat/SKILL.md) | 1.0.0 | Natural writing and editing with 12 strict rules | Viết tự nhiên, biên tập và rà lỗi theo 12 quy tắc |
 | [BHH Novel Creator Community](skills/bhh-novel-creator-community/SKILL.md) | 1.0.0 | Novel outlining, chapter drafts and continuity checks | Lập đề cương, viết chương và kiểm tra tính liên tục |
+| [BHH Logo Design Community](skills/bhh-logo-design-community/SKILL.md) | 1.0.0 | Original logo design, SVG checks and brand assets | Thiết kế logo nguyên bản, kiểm SVG và bộ nhận diện |
 
 [Tải toàn bộ thư viện ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Duyệt thư mục skill](skills/) · [Danh mục JSON](skills-catalog.json)
 
@@ -144,7 +146,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 
 [Rà soát toàn bộ thư viện ngày 25/12/2026](docs/public-audit-2026-12-25.md) · [Kiểm tra gói, metadata và liên kết](scripts/verify_public_library.py) · [Kiểm prompt](scripts/test_page_prompts.js).
 
-- [Nhật ký phát hành v1.3.0](docs/community-v1.3.0.md) · [v1.2.0](docs/community-v1.2.0.md) · [v1.1.0](docs/community-v1.1.0.md)
+- [Nhật ký phát hành v1.4.0](docs/community-v1.4.0.md) · [v1.3.0](docs/community-v1.3.0.md) · [v1.2.0](docs/community-v1.2.0.md) · [v1.1.0](docs/community-v1.1.0.md)
 - [BHH Agent & Chatbot](docs/agent-chatbot-pack.md) · [Ví dụ tiếng Việt](docs/agent-chatbot-examples.md)
 - [Hướng dẫn Community Expansion](docs/community-expansion.md)
 - [Kiểm tra cấu trúc và các bộ test cục bộ](scripts/verify_community.py) · [Hướng dẫn kỹ thuật Skill Doctor (Việt–Anh)](docs/skill-doctor-install.md)
