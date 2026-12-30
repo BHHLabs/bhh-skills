@@ -1,0 +1,4 @@
+# Export PNG theo nhóm và ID
+Spec JSON có mảng assets, mỗi phần tử chứa group (a-z, 0-9, dấu gạch nối), id nguyên dương, file đường dẫn tương đối tính từ spec, pivot hai số nguyên pixel trên canvas x4, mode pixel/hd. ID chỉ cần duy nhất trong cùng nhóm; mỗi nhóm dùng thư mục x1–x4. Canvas x4 phải chia hết cho 4; script không tự pad/crop hoặc đoán pivot. Ảnh nguồn phải PNG tĩnh, alpha không bắt buộc (tile nền có thể kín); pixel mode giữ palette qua nearest-neighbour. Manifest lưu size và pivot tại x4, tỷ lệ normalized và SHA-256 từng PNG. Pivot dùng tọa độ liên tục của mép canvas [0,width] × [0,height], engine chuyển hệ trục nếu cần. Không phải định dạng atlas hay engine native.
+
+Dùng ảnh chính chủ hoặc được phép. Kiểm alpha thật và các phần bằng mắt. Helper đọc cùng thư mục spec, không theo symlink, không ghi đè thư mục tồn tại. Xuất nhiều ID theo nhóm icon/part/effect/tileset tùy ý; ID không tự renumber vì có thể phá loader cũ.

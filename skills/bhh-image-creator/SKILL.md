@@ -1,6 +1,6 @@
 ---
 name: bhh-image-creator
-description: Create and edit actual images, logos, banners, illustrations, product imagery, UI, transparent sprites and game asset packs using available native AI tools, MCP, paid APIs or local models. Use for image generation, style transfer, inpainting, outpainting, visual consistency, sprite export and image quality assurance across AI agents. Return prompts alone only when requested or when rendering is unavailable.
+description: Create or edit actual images, illustrations, banners, product imagery and transparent assets using available authorized image tools. Use for rendering, style transfer, inpainting, outpainting, visual consistency and image QA. For structured game-art production or brand identity, route to Game Asset Studio or Logo Design when available; render individual assets as needed. Return prompts alone only when requested or rendering is unavailable.
 ---
 
 # BHH Image Creator
@@ -11,6 +11,10 @@ Giao tiếp bằng tiếng Việt mặc định. Xác định đầu ra: ảnh m
 - Trong Codex, kiểm tra công cụ hoặc connector tạo ảnh thực sự được cấp; không giả định có API, khóa hoặc quyền truy cập. Nếu không có, báo rõ và đề nghị nhập ảnh nguồn từ ChatGPT. Chỉ dùng công cụ vẽ lập trình khi phù hợp với đầu ra hoặc được yêu cầu.
 - Giữ nhất quán phong cách, tỷ lệ, palette và chi tiết tham chiếu. Với nhiều theme, làm từng theme, kiểm tra trước khi chuyển tiếp. Không tự tuyên bố đã tạo ảnh chưa có.
 - Nếu chỉ yêu cầu prompt, cung cấp prompt; nếu yêu cầu ảnh, ưu tiên ảnh. Nếu yêu cầu file ZIP, thực hiện xử lý file thực tế khi có ảnh nguồn.
+
+## Chọn skill theo đầu ra
+- Với bộ tài nguyên game có nhân vật modular, animation, tileset, effect, ID/pivot và export theo engine, dùng BHH Game Asset Studio nếu có; giữ quy trình sprite bên dưới để chạy độc lập khi không có skill đó.
+- Logo/nhận diện nhiều biến thể, favicon hoặc app icon → BHH Logo Design nếu có; skill này render hình thực tế khi cần, không thay phần thiết kế hệ nhận diện.
 
 ## Asset game
 Đọc [quy chuẩn NRO](references/nro.md). Lập danh sách sprite và trạng thái trước khi tạo. Vẽ sprite sheet riêng, không cắt từ screenshot gameplay. Yêu cầu các sprite không chạm nhau, có khoảng trống, không chữ, nền alpha thực sự, góc nhìn đúng yêu cầu game (ngang, trực diện, isometric hoặc 2.5D), không ép trực diện. Chia thành nhiều sheet nếu cần độ chi tiết.

@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 24,
+  "count": 27,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -171,7 +171,7 @@
     {
       "id": "bhh-image-creator",
       "name": "BHH Image Creator",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0-alpha.2",
       "category": "Creative / Sáng tạo",
       "description": {
         "en": "Image production and sprite export",
@@ -215,7 +215,7 @@
     {
       "id": "bhh-web-studio-community",
       "name": "BHH Web Studio Community",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "category": "Development / Lập trình",
       "description": {
         "en": "UI/UX research, palettes, icons, PHP and assistant widgets",
@@ -266,6 +266,39 @@
         "vi": "Kiểm và chuyển icon Java sang Bedrock/PE, tạo mapping Geyser"
       },
       "entrypoint": "skills/bhh-minecraft-pack-bridge/SKILL.md"
+    },
+    {
+      "id": "bhh-web-qa",
+      "name": "BHH Web QA",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Browser smoke, responsive and web regression QA",
+        "vi": "Kiểm thử web/PWA trên trình duyệt thật, responsive và hồi quy"
+      },
+      "entrypoint": "skills/bhh-web-qa/SKILL.md"
+    },
+    {
+      "id": "bhh-cloudflare-deploy",
+      "name": "BHH Cloudflare Deploy",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Cloudflare deployment, domains, Worker, D1 and admin",
+        "vi": "Triển khai Cloudflare Pages/Workers, domain, D1 và admin"
+      },
+      "entrypoint": "skills/bhh-cloudflare-deploy/SKILL.md"
+    },
+    {
+      "id": "bhh-game-asset-studio",
+      "name": "BHH Game Asset Studio",
+      "version": "1.0.0",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Modular game sprites, animation, tilesets, UI, VFX and PNG export",
+        "vi": "Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game"
+      },
+      "entrypoint": "skills/bhh-game-asset-studio/SKILL.md"
     }
   ]
 }

@@ -2,13 +2,13 @@
 name: bhh-web-studio-community
 description: "Thiết kế web responsive, nghiên cứu UI/UX và bảng màu từ website tham chiếu, chọn icon, tích hợp trợ lý, triển khai HTML/CSS/JS, PHP/MySQL, phân trang, logic chức năng và kiểm thử luồng người dùng."
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
   scope: "responsive-web-design-and-fullstack"
 ---
 
 # BHH Web Studio Community
 
-v1.3.2 · BHH Labs
+v1.3.3 · BHH Labs
 
 ## Phạm vi & quy ước dùng độc lập
 Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên giao diện phù hợp ngành nghề, thiết bị di động, trải nghiệm người dùng và bảo mật.
@@ -49,6 +49,8 @@ Thiết kế, lập trình, nâng cấp và kiểm chứng website. Ưu tiên gi
 - Khi có nhiều lựa chọn, liên kết chúng qua thực thể, quyền, trạng thái và điều kiện chung; không tự thêm nghiệp vụ ngoài nhu cầu, không tạo backend giả. Hỗ trợ thông báo, hủy, lỗi mạng và thử lại nếu có thao tác bất đồng bộ; kết quả chỉ lấy từ yêu cầu mới nhất. Mỗi luồng chính có ca thành công, ca lỗi và ca biên; báo kết quả chạy thật.
 
 ## 5. Kiểm tra như người dùng
+- Với yêu cầu rà lỗi hoặc nghiệm thu web đã chạy, phối hợp BHH Web QA khi có; kiểm bằng trạng thái hiển thị và assertion đợi đúng điều kiện thay vì sleep tùy ý. Dùng môi trường thử và selector quan sát được. Nếu chỉ sửa một lỗi, giữ ca tái hiện làm kiểm hồi quy; không bắt buộc tạo lại cả brief.
+- Khi triển khai Cloudflare, phối hợp BHH Cloudflare Deploy nếu có. Giữ dự án Pages/Workers hiện tại nếu phù hợp; kiểm tài liệu mới nhất cho chọn dịch vụ, URL preview, quyền admin, binding, DNS, HTTPS và rollback. Không đưa token, .env, repo hoặc source server thừa vào thư mục publish.
 - Chạy web trên môi trường thử nếu có thể. Kiểm màn hình 320/360/390/768/1280 CSS px và kích thước phù hợp, zoom 200%, chữ Việt dài, tích hợp bàn phím, focus, vùng chạm; trình duyệt thực khác với mock DOM.
 - Thử việc chính đầu-cuối, menu Back, link cũ, tìm kiếm, lọc, form, đăng nhập theo vai trò, reload, gửi lặp, mạng chậm/offline, lỗi dữ liệu. Với mascot thử thu gọn, tắt chuyển động, hiển thị ở mobile. Với PHP kiểm người không có quyền không đọc/sửa dữ liệu người khác, giao dịch/migration và việc khôi phục.
 - Kiểm console, request thất bại, tải ảnh, tràn ngang, nội dung che nhau; sửa rồi thử lại. Dùng dữ liệu giả, không thực thi đơn/thu phí thật khi chưa được giao.

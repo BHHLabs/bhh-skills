@@ -1,0 +1,4 @@
+interface:
+  display_name: BHH Cloudflare Deploy
+  short_description: Website Cloudflare, domain, Worker, D1 và Admin
+  default_prompt: "Dùng $bhh-cloudflare-deploy kiểm thư mục build và hướng dẫn triển khai an toàn, không tốn phí ngoài yêu cầu."

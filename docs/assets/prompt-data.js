@@ -444,7 +444,7 @@ const BHH_PROMPT_DATA = [
         "example": "PNG alpha, 3204×3204, ô 534×534; không chồng mảnh."
       }
     ],
-    "rule": "Tạo hoặc chỉnh ảnh theo yêu cầu nếu có công cụ, bảo toàn bố cục và quyền; kiểm kích thước/alpha, phân biệt prompt và file thật.",
+    "rule": "Tạo hoặc chỉnh ảnh theo yêu cầu nếu có công cụ, bảo toàn bố cục và quyền; kiểm kích thước/alpha, phân biệt prompt và file thật. Với bộ asset game modular, animation hoặc tileset, dùng Game Asset Studio nếu có.",
     "deliverable": "Ảnh/sprite thật nếu có công cụ, cấu trúc file, thông số và kiểm ảnh."
   },
   {
@@ -761,6 +761,126 @@ const BHH_PROMPT_DATA = [
     ],
     "rule": "Kiểm pack không giải nén tùy tiện; chốt version, namespace, mapping và texture thật. Chỉ build 2D với bằng chứng exact và spec đã xác minh, dùng Rainbow cho phần phức tạp; không hứa chuyển toàn bộ. Kiểm manifest UUID, atlas, mapping v2; giữ plugin và server gốc, sao lưu trước thử.",
     "deliverable": "Audit JSON, pack.mcpack và custom_mappings nếu đủ dữ liệu phẳng, báo cáo file và SHA, hướng dẫn triển khai và checklist PE; liệt kê nội dung chưa hỗ trợ hoặc chưa test trong game."
+  },
+  {
+    "id": "bhh-web-qa",
+    "name": "BHH Web QA",
+    "category": "Development / Lập trình",
+    "description": {
+      "vi": "Kiểm thử web/PWA trên trình duyệt thật, responsive và hồi quy",
+      "en": "Browser smoke, responsive and web regression QA"
+    },
+    "fields": [
+      {
+        "vi": "URL và môi trường",
+        "en": "URL and environment",
+        "example": "http://127.0.0.1:8765/; bản thử có dữ liệu giả."
+      },
+      {
+        "vi": "Lỗi/luồng cần kiểm",
+        "en": "Failure or flow",
+        "example": "Nút sao chép mã trên mobile, Back, refresh và form."
+      },
+      {
+        "vi": "Viewport, trạng thái, tiêu chí",
+        "en": "Viewports and acceptance",
+        "example": "320/360/390/1280; heading hiện, không tràn ngang, không lỗi console."
+      },
+      {
+        "vi": "Quyền sửa và bằng chứng",
+        "en": "Change scope and evidence",
+        "example": "Chỉ sửa trên branch thử; ảnh kiểm, bảng ca và hành vi trước/sau."
+      }
+    ],
+    "rule": "Dùng browser thật và ca tái hiện, đợi assertion giao diện; mock dữ liệu khi cần; helper chỉ smoke loopback, phân biệt tương tác và thiết bị thật. Không gửi form/đơn hàng thật ngoài yêu cầu.",
+    "deliverable": "Bảng PASS/FAIL/BLOCKED, screenshot, lỗi console/request đã lọc, patch nhỏ nếu được phép, hồi quy và giới hạn."
+  },
+  {
+    "id": "bhh-cloudflare-deploy",
+    "name": "BHH Cloudflare Deploy",
+    "category": "Development / Lập trình",
+    "description": {
+      "vi": "Triển khai Cloudflare Pages/Workers, domain, D1 và admin",
+      "en": "Cloudflare deployment, domains, Worker, D1 and admin"
+    },
+    "fields": [
+      {
+        "vi": "Loại dự án",
+        "en": "Project type",
+        "example": "Website tĩnh HTML/CSS/JS có sẵn, không phụ thuộc GitHub."
+      },
+      {
+        "vi": "Tên miền và môi trường",
+        "en": "Domain and environment",
+        "example": "Tên miền đã sở hữu; chuẩn bị preview trước; không sửa mail."
+      },
+      {
+        "vi": "Backend/admin/dữ liệu",
+        "en": "Backend/admin/data",
+        "example": "Worker API + D1; admin được xác thực; dữ liệu thử."
+      },
+      {
+        "vi": "Giới hạn quyền và chi phí",
+        "en": "Authorization and budget",
+        "example": "Gói miễn phí, kiểm folder build; chỉ deploy khi được phép."
+      }
+    ],
+    "rule": "Kiểm tài liệu và CLI hiện hành, chọn Pages hiện có/Workers Static Assets cho dự án mới, xác minh domain/DNS/TLS và binding. Giữ secret bên server, không ghi đè dữ liệu hoặc tự tạo phí.",
+    "deliverable": "Báo folder preflight, hướng dẫn local/preview/production, auth và DNS/HTTPS, backup/rollback, URL đã kiểm hoặc blocker."
+  },
+  {
+    "id": "bhh-game-asset-studio",
+    "name": "BHH Game Asset Studio",
+    "category": "Creative / Sáng tạo",
+    "description": {
+      "vi": "Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game",
+      "en": "Modular game sprites, animation, tilesets, UI, VFX and PNG export"
+    },
+    "fields": [
+      {
+        "vi": "Nhóm tài nguyên",
+        "en": "Asset category",
+        "example": "Nhân vật tách lớp",
+        "choices": [
+          "Nhân vật tách lớp",
+          "Sprite/animation",
+          "NPC/quái/boss",
+          "Vũ khí/vật phẩm/icon",
+          "Tileset/map/prop",
+          "VFX kỹ năng",
+          "UI/HUD",
+          "Background/parallax",
+          "Nhiều nhóm"
+        ]
+      },
+      {
+        "vi": "Engine và camera",
+        "en": "Engine and camera",
+        "example": "Game Java custom 2.5D ngang, nhân vật nhìn phải."
+      },
+      {
+        "vi": "Phong cách và nguồn mẫu",
+        "en": "Style and references",
+        "example": "Anime chibi, nét rõ, palette thống nhất, mẫu gốc có quyền."
+      },
+      {
+        "vi": "Kích thước, ID, pivot",
+        "en": "Dimensions, ID and pivot",
+        "example": "Canvas x4 chia hết 4, pivot theo khớp, ID ổn định."
+      },
+      {
+        "vi": "Trạng thái, frame, layer",
+        "en": "States, frames and layers",
+        "example": "Đầu/tóc/áo/tay/chân riêng; idle, run, attack; thời lượng từng frame."
+      },
+      {
+        "vi": "Đầu ra và kiểm thử",
+        "en": "Outputs and QA",
+        "example": "PNG alpha x1–x4, nhóm/icon/x4/1.png; preview ghép và import nếu có."
+      }
+    ],
+    "rule": "Vẽ mẫu gốc, xác minh view/pivot/layer rồi mới nhân rộng. Ưu tiên ảnh thật từ công cụ được phép, kiểm alpha/seam và frame nhất quán. X4=100%, X3=75%, X2=50%, X1=25%; giữ ID, tách effect. Helper xuất PNG đã căn, không tự tạo rig/atlas hoặc animation engine.",
+    "deliverable": "Brief, danh sách ID, hình thật hoặc blocker, PNG theo nhóm x1–x4 kèm manifest/pivot/SHA, preview và báo phần chưa kiểm engine."
   }
 ];
 if(typeof module==="object"&&module.exports)module.exports=BHH_PROMPT_DATA;

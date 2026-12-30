@@ -1,0 +1,4 @@
+interface:
+  display_name: BHH Game Asset Studio
+  short_description: Vẽ sprite, tileset, UI, hiệu ứng và xuất asset game
+  default_prompt: "Dùng $bhh-game-asset-studio tạo asset theo engine, giữ ID và pivot, xuất PNG x1–x4 và kiểm hình thực tế."

@@ -8,6 +8,26 @@ assert.equal(data.length,catalog.count);
 assert.deepEqual(data.map(x=>x.id).sort(),catalog.skills.map(x=>x.id).sort());
 let count=0;
 const library=fs.readFileSync(path.join(root,"docs/skills.html"),"utf8");
+const install=fs.readFileSync(path.join(root,"docs/install.html"),"utf8");
+const select=install.match(/<select id="ig-skill">([\s\S]*?)<\/select>/)[1];
+const opts=[...select.matchAll(/<option value="([^"]+)" data-zip="([^"]*)"[^>]*>([^<]+)<\/option>/g)];
+assert.equal(opts.length,catalog.count);
+assert.deepEqual(opts.map(x=>x[1]).sort(),catalog.skills.map(x=>x.id).sort());
+for(const [,id,zip,label] of opts){
+  const item=catalog.skills.find(x=>x.id===id);
+  assert.ok(label.endsWith(" · "+item.version),id+" install version");
+  if(zip)assert.ok(fs.existsSync(path.join(root,"downloads",zip)),id+" download exists");
+  const card=library.match(new RegExp('<article class="lb-card" id="'+id+'"[\\s\\S]*?<\\/article>'));
+  assert.ok(card&&card[0].includes('class="lb-version">'+item.version+'<'),id+" library card version");
+}
+const groupCounts=[...library.matchAll(/data-lb-card data-group="([0-3])"/g)].reduce((a,x)=>(a[Number(x[1])]++,a),[0,0,0,0]);
+assert.equal(groupCounts.reduce((a,b)=>a+b,0),catalog.count);
+for(const [i,num] of groupCounts.entries()){
+  const group=library.match(new RegExp('data-lb-group="'+i+'"[\\s\\S]*?<\\/button>'));
+  assert.ok(group&&group[0].includes('<small>'+num+' skill</small>'),"group count "+i);
+}
+assert.ok(library.includes('<strong>'+catalog.count+'</strong>')&&library.includes('value="'+catalog.count+'" data-vi="Tất cả"'));
+
 for(const item of data){
   assert.ok(item.fields.length>=3);
   assert.equal(item.name,catalog.skills.find(x=>x.id===item.id).name);

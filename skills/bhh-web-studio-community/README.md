@@ -1,4 +1,4 @@
-# BHH Web Studio Community · v1.3.2
+# BHH Web Studio Community · v1.3.3
 
 Thiết kế website từ nghiên cứu tham chiếu đến bàn giao: UI/UX, hệ màu, icon, trợ lý nổi, HTML/CSS/JS, PHP/MySQL và kiểm thử. Trình chọn prompt hỗ trợ nhiều lựa chọn và ý tưởng nhập tự do, kết hợp FAQ, AI, người thật, mascot và chức năng bổ sung. Một khung prompt dùng chung tạo đặc tả tích hợp theo nhu cầu; có logic phân trang, dữ liệu, lỗi và nghiệm thu.
 
@@ -16,3 +16,5 @@ Các nguồn là ví dụ nghiên cứu xem công khai. Ưu tiên tài nguyên m
 **v1.3.2:** SKILL.md dùng độc lập khi thiếu tệp phụ, chống chỉ dẫn nhiễu trong nguồn tham chiếu, sáu mục bàn giao bắt buộc. Kiểm tương phản bằng quy tắc trong skill nếu không có script; không báo đã chạy script hoặc mở trang khi chưa làm.
 
 **v1.3.2:** ZIP có thư mục gốc `bhh-web-studio-community/` khớp tên skill. Giải nén rồi chọn đúng thư mục này để cài; nội dung logic/prompt v1.3.1 không thay đổi.
+
+**v1.3.3:** Tách quy trình kiểm thử web hiện có và triển khai Cloudflare theo skill chuyên biệt nếu có; giữ bản dùng độc lập, không phụ thuộc các skill khác.

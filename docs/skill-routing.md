@@ -10,6 +10,8 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Skill Doctor | Kiểm tra tĩnh skill trước khi cài/phát hành | Agent Evaluator cho hành vi thật; không chạy mã lạ |
 | Local Deployer | Dự án đã có, cần setup/chạy/dừng/khôi phục | Tool Integrator cho hợp đồng API; Developer Workflow cho sửa mã |
 | Minecraft Pack Bridge | PC Java → Bedrock/PE, resource pack và Geyser mappings | Image Creator cho ảnh độc lập; Developer Workflow cho plugin/game server mới |
+| Web QA | Web đã có lỗi trình duyệt/mobile/PWA cần tái hiện và nghiệm thu | Web Studio để thiết kế mới; không báo thiết bị thật từ viewport giả lập |
+| Cloudflare Deploy | Publish Pages/Workers, domain, HTTPS, Admin/D1 | Local Deployer cho local; Web Studio xây giao diện |
 | Web Studio | Thiết kế/xây website responsive có luồng chức năng | Developer Workflow cho sửa code không liên quan website |
 | Automation Planner | Thiết kế workflow/trigger, phụ thuộc, ngân sách, quyền | Agent Orchestrator cho thực hiện dự án; không coi kế hoạch là automation đã chạy |
 | Agent Orchestrator | Điều phối dự án nhiều tác vụ và nghiệm thu | Không giả có agent/công cụ thật; không thay kiểm thử chuyên môn |
@@ -23,6 +25,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Stock Watch | Nghiên cứu chứng khoán có nguồn và mốc dữ liệu | Không giao dịch, bảo đảm lợi nhuận hay tự đặt lệnh |
 | Creative Brief | Brief, storyboard, timeline, quyền tài nguyên, caption trước sản xuất | Creative Director quản lý nhiều cảnh; không báo đã render |
 | Creative Director | Điều phối nhiều cảnh, liên tục hình/âm, ngân sách và manifest | Image/Video Creator render tài nguyên cụ thể |
+| Game Asset Studio | Bộ ảnh game có sprite, modular layers, frame, tileset, VFX, ID/pivot/scale | Image Creator cho ảnh độc lập, Developer Workflow cho game logic |
 | Image Creator | Tạo/chỉnh ảnh, sprite, asset và kiểm ảnh thực | Creative Brief cho kế hoạch; Video Creator cho clip |
 | Logo Design | Thiết kế logo, làm mới, phê bình, favicon và bộ nhận diện | Image Creator cho minh họa/sprite; Web Studio cho giao diện website |
 | Video Creator | Dựng/render video có kiểm media, lời đọc/caption nếu được phép | Creative Director cho quản lý dự án nhiều cảnh; không báo video từ prompt |

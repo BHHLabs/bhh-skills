@@ -1,0 +1,4 @@
+interface:
+  display_name: BHH Web QA
+  short_description: Kiểm thử web/PWA thật và tái hiện lỗi responsive
+  default_prompt: "Dùng $bhh-web-qa kiểm tra web này bằng trình duyệt thật, lưu bằng chứng và báo giới hạn."
