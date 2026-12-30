@@ -1,8 +1,8 @@
 # Hướng dẫn cài BHH Skills · 31/12/2026
 
-[Trang hướng dẫn tương tác](https://bhhlabs.github.io/bhh-skills/install.html) · [Kho 23 skill](https://bhhlabs.github.io/bhh-skills/skills.html) · [Prompt Studio](https://bhhlabs.github.io/bhh-skills/prompt-studio.html)
+[Trang hướng dẫn tương tác](https://bhhlabs.github.io/bhh-skills/install.html) · [Kho 24 skill](https://bhhlabs.github.io/bhh-skills/skills.html) · [Prompt Studio](https://bhhlabs.github.io/bhh-skills/prompt-studio.html)
 
-23 skill Community theo MIT. Gói giáo dục là gói riêng theo cấp học/vai trò. Không cần API của BHH hoặc mua dịch vụ để đọc hướng dẫn. Khả năng cài trực tiếp phụ thuộc phiên bản ứng dụng, tài khoản và quyền workspace.
+24 skill Community theo MIT. Gói giáo dục là gói riêng theo cấp học/vai trò. Không cần API của BHH hoặc mua dịch vụ để đọc hướng dẫn. Khả năng cài trực tiếp phụ thuộc phiên bản ứng dụng, tài khoản và quyền workspace.
 
 ## 1. Chuẩn bị một skill
 

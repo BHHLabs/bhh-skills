@@ -1,0 +1,39 @@
+{
+  "pack_name": "BHH Demo 2D",
+  "pack_uuid": "c59be713-6172-4be1-8d3f-202612310001",
+  "version": [
+    1,
+    0,
+    0
+  ],
+  "min_engine_version": [
+    1,
+    21,
+    0
+  ],
+  "items": [
+    {
+      "java_item": "minecraft:paper",
+      "type": "definition",
+      "model": "bhh_demo:green_token",
+      "bedrock_identifier": "bhh_demo:green_token",
+      "display_name": "Green Token (mẫu hư cấu)",
+      "texture": "assets/bhh_demo/textures/item/green_token.png",
+      "confirmed_flat_icon": true,
+      "display_handheld": false,
+      "mapping_confirmed": true,
+      "source_evidence": "Ví dụ hư cấu minh họa cấu trúc; thay bằng item thật trước khi dùng."
+    },
+    {
+      "java_item": "minecraft:stick",
+      "type": "legacy",
+      "custom_model_data": 901,
+      "bedrock_identifier": "bhh_demo:legacy_token",
+      "texture": "assets/bhh_demo/textures/item/green_token.png",
+      "confirmed_flat_icon": true,
+      "display_handheld": false,
+      "mapping_confirmed": true,
+      "source_evidence": "Ví dụ hư cấu minh họa cấu trúc; thay bằng item thật trước khi dùng."
+    }
+  ]
+}

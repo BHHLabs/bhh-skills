@@ -715,6 +715,52 @@ const BHH_PROMPT_DATA = [
     ],
     "rule": "Chọn kiểu logo đúng ngành và phong cách. Chốt chữ, slogan, mục tiêu, đối tượng, bố cục và mascot. Lập vài concept khác biệt; tạo bản minh họa nếu cần, dấu hiệu phẳng riêng, kiểm 16/32/48/128/256px, sửa lỗi bằng hình nhìn thấy. Shop game/anime có thể dùng mascot, chữ nổi, hiệu ứng; bản nhỏ phải giản lược riêng. Không sao chép hình/nhãn hiệu tham chiếu, không giả PNG nhúng là vector. Xuất đúng kích cỡ, nền và biến thể đã làm thật.",
     "deliverable": "Brief + bản chính, biểu tượng nhỏ, biến thể màu/đen trắng, PNG alpha/SVG thực nếu phù hợp, bảng màu, kiểm kích thước và quyền tài nguyên."
+  },
+  {
+    "id": "bhh-minecraft-pack-bridge",
+    "name": "BHH Minecraft Pack Bridge",
+    "category": "Development / Lập trình",
+    "description": {
+      "vi": "Kiểm và chuyển icon Java sang Bedrock/PE, tạo mapping Geyser",
+      "en": "Java-to-Bedrock 2D pack export, Geyser mapping and audit"
+    },
+    "fields": [
+      {
+        "vi": "Loại pack / plugin",
+        "en": "Pack type or plugin",
+        "example": "ItemsAdder",
+        "choices": [
+          "ItemsAdder",
+          "Nexo",
+          "Oraxen",
+          "Java resource pack",
+          "Geyser Bedrock pack",
+          "Khác / Other"
+        ]
+      },
+      {
+        "vi": "Phiên bản server Java, Geyser API và PE",
+        "en": "Java server, Geyser and Bedrock versions",
+        "example": "Paper 1.21.4, Geyser API v2.9.3+, Bedrock mục tiêu (xác minh thật)."
+      },
+      {
+        "vi": "Nguồn pack và mapping hiện có",
+        "en": "Pack files and mapping evidence",
+        "example": "Pack Java đã merge ZIP, base item + item_model hoặc CMD đã xác minh, PNG quyền sử dụng."
+      },
+      {
+        "vi": "Loại tài nguyên cần chuyển",
+        "en": "Assets to convert",
+        "example": "Icon kiếm/giáp 2D, nội thất 3D, khối và GUI; ghi rõ phần chưa hỗ trợ."
+      },
+      {
+        "vi": "Hiện tượng trên PE / đầu ra mong muốn",
+        "en": "PE symptoms and deliverables",
+        "example": "PC thấy item nhưng PE thấy đồ vanilla; muốn .mcpack + custom_mappings, test server riêng."
+      }
+    ],
+    "rule": "Kiểm pack không giải nén tùy tiện; chốt version, namespace, mapping và texture thật. Chỉ build 2D với bằng chứng exact và spec đã xác minh, dùng Rainbow cho phần phức tạp; không hứa chuyển toàn bộ. Kiểm manifest UUID, atlas, mapping v2; giữ plugin và server gốc, sao lưu trước thử.",
+    "deliverable": "Audit JSON, pack.mcpack và custom_mappings nếu đủ dữ liệu phẳng, báo cáo file và SHA, hướng dẫn triển khai và checklist PE; liệt kê nội dung chưa hỗ trợ hoặc chưa test trong game."
   }
 ];
 if(typeof module==="object"&&module.exports)module.exports=BHH_PROMPT_DATA;

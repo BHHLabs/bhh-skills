@@ -9,6 +9,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Agent Debugger | Agent/chatbot đang lỗi có log, trạng thái, ca tái hiện | Chatbot Designer cho thiết kế hội thoại mới; Evaluator cho đánh giá tập ca |
 | Skill Doctor | Kiểm tra tĩnh skill trước khi cài/phát hành | Agent Evaluator cho hành vi thật; không chạy mã lạ |
 | Local Deployer | Dự án đã có, cần setup/chạy/dừng/khôi phục | Tool Integrator cho hợp đồng API; Developer Workflow cho sửa mã |
+| Minecraft Pack Bridge | PC Java → Bedrock/PE, resource pack và Geyser mappings | Image Creator cho ảnh độc lập; Developer Workflow cho plugin/game server mới |
 | Web Studio | Thiết kế/xây website responsive có luồng chức năng | Developer Workflow cho sửa code không liên quan website |
 | Automation Planner | Thiết kế workflow/trigger, phụ thuộc, ngân sách, quyền | Agent Orchestrator cho thực hiện dự án; không coi kế hoạch là automation đã chạy |
 | Agent Orchestrator | Điều phối dự án nhiều tác vụ và nghiệm thu | Không giả có agent/công cụ thật; không thay kiểm thử chuyên môn |

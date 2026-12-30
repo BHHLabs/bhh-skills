@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 23,
+  "count": 24,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -255,6 +255,17 @@
         "vi": "Logo app, shop, game, mascot, kiểm SVG và bộ nhận diện"
       },
       "entrypoint": "skills/bhh-logo-design-community/SKILL.md"
+    },
+    {
+      "id": "bhh-minecraft-pack-bridge",
+      "name": "BHH Minecraft Pack Bridge",
+      "version": "1.0.0",
+      "category": "Development / Lập trình",
+      "description": {
+        "en": "Java-to-Bedrock 2D pack export, Geyser mapping and audit",
+        "vi": "Kiểm và chuyển icon Java sang Bedrock/PE, tạo mapping Geyser"
+      },
+      "entrypoint": "skills/bhh-minecraft-pack-bridge/SKILL.md"
     }
   ]
 }
