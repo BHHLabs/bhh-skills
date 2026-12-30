@@ -10,6 +10,8 @@ BHH Skills cung cấp các hướng dẫn AI có thể sử dụng lại. Bạn 
 
 ## Bắt đầu nhanh
 
+- [Tạo prompt mẫu cho 23 skill Community](https://bhhlabs.github.io/bhh-skills/prompt-studio.html): chọn công việc, điền dữ kiện, sao chép hoặc tải TXT. Nội dung tạo cục bộ, không tự gọi AI.
+
 - Dùng **ChatGPT, Claude hoặc Gemini**: mở skill cần dùng, sao chép toàn bộ SKILL.md vào cuộc trò chuyện mới. Nếu tài khoản có tính năng lưu kỹ năng, bạn có thể lưu rồi thử trong chat khác.
 - Dùng **Claude Code, Codex hoặc Antigravity**: xem [hướng dẫn cài đặt theo nền tảng](docs/multi-agent-install.md).
 - Dành cho **giáo viên và học sinh**: chọn cấp học, môn, vai trò và công việc tại [trang chọn môn](https://bhhlabs.github.io/bhh-skills/subject-guide.html).
@@ -69,7 +71,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | [BHH Web Studio](skills/bhh-web-studio-community/README.md) | Chọn nhiều loại web, stack, màu, trợ lý, phân trang và logic chức năng. [Chọn prompt](https://bhhlabs.github.io/bhh-skills/web-studio.html) | [ZIP](downloads/bhh-web-studio-community-v1.3.2.zip?raw=true) |
 | [BHH Novel Creator](skills/bhh-novel-creator-community/README.md) | Lên đề cương, viết chương và quản lý tính liên tục của truyện. | [ZIP](downloads/bhh-novel-creator-community-v1.0.0.zip?raw=true) |
 | [BHH Stock Watch](skills/bhh-stock-watch-community/README.md) | Theo dõi thị trường chứng khoán với dữ liệu có nguồn và thời điểm. | [ZIP](downloads/bhh-stock-watch-community-v1.0.0.zip?raw=true) |
-| [BHH Logo Design](skills/bhh-logo-design-community/README.md) | Thiết kế logo, favicon, app icon và kiểm thử SVG. | [ZIP](downloads/bhh-logo-design-community-v1.0.0.zip?raw=true) |
+| [BHH Logo Design](skills/bhh-logo-design-community/README.md) | Thiết kế logo, favicon, app icon và kiểm thử SVG. | [ZIP](downloads/bhh-logo-design-community-v1.1.0.zip?raw=true) |
 
 ### Cài đặt bộ Community
 
@@ -131,7 +133,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | [BHH Video Creator](skills/bhh-video-creator/SKILL.md) | 0.1.0-alpha.1 | Video production and local media QA | Sản xuất video và kiểm tra media cục bộ |
 | [BHH Viết Như Người](skills/bhh-viet-nghiem-ngat/SKILL.md) | 1.0.0 | Natural writing and editing with 12 strict rules | Viết tự nhiên, biên tập và rà lỗi theo 12 quy tắc |
 | [BHH Novel Creator Community](skills/bhh-novel-creator-community/SKILL.md) | 1.0.0 | Novel outlining, chapter drafts and continuity checks | Lập đề cương, viết chương và kiểm tra tính liên tục |
-| [BHH Logo Design Community](skills/bhh-logo-design-community/SKILL.md) | 1.0.0 | Original logo design, SVG checks and brand assets | Thiết kế logo nguyên bản, kiểm SVG và bộ nhận diện |
+| [BHH Logo Design Community](skills/bhh-logo-design-community/SKILL.md) | 1.1.0 | App, shop, game and mascot logo design, SVG and brand assets | Logo app, shop, game, mascot, kiểm SVG và bộ nhận diện |
 
 [Tải toàn bộ thư viện ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Duyệt thư mục skill](skills/) · [Danh mục JSON](skills-catalog.json)
 

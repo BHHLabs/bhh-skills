@@ -46,3 +46,5 @@ check(!context({matrix:-1,exam:1.5,key:Infinity,work:'1'}).includes('tệp đã 
 const sh=file('docs/subject-guide.html');
 for(const id of ['matrix','exam','key','work']) check(sh.includes(`id="sg-grade-${id}" type="file"`),`grading input ${id}`);
 console.log(`${checks} deterministic prompt/config checks passed (not browser or AI behavior).`);
+
+require("./test_prompt_studio.js");

@@ -248,11 +248,11 @@
     {
       "id": "bhh-logo-design-community",
       "name": "BHH Logo Design Community",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "Creative / Sáng tạo",
       "description": {
-        "en": "Original logo design, SVG checks and brand assets",
-        "vi": "Thiết kế logo nguyên bản, kiểm SVG và bộ nhận diện"
+        "en": "App, shop, game and mascot logo design, SVG and brand assets",
+        "vi": "Logo app, shop, game, mascot, kiểm SVG và bộ nhận diện"
       },
       "entrypoint": "skills/bhh-logo-design-community/SKILL.md"
     }

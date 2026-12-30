@@ -1,0 +1,50 @@
+"use strict";
+function buildBhhSkillPrompt(current,d,answerLanguage,workMode){
+  const parts=["Hãy sử dụng quy trình "+current.name+" ("+current.id+"). Nếu có SKILL.md đã cài hoặc được cung cấp, áp dụng đúng nội dung; nếu không, dựa vào hướng dẫn bên dưới và không giả đã gọi skill."];
+  const entries=current.fields.map((f,i)=>({label:f.vi,value:(d.values[i]||"").trim()})).filter(x=>x.value);
+  parts.push("THÔNG TIN CÔNG VIỆC:",...entries.map(x=>"- "+x.label+": "+x.value));
+  if(entries.length!==current.fields.length)parts.push("- Thông tin chưa nhập: "+current.fields.filter((f,i)=>!(d.values[i]||"").trim()).map(f=>f.vi).join("; ")+". Chỉ hỏi nếu thiếu dữ kiện ảnh hưởng lớn; nếu không nêu giả định.");
+  if(d.extra.trim())parts.push("- Yêu cầu thêm: "+d.extra.trim());
+  parts.push("QUY TRÌNH VÀ TIÊU CHÍ:",current.rule);
+  parts.push(workMode==="plan"?"Chỉ lập phương án hoặc bản nháp, không ghi ra hệ thống bên ngoài.":"Làm trực tiếp khi đủ dữ kiện và quyền; mọi thao tác bên ngoài phạm vi cho phép cần phê duyệt.");
+  parts.push("Trả lời bằng "+(answerLanguage==="en"?"tiếng Anh":"tiếng Việt")+". Không bịa số liệu, tệp, kết quả kiểm thử hoặc quyền truy cập. Không sử dụng dữ liệu riêng tư, token hoặc dịch vụ trả phí nếu chưa được phép. Nêu kết quả thực, hạn chế và bước tiếp theo.");
+  return parts.join("\n")
+ }
+if(typeof module==="object"&&module.exports)module.exports={buildBhhSkillPrompt};
+if(typeof document!=="undefined")(function(){
+ const data=BHH_PROMPT_DATA;
+ const el=id=>document.getElementById(id);
+ const group=el("ps-group"),skill=el("ps-skill"),fields=el("ps-fields"),out=el("ps-output"),extra=el("ps-extra"),mode=el("ps-mode"),response=el("ps-language"),status=el("ps-status");
+ const drafts=new Map();
+ let current, manual=false;
+ const lang=()=>document.documentElement.lang==="en"?"en":"vi";
+ const tr=(vi,en)=>lang()==="en"?en:vi;
+ const categories=[...new Set(data.map(x=>x.category))];
+ const nameCategory=x=>x==="all"?tr("Tất cả nhóm","All categories"):x.split(" / ")[lang()==="en"?0:1];
+ function option(value,label){const o=document.createElement("option");o.value=value;o.textContent=label;return o}
+ function buildGroups(selected="all"){group.replaceChildren(option("all",nameCategory("all")),...categories.map(c=>option(c,nameCategory(c))));group.value=selected}
+ function buildSkills(selected){const list=group.value==="all"?data:data.filter(x=>x.category===group.value);skill.replaceChildren(...list.map(x=>option(x.id,x.name)));skill.value=list.some(x=>x.id===selected)?selected:list[0].id}
+ function saved(id){if(!drafts.has(id))drafts.set(id,{values:["","",""],extra:""});return drafts.get(id)}
+ function capture(){if(!current)return;const d=saved(current.id);d.values=[...fields.querySelectorAll("textarea,select")].map(x=>x.value);d.extra=extra.value}
+ function describe(){el("ps-desc").textContent=current.description[lang()];el("ps-source").href="https://github.com/BHHLabs/bhh-skills/blob/main/skills/"+current.id+"/SKILL.md"}
+ function drawFields(){const d=saved(current.id);fields.replaceChildren();current.fields.forEach((f,i)=>{
+  const label=document.createElement("label"),span=document.createElement("span"),ta=document.createElement(f.choices?"select":"textarea");
+  span.textContent=f[lang()];ta.id="ps-input-"+i;if(f.choices){ta.append(option("",tr("Chọn nếu phù hợp","Select if applicable")),...f.choices.map(x=>option(x,x)))}else{ta.rows=3;ta.placeholder=f.example}ta.value=d.values[i]||"";ta.addEventListener("input",()=>{capture();generate()});label.append(span,ta);fields.append(label)
+ });extra.value=d.extra;describe()}
+ function promptText(){return buildBhhSkillPrompt(current,saved(current.id),response.value,mode.value)}
+ function generate(){manual=false;out.value=promptText();status.textContent=""}
+ function selectSkill(){capture();current=data.find(x=>x.id===skill.value);drawFields();generate()}
+ group.addEventListener("change",()=>{capture();buildSkills(current?.id);selectSkill()});
+ skill.addEventListener("change",selectSkill);
+ extra.addEventListener("input",()=>{capture();generate()});mode.addEventListener("change",generate);response.addEventListener("change",generate);
+ el("ps-example").addEventListener("click",()=>{const d=saved(current.id);d.values=current.fields.map(f=>f.example);d.extra="";drawFields();generate();status.textContent=tr("Đã điền ví dụ; bạn có thể chỉnh sửa.","Example filled; edit as needed.")});
+ el("ps-reset").addEventListener("click",()=>{drafts.delete(current.id);drawFields();generate();status.textContent=tr("Đã xóa nội dung của skill này.","Fields cleared for this skill.")});
+ el("ps-regenerate").addEventListener("click",()=>{capture();generate();status.textContent=tr("Đã tạo lại prompt từ các trường.","Prompt regenerated from fields.")});
+ out.addEventListener("input",()=>{manual=true;status.textContent=tr("Đã sửa tay. Nếu thay đổi trường, prompt sẽ được tạo lại.","Manually edited. Changing fields regenerates the prompt.")});
+ el("ps-copy").addEventListener("click",async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(out.value);status.textContent=tr("Đã sao chép prompt.","Prompt copied.")}catch{out.focus();out.select();try{if(document.execCommand("copy")){status.textContent=tr("Đã sao chép prompt.","Prompt copied.");return}}catch{}status.textContent=tr("Không thể tự sao chép. Văn bản đã được chọn; hãy bấm sao chép.","Automatic copy unavailable. Text selected; use Copy.")}});
+ el("ps-download").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([out.value],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=current.id+"-prompt.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=tr("Đã yêu cầu tải tệp TXT.","TXT download requested.")});
+ el("lang").addEventListener("click",()=>{capture();const id=current.id,g=group.value,old=out.value,wasManual=manual;buildGroups(g);buildSkills(id);drawFields();if(wasManual){out.value=old;manual=true}else generate();extra.placeholder=tr("Ví dụ: không dùng API trả phí; chỉ sửa bản sao…","Example: no paid API; edit a copy only…")});
+ const initial=new URLSearchParams(location.search).get("skill");
+ buildGroups();buildSkills(initial);selectSkill();
+ extra.placeholder=tr("Ví dụ: không dùng API trả phí; chỉ sửa bản sao…","Example: no paid API; edit a copy only…")
+})();
