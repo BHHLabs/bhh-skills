@@ -1,8 +1,8 @@
 # Hướng dẫn cài BHH Skills · 31/12/2026
 
-[Trang hướng dẫn tương tác](https://bhhlabs.github.io/bhh-skills/install.html) · [Kho 27 skill](https://bhhlabs.github.io/bhh-skills/skills.html) · [Prompt Studio](https://bhhlabs.github.io/bhh-skills/prompt-studio.html)
+[Trang hướng dẫn tương tác](https://bhhlabs.github.io/bhh-skills/install.html) · [Kho 28 skill](https://bhhlabs.github.io/bhh-skills/skills.html) · [Prompt Studio](https://bhhlabs.github.io/bhh-skills/prompt-studio.html)
 
-27 skill Community theo MIT. Gói giáo dục là gói riêng theo cấp học/vai trò. Không cần API của BHH hoặc mua dịch vụ để đọc hướng dẫn. Khả năng cài trực tiếp phụ thuộc phiên bản ứng dụng, tài khoản và quyền workspace.
+28 skill Community theo MIT. Gói giáo dục là gói riêng theo cấp học/vai trò. Không cần API của BHH hoặc mua dịch vụ để đọc hướng dẫn. Khả năng cài trực tiếp phụ thuộc phiên bản ứng dụng, tài khoản và quyền workspace.
 
 ## 1. Chuẩn bị một skill
 
@@ -111,6 +111,10 @@ Thay tên skill theo mục lựa chọn trên trang. Nếu flag không được 
 [Skills CLI docs](https://www.skills.sh/docs/cli)
 
 Không hỗ trợ cài skill? Cung cấp SKILL.md và tài liệu được phép trong chat mới, sau đó gửi prompt từ Prompt Studio. Không tự nhận đã chạy scripts hoặc nhớ skill ở phiên khác.
+
+## Dựng hoạt hình 2D bằng mã
+
+[BHH Hoạt Hình 2D Việt: cài và lệnh chạy thử Windows/Linux/macOS](../skills/bhh-hoat-hinh-2d-viet/README.md). Cần Python, Pillow và FFmpeg riêng; không cần API trả phí.
 
 ## 10. Xác minh, cập nhật và lỗi
 

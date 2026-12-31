@@ -22,9 +22,12 @@ def main():
     checks={x['id']:validate_skill(ROOT/x['entrypoint'].removesuffix('/SKILL.md'),x['id']) for x in entries}
     suites={}
     for x in entries:
-        p=ROOT/x['entrypoint'].removesuffix('/SKILL.md')/'scripts'
-        if p.is_dir() and list(p.glob('test*.py')):
-            suites[x['id']]=run(['-m','unittest','discover','-s',str(p),'-p','test*.py','-q'])
+        base=ROOT/x['entrypoint'].removesuffix('/SKILL.md')
+        for folder in ('scripts', 'tests'):
+            p=base/folder
+            if p.is_dir() and list(p.glob('test*.py')):
+                key=x['id'] if folder=='scripts' else x['id']+'/tests'
+                suites[key]=run(['-m','unittest','discover','-s',str(p),'-p','test*.py','-q'])
     suites['repository']=run(['-m','unittest','discover','-s','scripts','-p','test*.py','-q'])
     metadata=run(['scripts/check_plugin_metadata.py'])
     pack=run(['scripts/validate_agent_pack.py'])

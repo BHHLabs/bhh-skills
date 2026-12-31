@@ -1,0 +1,12 @@
+{
+  "title": "MỘT BUỔI SÁNG CHỢ NỔI",
+  "actors": {
+    "nam": {"shirt": "#c97c52", "hair": "#443a35", "skin": "#e5b68b"},
+    "mai": {"shirt": "#518a80", "hair": "#593b32", "skin": "#f0c5a0"}
+  },
+  "scenes": [
+    {"setting": "cho-noi", "seconds": 3, "caption": "Nam đi chợ nổi từ sáng sớm.", "cast":[{"id":"nam","x":90,"target_x":174,"action":"walk","expression":"vui"}]},
+    {"setting": "cho-noi", "seconds": 3, "cues":[{"start":0,"end":1.5,"text":"Mai gọi: Anh Nam ơi!"},{"start":1.5,"end":3,"text":"Quên mang giỏ rồi kìa!"}],"cast":[{"id":"nam","x":108,"action":"surprise","expression":"ngac-nhien"},{"id":"mai","x":250,"action":"wave","expression":"vui"}]},
+    {"setting":"san-que","seconds":3,"caption":"May mà có người bạn tốt nhắc nhở.","cast":[{"id":"nam","x":130,"action":"wave","expression":"vui"},{"id":"mai","x":230,"action":"idle","expression":"vui"}]}
+  ]
+}

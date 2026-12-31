@@ -1,0 +1,43 @@
+# Timeline, cài và mở rộng
+
+## Phụ thuộc
+
+- Python 3.10+, Pillow: `python -m pip install -r requirements.txt`
+- FFmpeg có libx264 và ffprobe trong PATH. Linux, Windows, macOS có thể dùng cùng cú pháp Python; bản nghiệm thu này chỉ chạy Linux.
+- Cần font TTF/OTF hỗ trợ dấu tiếng Việt. Mặc định đường dẫn Noto Sans Bold trên Linux; nếu khác dùng `--font /duong/dan/font.ttf`. Không tự tải font; giữ giấy phép khi đóng gói.
+- Không cần Node, Chromium, tài khoản, API hoặc máy chủ.
+
+## JSON
+
+`title`: tên clip. `actors`: khóa ID và tùy chỉnh màu `shirt/hair/skin` (mã HEX hoặc màu Pillow). `scenes`: 1–60 cảnh, tổng tối đa 300 giây.
+
+Mỗi cảnh:
+- `setting`: cho-noi | hem-sai-gon | san-que | tiem-tap-hoa | nha-tro.
+- `seconds`: 0,5–60 giây.
+- `caption`: phụ đề trong cả cảnh, hoặc thay bằng `cues`: danh sách đối tượng `start,end,text` theo thời gian **cục bộ của cảnh**, không chồng nhau. Mỗi đoạn ≤150 ký tự; chia ngắn để tránh quá 4 dòng.
+- `cast`: tối đa 3 nhân vật. Mỗi phần tử: `id` đã khai báo; `x` vị trí bắt đầu 25–335 trên khung chuẩn 360; `target_x` điểm đi đến, `scale` 0.5–1.5; `action`: idle, walk, wave, talk, surprise; `expression`: vui, buon, ngac-nhien, thuong.
+- Chuyển cảnh là cắt trực tiếp; bản 0.1 chưa có thư viện hoạt ảnh xương hoặc đồng bộ môi bằng âm vị. Action talk mấp máy theo thời gian, không phải lip-sync xác minh.
+
+## Kiểm chứng âm thanh
+
+Chỉ nhập audio do người dùng cung cấp hoặc được phép tạo/dùng. Voice-over nên có giọng tiếng Việt hợp lệ; có thể thu thủ công hoặc dùng TTS offline đã cài. Kho tham khảo dùng VieNeu-TTS với mô hình phải tải riêng; bản BHH không đóng gói mô hình đó. Kiểm tra giấy phép riêng của mô hình/giọng và sự đồng thuận khi sử dụng giọng nhận diện được. Không tự clone giọng. Mốc cue căn theo audio thật, không giả lập căn từng từ. 
+
+```bash
+ffprobe -v error -show_streams -show_format -of json voice.wav
+python scripts/render.py project.json --audio voice.wav --out clip.mp4 --width 720 --fps 24
+```
+
+Renderer từ chối tệp không có luồng audio và thời lượng lệch hơn 0,25 giây. Nếu audio ngắn hơn clip trong dung sai, bổ sung im lặng cuối; nếu dài hơn trong dung sai, cắt đúng thời lượng. Không có nhạc tự động. Chỉ sử dụng nhạc gốc được phép hoặc âm thanh người dùng cung cấp.
+
+## Mở rộng
+
+Thêm thiết kế nhân vật bằng cách sửa `draw_actor`, thêm cảnh trong `SCENES` và `background`, thử `--preview` các mốc. Giữ tính xác định: cùng dự án và thời điểm tạo cùng khung hình, không dùng ngẫu nhiên không seed. Lưu bản gốc khi chỉnh sửa và dùng tên đầu ra mới. 
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/render.py assets/mau.json --validate
+python scripts/render.py assets/mau.json --preview 1 --out shot1.png
+python scripts/render.py assets/mau.json --out demo.mp4 --width 720 --fps 24
+```
+
+Bản xem trước 720×1280. MP4 H.264/yuv420p, tùy chọn width 360–1080 (số chẵn, 9:16 với chiều cao nguyên chẵn), fps 24/25/30. Font được hệ thống dùng tại lúc dựng, không bán kèm trong ZIP.

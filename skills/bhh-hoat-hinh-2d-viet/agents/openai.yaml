@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH Hoạt Hình 2D Việt"
+  short_description: "Dựng clip hoạt hình 2D Việt bằng mã"
+  default_prompt: "Dùng $bhh-hoat-hinh-2d-viet dựng clip 9:16 theo kịch bản, kiểm tra khung và xuất MP4 thật."

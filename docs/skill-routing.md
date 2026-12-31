@@ -29,6 +29,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Image Creator | Tạo/chỉnh ảnh, sprite, asset và kiểm ảnh thực | Creative Brief cho kế hoạch; Video Creator cho clip |
 | Logo Design | Thiết kế logo, làm mới, phê bình, favicon và bộ nhận diện | Image Creator cho minh họa/sprite; Web Studio cho giao diện website |
 | Video Creator | Dựng/render video có kiểm media, lời đọc/caption nếu được phép | Creative Director cho quản lý dự án nhiều cảnh; không báo video từ prompt |
+| Hoạt Hình 2D Việt | Clip dọc 2D đời sống Việt, kịch bản JSON, render cục bộ, phụ đề theo mốc | Video Creator cho chỉnh video chung; Game Asset Studio cho sprite game; không báo giọng đọc khi chỉ có bản im lặng |
 | Viết Như Người | Rà/biên tập văn bản tự nhiên theo 12 quy tắc, giữ dữ kiện và giọng | Novel Creator cho canon, chương, mốc dài hạn; không nhận diện tác giả AI |
 | Novel Creator | Sáng tác truyện và quản lý canon/chương/checkpoint | Viết Như Người rà văn bản độc lập; không tự xuất bản |
 

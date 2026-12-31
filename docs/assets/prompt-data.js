@@ -886,6 +886,44 @@ const BHH_PROMPT_DATA = [
     ],
     "rule": "Vẽ mẫu gốc, xác minh view/pivot/layer rồi mới nhân rộng. Ưu tiên ảnh thật từ công cụ được phép, kiểm alpha/seam và frame nhất quán. X4=100%, X3=75%, X2=50%, X1=25%; giữ ID, tách effect. Helper xuất PNG đã căn, không tự tạo rig/atlas hoặc animation engine.",
     "deliverable": "Brief, danh sách ID, hình thật hoặc blocker, PNG theo nhóm x1–x4 kèm manifest/pivot/SHA, preview và báo phần chưa kiểm engine."
+  },
+  {
+    "id": "bhh-hoat-hinh-2d-viet",
+    "name": "BHH Hoạt Hình 2D Việt",
+    "category": "Creative / Sáng tạo",
+    "description": {
+      "en": "Vietnamese 2D vertical animation, captions and verified MP4 rendering",
+      "vi": "Dựng hoạt hình 2D Việt 9:16, phụ đề và xuất MP4 thật"
+    },
+    "fields": [
+      {
+        "vi": "Câu chuyện và đối tượng",
+        "en": "Story and audience",
+        "example": "Bạn nhỏ đi chợ nổi quên giỏ, clip vui cho gia đình."
+      },
+      {
+        "vi": "Thời lượng và bối cảnh",
+        "en": "Duration and setting",
+        "example": "15 giây, 9:16, 3 cảnh chợ nổi và sân quê."
+      },
+      {
+        "vi": "Nhân vật và chuyển động",
+        "en": "Characters and motion",
+        "example": "Nam áo cam, Mai áo xanh, đi bộ và vẫy tay; giữ nhất quán."
+      },
+      {
+        "vi": "Giọng đọc và phụ đề",
+        "en": "Narration and captions",
+        "example": "Phụ đề tiếng Việt theo mốc; dùng giọng được phép nếu có, nếu không thì bản không tiếng."
+      },
+      {
+        "vi": "Đầu ra và nghiệm thu",
+        "en": "Output and verification",
+        "example": "MP4 H.264 720×1280, 24 FPS; kiểm FFprobe và xem nhiều khung."
+      }
+    ],
+    "rule": "Viết timeline JSON, xác định nhân vật và mốc cue; dựng bằng renderer cục bộ, kiểm tra khung, phụ đề, thời lượng. Không tự tải mô hình hay nhạc; chỉ nhập giọng được phép và báo rõ nếu bản không tiếng. Không báo đã dựng nếu chỉ có kịch bản.",
+    "deliverable": "Kịch bản/timeline, ảnh xem trước, MP4 thật nếu môi trường hỗ trợ, kết quả FFprobe và những phần chưa kiểm chứng."
   }
 ];
 if(typeof module==="object"&&module.exports)module.exports=BHH_PROMPT_DATA;
