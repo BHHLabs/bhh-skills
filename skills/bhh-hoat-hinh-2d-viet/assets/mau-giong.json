@@ -1,0 +1,9 @@
+{
+  "title": "MỘT BUỔI SÁNG CHỢ NỔI",
+  "actors": {"nam":{"shirt":"#c97c52"},"mai":{"shirt":"#518a80"}},
+  "voices":{"nam":"Thiện Minh","mai":"Trúc Ly"},
+  "scenes":[
+     {"setting":"cho-noi","seconds":2,"dialogue":[{"speaker":"nam","text":"Chào buổi sáng, Mai!"}],"cast":[{"id":"nam","x":125,"action":"talk","expression":"vui"}]},
+     {"setting":"cho-noi","seconds":2,"dialogue":[{"speaker":"mai","text":"Anh Nam ơi, nhớ mang giỏ nhé!"}],"cast":[{"id":"nam","x":100,"action":"surprise"},{"id":"mai","x":250,"action":"talk","expression":"vui"}]}
+  ]
+}

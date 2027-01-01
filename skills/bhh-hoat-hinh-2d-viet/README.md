@@ -1,6 +1,6 @@
-# BHH Hoạt Hình 2D Việt v0.1.0
+# BHH Hoạt Hình 2D Việt v0.2.0
 
-Dựng clip hoạt hình 2D dọc bằng Python/Pillow/FFmpeg, có 5 bối cảnh mẫu đời sống Việt Nam, nhân vật nhất quán, chuyển động, phụ đề theo mốc và tùy chọn nhập tệp giọng đọc đã được phép. Không cần API trả phí.
+Dựng clip hoạt hình 2D dọc bằng Python/Pillow/FFmpeg, có 5 bối cảnh mẫu đời sống Việt Nam, nhân vật nhất quán, chuyển động, phụ đề theo mốc và tùy chọn tạo giọng Việt offline bằng VieNeu-TTS hoặc nhập tệp giọng đọc đã được phép. Không cần API trả phí.
 
 [SKILL.md](SKILL.md) · [Thông số timeline](references/timeline.md) · [Nguồn tham khảo](references/credit.md)
 
@@ -53,11 +53,19 @@ Mặc định dùng Noto Sans Bold ở đường dẫn Linux. Nếu thiếu font
 
 ### Giọng đọc
 
-Sau khi có file giọng được phép `voice.wav` đúng thời lượng, căn cue theo âm thanh thật, chạy thêm `--audio voice.wav`. Bản 0.1 chưa tự sinh giọng, chưa lip-sync âm vị và không có nhạc tự động. Không cần tải mô hình nặng để dựng mẫu không tiếng.
+**Tạo giọng tự động (tùy chọn, không cần API):** cài thêm VieNeu-TTS v3 Turbo. Lần đầu cần Internet để tải mô hình; sau khi có cache có thể chạy offline. Không cài TTS nếu chỉ muốn dựng hình.
+
+```bash
+python -m pip install -r requirements-tts.txt
+python scripts/voice.py --list-voices
+python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render
+```
+
+Trên Windows dùng `py -3` thay `python` và thêm `--font "C:/Windows/Fonts/arialbd.ttf"`. Trên máy yếu thử `--precision int8` chỉ khi CPU hỗ trợ VNNI. Dùng thư mục mới cho mỗi lần dựng. Kết quả gồm `voice.wav`, `timeline.json`, `clip.mp4`. Xem [hướng dẫn TTS](references/tts.md). Nếu có giọng ghi âm riêng thì vẫn dùng `render.py --audio voice.wav`. Chưa lip-sync âm vị; không tạo nhạc tự động.
 
 ## Kiểm thử
 
-`python -m unittest discover -s tests -v` (chạy từ thư mục skill). Trên Linux, 13 ca kiểm thử đạt, render mẫu MP4 9 giây 720×1280 / 24 FPS, 216 khung H.264. Ghép audio đã thử bằng WAV im lặng, từ chối audio lệch thời lượng và ghi đè. Chưa thử cài trên Windows/macOS hoặc TTS thực tế.
+`python -m unittest discover -s tests -v` (chạy từ thư mục skill). Trên Linux, 13 ca kiểm thử đạt, render mẫu MP4 9 giây 720×1280 / 24 FPS, 216 khung H.264. Ghép audio đã thử bằng WAV im lặng, từ chối audio lệch thời lượng và ghi đè. Chưa thử cài trên Windows/macOS. 21 ca kiểm thử skill đạt (8 ca TTS dùng tín hiệu fixture đo timing). Đã chạy thật VieNeu-TTS 3.9.2 v3 Turbo ONNX INT8 ngoại tuyến với preset Thiện Minh và Trúc Ly; 2 lời thoại tạo WAV mono 48 kHz, xuất MP4 H.264/AAC 360×640, 24 FPS, 100 khung, 4,167 giây. FFprobe xác nhận thời lượng khớp và âm thanh không im lặng. Chưa nghiệm thu nghe chủ quan hoặc căn từng từ.
 
 ## Ghi công
 

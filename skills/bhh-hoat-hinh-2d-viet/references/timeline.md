@@ -18,9 +18,13 @@ Mỗi cảnh:
 - `cast`: tối đa 3 nhân vật. Mỗi phần tử: `id` đã khai báo; `x` vị trí bắt đầu 25–335 trên khung chuẩn 360; `target_x` điểm đi đến, `scale` 0.5–1.5; `action`: idle, walk, wave, talk, surprise; `expression`: vui, buon, ngac-nhien, thuong.
 - Chuyển cảnh là cắt trực tiếp; bản 0.1 chưa có thư viện hoạt ảnh xương hoặc đồng bộ môi bằng âm vị. Action talk mấp máy theo thời gian, không phải lip-sync xác minh.
 
+## TTS tùy chọn
+
+Khai báo `voices` ở cấp dự án và `dialogue` ở từng cảnh; xem [hướng dẫn giọng Việt](tts.md). Script đo âm thanh từng câu, căn cue cục bộ và chỉ tăng số khung để câu thoại không bị cắt.
+
 ## Kiểm chứng âm thanh
 
-Chỉ nhập audio do người dùng cung cấp hoặc được phép tạo/dùng. Voice-over nên có giọng tiếng Việt hợp lệ; có thể thu thủ công hoặc dùng TTS offline đã cài. Kho tham khảo dùng VieNeu-TTS với mô hình phải tải riêng; bản BHH không đóng gói mô hình đó. Kiểm tra giấy phép riêng của mô hình/giọng và sự đồng thuận khi sử dụng giọng nhận diện được. Không tự clone giọng. Mốc cue căn theo audio thật, không giả lập căn từng từ. 
+Chỉ nhập audio do người dùng cung cấp hoặc được phép tạo/dùng. Voice-over nên có giọng tiếng Việt hợp lệ; có thể thu thủ công hoặc dùng TTS offline đã cài. BHH hỗ trợ VieNeu-TTS v3 Turbo cài riêng; không đóng gói mô hình hoặc giọng. Kiểm tra giấy phép riêng của mô hình/giọng và sự đồng thuận khi sử dụng giọng nhận diện được. Không tự clone giọng. Mốc cue căn theo audio thật, không giả lập căn từng từ. 
 
 ```bash
 ffprobe -v error -show_streams -show_format -of json voice.wav

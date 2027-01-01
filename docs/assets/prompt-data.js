@@ -892,8 +892,8 @@ const BHH_PROMPT_DATA = [
     "name": "BHH Hoạt Hình 2D Việt",
     "category": "Creative / Sáng tạo",
     "description": {
-      "en": "Vietnamese 2D vertical animation, captions and verified MP4 rendering",
-      "vi": "Dựng hoạt hình 2D Việt 9:16, phụ đề và xuất MP4 thật"
+      "en": "Vietnamese 2D vertical animation, optional offline TTS and captions",
+      "vi": "Dựng hoạt hình 2D Việt 9:16, giọng offline và phụ đề"
     },
     "fields": [
       {

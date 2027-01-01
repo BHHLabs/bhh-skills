@@ -1,8 +1,8 @@
 ---
 name: bhh-hoat-hinh-2d-viet
-description: Lập kịch bản và dựng MP4 hoạt hình 2D dọc 9:16 bằng mã, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, chuyển động có mốc và phụ đề tiếng Việt. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
+description: Lập kịch bản và dựng MP4 hoạt hình 2D dọc 9:16 bằng mã, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   author: BHH Labs
 ---
 
@@ -14,7 +14,7 @@ Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https:/
 
 - **Kịch bản:** giao lời kể và storyboard nếu người dùng chỉ muốn kế hoạch.
 - **Dựng mẫu:** chạy renderer để giao MP4 thật có hình chuyển động và phụ đề.
-- **Dựng có giọng:** chỉ dùng giọng người dùng cung cấp hoặc giọng tổng hợp được phép; không tự tải mô hình hoặc gửi dữ liệu đến dịch vụ ngoài khi chưa được phép. Không hứa đồng bộ từng từ nếu chưa căn mốc theo âm thanh thật.
+- **Dựng có giọng:** dùng VieNeu-TTS v3 Turbo ngoại tuyến qua `scripts/voice.py`, hoặc nhập giọng hợp lệ. Chỉ dùng preset được phép; không clone giọng. Cài mô hình riêng khi người dùng đồng ý tải lần đầu, không gọi API trả phí.
 - Nếu cần nhân vật/bối cảnh ngoài 5 mẫu có sẵn, bổ sung mã vẽ và kiểm thử; không coi bản mẫu như giới hạn sáng tạo.
 
 ## Quy trình thực tế
@@ -23,7 +23,7 @@ Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https:/
 2. Viết JSON theo [schema](references/timeline.md), dựa trên [mẫu](assets/mau.json). Khóa định danh và bảng màu nhân vật qua các cảnh; mô tả cảnh, chuyển động, biểu cảm, câu thoại.
 3. Kiểm tra: `python scripts/render.py assets/mau.json --validate`.
 4. Xem hình ở đầu, giữa, cuối: `python scripts/render.py assets/mau.json --preview 4 --out preview.png`. Sửa nếu che mặt, sai chữ, tràn vùng an toàn.
-5. Có giọng: đo độ dài thực tế và điều chỉnh thời lượng/cue của từng cảnh theo lời đã nghe; lưu lại bản phụ đề. Đọc phần âm thanh trong [timeline](references/timeline.md).
+5. Có giọng: khai báo `voices` và `dialogue`, cài `requirements-tts.txt`, chạy `python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render`. Script sinh từng câu, đo WAV thật, tăng thời lượng nếu cần và tạo cue theo câu. Xem [hướng dẫn TTS](references/tts.md). Phải nghe lại toàn bộ, kiểm lỗi đọc và phần kết; không gọi đây là lip-sync âm vị.
 6. Dựng: `python scripts/render.py assets/mau.json --out clip.mp4 --width 720 --fps 24`. Có giọng hợp lệ thì thêm `--audio voice.wav`. Chọn 1080 nếu môi trường cho phép.
 7. Kiểm tra FFprobe: khung dọc, thời lượng, FPS, codec, số luồng video/audio; xem nhiều khung, nghe đầy đủ nếu có giọng. Giao MP4 và nói rõ kết quả thật: đây là bản không tiếng hay đã có giọng, những gì chưa kiểm thử. Không ghi đè file đầu ra.
 8. Chỉ chuẩn bị bản đăng, không tự phát hành. Tin thực tế phải có nguồn chính thống và ngày cụ thể; phân biệt cảnh minh họa với footage thật. Nếu nền tảng yêu cầu, ghi nhãn nội dung AI.

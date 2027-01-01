@@ -114,7 +114,7 @@ Không hỗ trợ cài skill? Cung cấp SKILL.md và tài liệu được phép
 
 ## Dựng hoạt hình 2D bằng mã
 
-[BHH Hoạt Hình 2D Việt: cài và lệnh chạy thử Windows/Linux/macOS](../skills/bhh-hoat-hinh-2d-viet/README.md). Cần Python, Pillow và FFmpeg riêng; không cần API trả phí.
+[BHH Hoạt Hình 2D Việt: cài và lệnh chạy thử Windows/Linux/macOS](../skills/bhh-hoat-hinh-2d-viet/README.md). Cần Python, Pillow và FFmpeg riêng; có thể cài VieNeu-TTS offline tùy chọn, không cần API trả phí.
 
 ## 10. Xác minh, cập nhật và lỗi
 

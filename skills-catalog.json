@@ -303,11 +303,11 @@
     {
       "id": "bhh-hoat-hinh-2d-viet",
       "name": "BHH Hoạt Hình 2D Việt",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "Creative / Sáng tạo",
       "description": {
-        "en": "Vietnamese 2D vertical animation, captions and verified MP4 rendering",
-        "vi": "Dựng hoạt hình 2D Việt 9:16, phụ đề và xuất MP4 thật"
+        "en": "Vietnamese 2D vertical animation, optional offline TTS and captions",
+        "vi": "Dựng hoạt hình 2D Việt 9:16, giọng offline và phụ đề"
       },
       "entrypoint": "skills/bhh-hoat-hinh-2d-viet/SKILL.md"
     }
