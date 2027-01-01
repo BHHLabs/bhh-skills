@@ -1,10 +1,11 @@
 BHH LABS · HƯỚNG DẪN HAI SKILL CHO AI KHÔNG MỞ ĐƯỢC GITHUB
-Hoạt Hình 2D/2.5D v0.5.0 + Image Creator v0.2.1
+Hoạt Hình 2D/2.5D v0.5.1 + Image Creator v0.2.1
 
-Đây là hướng dẫn dạng TXT, không phải bộ mã renderer. Để chạy chính xác các script, cần đính kèm hai ZIP đầy đủ và môi trường đủ phụ thuộc. Nếu không chạy được, chỉ ghi rõ phần đã thực hiện.
+Đây là hướng dẫn TXT, không phải bộ mã renderer. Muốn chạy script, đính kèm ZIP đầy đủ hoặc Universal đã giải nén. Nếu chỉ đọc TXT, ghi rõ dùng hướng dẫn BHH, không nói đã chạy renderer.
 
-Yêu cầu ưu tiên của người dùng:
-Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Tiêu đề tùy chọn: nếu bật, chỉ hiện 2–3 giây đầu; nếu tắt, không có tiêu đề. Giữ phụ đề tiếng Việt sạch ở phía dưới. Kiểu chữ/UI tối giản như phim ngắn, có thể dùng viền mỏng không nền. Chuyển cảnh mượt bằng camera hoặc tan mờ, không giống slide bài giảng.
+Bắt đầu trên Gemini: tạo chat mới, đính kèm chính file TXT này rồi gửi câu lệnh thiết lập trong mục Gemini bên dưới. Chỉ sau khi Gemini xác nhận đã hiểu hai quy trình thì gửi prompt chủ đề.
+
+Quy tắc màn hình: Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Tiêu đề tùy chọn: bật thì hiện 2–3 giây đầu, tắt thì không có tiêu đề. Giữ phụ đề tiếng Việt sạch phía dưới, kiểu chữ/UI tối giản như phim ngắn hoặc viền mỏng không nền. Chuyển cảnh mượt bằng camera hoặc tan mờ; kiểm khả năng renderer trước khi hứa hiệu ứng.
 
 
 ========== bhh-hoat-hinh-2d-viet/SKILL.md ==========
@@ -12,13 +13,17 @@ Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hi
 name: bhh-hoat-hinh-2d-viet
 description: Lập kịch bản và dựng MP4 hoạt hình 2D hoặc 2.5D dọc 9:16 bằng mã và bộ ảnh minh họa, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, animation theo pose, keyframe và chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
 metadata:
-  version: 0.5.0
+  version: 0.5.1
   author: BHH Labs
 ---
 
 # BHH Hoạt Hình 2D/2.5D Việt
 
 Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https://github.com/lvhoang90/hoat-hinh-2d-viet) của Lương Việt Hoàng. Renderer kèm theo do BHH Labs triển khai riêng bằng Python, Pillow và FFmpeg; không đi kèm mã, hình hoặc nhạc của kho tham khảo. Xem [ghi công](references/credit.md).
+
+## Khả năng nền tảng
+
+Đọc [hướng dẫn đa nền tảng](references/platforms.md) nếu trợ lý không truy cập GitHub hoặc không nhận dạng được skill. Dùng TXT nếu chỉ đọc hướng dẫn, ZIP nếu cần mã. Chạy preflight nếu có shell; không tự tải model, không khai báo đã cài/chạy nếu chưa có bằng chứng.
 
 ## Chọn chế độ
 
@@ -35,12 +40,64 @@ Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https:/
 4. Xem hình ở đầu, giữa, cuối: `python scripts/render.py assets/mau.json --preview 4 --out preview.png`. Sửa nếu che mặt, sai chữ, tràn vùng an toàn.
 5. Có giọng: khai báo `voices` và `dialogue`, cài engine theo [hướng dẫn TTS](references/tts.md), chỉ thêm `--download-model` khi được phép tải lần đầu, chạy `python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render`. Script sinh từng câu, đo WAV thật, tăng thời lượng nếu cần và tạo cue theo câu. Xem [hướng dẫn TTS](references/tts.md). Phải nghe lại toàn bộ, kiểm lỗi đọc và phần kết; miệng chuyển động theo lượt nói, không gọi đây là lip-sync âm vị.
 6. Dựng: `python scripts/render.py assets/mau.json --out clip.mp4 --width 720 --fps 24`. Có giọng hợp lệ thì thêm `--audio voice.wav`. Chọn 1080 nếu môi trường cho phép.
-7. Kiểm tra FFprobe: khung dọc, thời lượng, FPS, codec, số luồng video/audio; xem nhiều khung, nghe đầy đủ nếu có giọng. Giao MP4 và nói rõ kết quả thật: đây là bản không tiếng hay đã có giọng, những gì chưa kiểm thử. Không ghi đè file đầu ra.
+7. Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Chỉ giữ tiêu đề mở đầu ở 2–3 giây đầu và phụ đề tiếng Việt sạch ở phía dưới. Dùng title_seconds=2.5 (mặc định), 0 để tắt hẳn khi người dùng chọn bỏ tiêu đề; không viết watermark lên video. Nếu người dùng chọn kiểu phụ đề hoặc chuyển cảnh riêng, tuân thủ; không tuyên bố renderer đã hỗ trợ hiệu ứng chưa triển khai. Kiểm tra FFprobe: khung dọc, thời lượng, FPS, codec, số luồng video/audio; xem nhiều khung, nghe đầy đủ nếu có giọng. Giao MP4 và nói rõ kết quả thật: đây là bản không tiếng hay đã có giọng, những gì chưa kiểm thử. Không ghi đè file đầu ra.
 8. Chỉ chuẩn bị bản đăng, không tự phát hành. Tin thực tế phải có nguồn chính thống và ngày cụ thể; phân biệt cảnh minh họa với footage thật. Nếu nền tảng yêu cầu, ghi nhãn nội dung AI.
 
 ## Chạy cục bộ
 
 Xem [hướng dẫn cài đặt](README.md) cho Codex, Claude Code và máy tính. Python 3.10+, Pillow (requirements.txt), FFmpeg/FFprobe và font Unicode tiếng Việt; tham khảo lệnh trong [timeline](references/timeline.md). Không cần API trả phí. Bản mẫu không có nhạc. Nếu người dùng muốn nhạc gốc, dùng phương thức tạo nhạc được hệ thống cho phép; không tải hoặc tái tạo nhạc có bản quyền từ nguồn ngoài.
+
+
+
+========== bhh-hoat-hinh-2d-viet/references/platforms.md ==========
+# Dùng hai skill trên nhiều nền tảng AI
+
+Hai skill sử dụng định dạng Agent Skills mở: mỗi thư mục riêng có SKILL.md, references, scripts và assets. Skill là hướng dẫn và công cụ cục bộ, không tự cấp quyền đọc Internet hoặc thực thi. Nền tảng có hỗ trợ agent skills vẫn cần môi trường thực sự có Python, FFmpeg, font, công cụ ảnh và TTS tùy chọn.
+
+## Chọn cách sử dụng
+
+| Nền tảng | Cách dùng | Kiểm tra |
+| --- | --- | --- |
+| Codex CLI/App | Giải nén hai thư mục vào .agents/skills/ của dự án, hoặc dùng bộ cài Universal. | Gọi `$bhh-hoat-hinh-2d-viet` và yêu cầu dùng Image Creator; đọc SKILL.md. |
+| Claude Code | Đặt hai thư mục vào .claude/skills/ của dự án. | Gọi /bhh-hoat-hinh-2d-viet; kiểm công cụ thực thi và quyền. |
+| Gemini CLI | Đặt vào .gemini/skills/ hoặc .agents/skills/ (alias tương thích). | /skills list; chấp thuận kích hoạt, kiểm lệnh shell thật. |
+| Claude web/Cowork | Nếu có tính năng custom skill, tải **từng ZIP riêng**; không tải ZIP Universal như một skill. | Bật quyền tạo tệp/code nếu được cấp; không mặc định model đã có. |
+| ChatGPT/AI web khác | Nếu hỗ trợ upload skill, sử dụng ZIP riêng theo giao diện thực tế; nếu không, tải TXT gộp hai skill và đính kèm ZIP/các file khi có môi trường chạy. | Phân biệt đã đọc hướng dẫn, đã cài skill, đã chạy script và đã render. |
+| Gemini Apps/Gem | Tạo Gem trên web, thêm TXT gộp làm hướng dẫn/tệp kiến thức. Khi gửi yêu cầu đính kèm asset, ZIP nếu môi trường có thể giải nén và chạy. | Gem không tự có Python, FFmpeg hay TTS offline; không hứa chạy mã nếu chưa kiểm. |
+
+## Gemini trên web/điện thoại: thiết lập bằng TXT trong chat mới
+
+1. Mở Gemini, tạo **cuộc trò chuyện mới**.
+2. Đính kèm file `BHH-Hai-Skill.txt` (trên website tên `bhh-animation-skills.txt`).
+3. Gửi cùng câu lệnh sau:
+
+> Hãy đọc toàn bộ file TXT đính kèm và tạo/thiết lập hai skill bhh-hoat-hinh-2d-viet và bhh-image-creator làm quy trình cho cuộc trò chuyện này. Xác nhận tên, phiên bản, các quy tắc đã đọc và những phần có thể thực hiện. Nếu chỉ có TXT, không nói đã cài hoặc chạy mã renderer; báo rõ script/ZIP còn thiếu. Chờ tôi gửi chủ đề.
+
+4. Khi Gemini xác nhận cả hai quy trình, gửi prompt clip khoa học bên dưới và thay chủ đề. Dùng cùng cuộc trò chuyện để giữ ngữ cảnh. Muốn dùng lại ở chat khác, đính kèm TXT lại hoặc tạo Gem riêng nếu giao diện hỗ trợ.
+5. TXT là hướng dẫn, không phải cài đặt skill thực thi trên hệ thống. Muốn tạo MP4 hoặc tách sprite thực tế, cung cấp ZIP và kiểm tra môi trường có thể chạy mã.
+
+## Preflight không tải mạng
+
+Trong thư mục skill hoạt hình, chạy `python scripts/preflight.py` (Windows: `py -3`). Script chỉ kiểm tra phiên bản Python, các package đã cài, FFmpeg/FFprobe và font có sẵn; không tải model, không gọi API. Nếu có quyền chạy, kiểm tra `python scripts/render.py assets/mau-art.json --validate`, rồi render mẫu. Cài thêm requirements theo README chỉ khi cần và được phép. Không tự thay engine bởi dịch vụ trả phí.
+
+## Chuẩn báo cáo khi bị giới hạn
+
+- Đọc đủ nguồn và chạy đúng script: ghi tên/version, lệnh thực, file và kiểm thử.
+- Chỉ đọc TXT: nói dùng quy trình BHH, **không** nói đã cài hay chạy renderer của BHH. Nếu tự triển khai pipeline khác, nêu rõ.
+- Không đọc được link: yêu cầu TXT và hai ZIP. Không bắt người dùng dán lại mọi thứ khi đã nhận tệp.
+- Không có môi trường render: giao kế hoạch/asset có thực, nêu blocker. Không bịa MP4, không hứa mọi AI hỗ trợ tạo ảnh hoặc âm thanh.
+- Nếu người dùng muốn không mất phí, không gọi dịch vụ ngoài chưa xác nhận giá; TTS cục bộ cần cache model lần đầu được phép.
+
+## Tài liệu chính thức
+
+- [Agent Skills](https://agentskills.io/home)
+- [Codex kỹ năng và kiểm thử](https://developers.openai.com/blog/eval-skills)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [Claude custom skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- [Gemini CLI Agent Skills](https://geminicli.com/docs/cli/skills/)
+- [Gemini Gems](https://support.google.com/gemini/answer/15146780?co=GENIE.Platform%3DDesktop&hl=en)
+
+Đây là đường dẫn/cách cài theo tài liệu nền tảng, không phải kết quả nghiệm thu cài trên mọi tài khoản hay thiết bị.
 
 
 
@@ -102,6 +159,12 @@ python scripts/render.py assets/mau.json --out demo.mp4 --width 720 --fps 24
 ```
 
 Bản xem trước 720×1280. MP4 H.264/yuv420p, tùy chọn width 360–1080 (số chẵn, 9:16 với chiều cao nguyên chẵn), fps 24/25/30. Font được hệ thống dùng tại lúc dựng, không bán kèm trong ZIP.
+
+## Màn hình sạch
+
+`title_seconds` cấp dự án: mặc định 2.5 giây, chấp nhận 2–3 hoặc 0 để ẩn. Đồng hồ tính từ đầu video, không lặp lại khi sang cảnh. Không tự chèn số cảnh, nhãn bước, watermark góc hay thanh tiến trình. Phụ đề tiếng Việt ở phía dưới vùng an toàn.
+
+`subtitle_style` cấp dự án: minimal (mặc định, chữ sáng viền nhẹ), outline (viền rõ, không nền), soft (nền mờ nhẹ). Không tạo hộp cứng hoặc nhãn bước. Chuyển cảnh mặc định vẫn cắt trực tiếp; 2.5D có camera mượt. Muốn tan mờ thật, bổ sung renderer chuyển cảnh và kiểm lại audio/timeline; không tuyên bố đã hỗ trợ nếu chưa chạy.
 
 
 
@@ -285,3 +348,13 @@ Dùng khi tạo tranh minh họa, nhân vật, đạo cụ hoặc sprite cho phi
 6. Bàn giao nền, nhân vật (idle/talk), đạo cụ, foreground, preview, JSON ánh xạ tài nguyên. Trong dự án hoạt hình, dùng trường `assets`, `background_asset`, `sprite`, `talk_sprite` `animations`, `action_track`, `keyframes` và `layers`; xem [skill hoạt hình](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md).
 
 Mỗi nền/pose là một ảnh độc lập có quyền sử dụng. Không tự clone danh tính/giọng người thật hay chuyển tài sản riêng tư sang dịch vụ ngoài trái phép.
+
+
+========== PROMPT GEMINI SAU KHI CÀI SKILL ==========
+Dùng phối hợp bhh-image-creator và bhh-hoat-hinh-2d-viet để làm clip khoa học dọc 9:16 (30-45 giây, 24fps, 720x1280).
+Chủ đề: [ĐIỀN CHỦ ĐỀ KHOA HỌC, vd: Tại sao bầu trời có màu xanh / Hiệu ứng Doppler / Cách pin hoạt động].
+Chế độ: Kịch bản + bộ prompt ảnh đồng nhất + JSON timeline (có dialogue cho TTS tiếng Việt offline và cues <= 150 ký tự).
+Nhân vật: 1-2 nhân vật hoạt hình 2D/2.5D nhất quán (khóa màu áo/tóc/da, có sprite idle/talk).
+Bối cảnh: Ưu tiên không gian đời sống Việt Nam hoặc lớp học/bàn thí nghiệm gần gũi, dễ hiểu từ giây đầu.
+Hiển thị bắt buộc: Không số cảnh (01/06, Bước 1...), không huy hiệu góc màn hình, không thanh tiến trình; chỉ tiêu đề mở đầu 2-3 giây đầu và phụ đề tiếng Việt sạch ở dưới.
+Lưu ý: Không tạo video người thật, không clone giọng, không tự tải nhạc bản quyền. Nếu thiếu bộ script/ZIP thì ghi rõ phần đã hoàn tất.

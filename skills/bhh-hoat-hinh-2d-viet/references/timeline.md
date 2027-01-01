@@ -55,3 +55,9 @@ python scripts/render.py assets/mau.json --out demo.mp4 --width 720 --fps 24
 ```
 
 Bản xem trước 720×1280. MP4 H.264/yuv420p, tùy chọn width 360–1080 (số chẵn, 9:16 với chiều cao nguyên chẵn), fps 24/25/30. Font được hệ thống dùng tại lúc dựng, không bán kèm trong ZIP.
+
+## Màn hình sạch
+
+`title_seconds` cấp dự án: mặc định 2.5 giây, chấp nhận 2–3 hoặc 0 để ẩn. Đồng hồ tính từ đầu video, không lặp lại khi sang cảnh. Không tự chèn số cảnh, nhãn bước, watermark góc hay thanh tiến trình. Phụ đề tiếng Việt ở phía dưới vùng an toàn.
+
+`subtitle_style` cấp dự án: minimal (mặc định, chữ sáng viền nhẹ), outline (viền rõ, không nền), soft (nền mờ nhẹ). Không tạo hộp cứng hoặc nhãn bước. Chuyển cảnh mặc định vẫn cắt trực tiếp; 2.5D có camera mượt. Muốn tan mờ thật, bổ sung renderer chuyển cảnh và kiểm lại audio/timeline; không tuyên bố đã hỗ trợ nếu chưa chạy.

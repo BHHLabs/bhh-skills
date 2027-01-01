@@ -1,0 +1,21 @@
+BHH LABS · GEMINI: CÁCH THIẾT LẬP HAI SKILL
+
+1. Mở Gemini, tạo **cuộc trò chuyện mới**.
+2. Đính kèm file `BHH-Hai-Skill.txt` (trên website tên `bhh-animation-skills.txt`).
+3. Gửi cùng câu lệnh sau:
+
+> Hãy đọc toàn bộ file TXT đính kèm và tạo/thiết lập hai skill bhh-hoat-hinh-2d-viet và bhh-image-creator làm quy trình cho cuộc trò chuyện này. Xác nhận tên, phiên bản, các quy tắc đã đọc và những phần có thể thực hiện. Nếu chỉ có TXT, không nói đã cài hoặc chạy mã renderer; báo rõ script/ZIP còn thiếu. Chờ tôi gửi chủ đề.
+
+4. Khi Gemini xác nhận cả hai quy trình, gửi prompt clip khoa học bên dưới và thay chủ đề. Dùng cùng cuộc trò chuyện để giữ ngữ cảnh. Muốn dùng lại ở chat khác, đính kèm TXT lại hoặc tạo Gem riêng nếu giao diện hỗ trợ.
+5. TXT là hướng dẫn, không phải cài đặt skill thực thi trên hệ thống. Muốn tạo MP4 hoặc tách sprite thực tế, cung cấp ZIP và kiểm tra môi trường có thể chạy mã.
+
+
+PROMPT DỰNG CLIP KHOA HỌC (sau khi Gemini xác nhận):
+
+Dùng phối hợp bhh-image-creator và bhh-hoat-hinh-2d-viet để làm clip khoa học dọc 9:16 (30-45 giây, 24fps, 720x1280).
+Chủ đề: [ĐIỀN CHỦ ĐỀ KHOA HỌC, vd: Tại sao bầu trời có màu xanh / Hiệu ứng Doppler / Cách pin hoạt động].
+Chế độ: Kịch bản + bộ prompt ảnh đồng nhất + JSON timeline (có dialogue cho TTS tiếng Việt offline và cues <= 150 ký tự).
+Nhân vật: 1-2 nhân vật hoạt hình 2D/2.5D nhất quán (khóa màu áo/tóc/da, có sprite idle/talk).
+Bối cảnh: Ưu tiên không gian đời sống Việt Nam hoặc lớp học/bàn thí nghiệm gần gũi, dễ hiểu từ giây đầu.
+Hiển thị bắt buộc: Không số cảnh (01/06, Bước 1...), không huy hiệu góc màn hình, không thanh tiến trình; chỉ tiêu đề mở đầu 2-3 giây đầu và phụ đề tiếng Việt sạch ở dưới.
+Lưu ý: Không tạo video người thật, không clone giọng, không tự tải nhạc bản quyền. Nếu thiếu bộ script/ZIP thì ghi rõ phần đã hoàn tất.
