@@ -26,3 +26,5 @@ python scripts/voice.py assets/mau-art.json --engine vieneu-nano --out-dir art-b
 ```
 
 Cài TTS, tải model lần đầu nếu đồng ý theo [tts.md](tts.md). Thư mục đầu ra tự sao chép ảnh được tham chiếu để timeline chạy độc lập. Không ghi đè ảnh/clip gốc. Xem hình đầu/giữa/cuối, hiệu ứng chuyển động, chữ phụ đề và nghe toàn bộ trước bàn giao. Bản mẫu chợ nổi là tranh nguyên bản tạo bằng công cụ hình ảnh, không sử dụng IP hoặc sprite game bên ngoài.
+
+Ngang 16:9: nền ngang và sprite alpha; dùng bố cục riêng, không kéo giãn khung dọc. Ba sprite mouth_poses phải cùng thiết kế; hỗ trợ attachment_track cho đạo cụ.

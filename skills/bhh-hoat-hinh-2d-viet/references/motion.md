@@ -17,3 +17,5 @@ python scripts/render.py assets/mau-animation.json --out walk.mp4 --width 720 --
 ```
 
 Bộ mẫu có 4 pose bước đi được tạo từ thiết kế Nam đã có, camera 2.5D, hai cảnh với track walk → idle, giỏ và quần áo nhất quán. TTS là tùy chọn. Vẫn chưa có rig xương, IK, nội suy hình thái hoặc hoạt ảnh quần áo vật lý. Muốn chuyển động phức tạp phải vẽ thêm frame hoặc dùng công cụ rig phù hợp; không gọi tween vị trí là chạy chân thật.
+
+Từ v0.6.0: attachment_track hỗ trợ đạo cụ đi theo actor hoặc đổi người cầm; mouth_track theo WAV, mouth_poses tùy chọn. require_motion kiểm pose/đạo cụ thật, không coi camera là chuyển động thân thể. Xem [timeline](timeline.md) và [tiêu chuẩn phim](film-standards.md).

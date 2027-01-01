@@ -47,12 +47,8 @@ Trong thư mục skill hoạt hình, chạy `python scripts/preflight.py` (Windo
 
 Đây là đường dẫn/cách cài theo tài liệu nền tảng, không phải kết quả nghiệm thu cài trên mọi tài khoản hay thiết bị.
 
-## Mẫu prompt Gemini sau khi cài skill
+## Mẫu prompt Gemini sau khi thiết lập
 
-Dùng phối hợp bhh-image-creator và bhh-hoat-hinh-2d-viet để làm clip khoa học dọc 9:16 (30-45 giây, 24fps, 720x1280).
-Chủ đề: [ĐIỀN CHỦ ĐỀ KHOA HỌC, vd: Tại sao bầu trời có màu xanh / Hiệu ứng Doppler / Cách pin hoạt động].
-Chế độ: Kịch bản + bộ prompt ảnh đồng nhất + JSON timeline (có dialogue cho TTS tiếng Việt offline và cues <= 150 ký tự).
-Nhân vật: 1-2 nhân vật hoạt hình 2D/2.5D nhất quán (khóa màu áo/tóc/da, có sprite idle/talk).
-Bối cảnh: Ưu tiên không gian đời sống Việt Nam hoặc lớp học/bàn thí nghiệm gần gũi, dễ hiểu từ giây đầu.
-Hiển thị bắt buộc: Không số cảnh (01/06, Bước 1...), không huy hiệu góc màn hình, không thanh tiến trình; chỉ tiêu đề mở đầu 2-3 giây đầu và phụ đề tiếng Việt sạch ở dưới.
-Lưu ý: Không tạo video người thật, không clone giọng, không tự tải nhạc bản quyền. Nếu thiếu bộ script/ZIP thì ghi rõ phần đã hoàn tất.
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md dựng phim hoạt hình Việt chủ đề [CHỦ ĐỀ]. Lập timeline các cảnh nối tiếp có hành động, phản ứng và chuyển động pose, giữ nhân vật nhất quán; đạo cụ theo tay/nhân vật khi cần. Bật require_motion=true, không chỉ zoom ảnh. Ưu tiên VieNeu-TTS để tạo WAV thật, căn mouth_track và phụ đề, bật require_audio=true nếu yêu cầu phim có tiếng. Chuyển cảnh cut theo hành động hoặc dissolve 0,25 giây phù hợp; không trộn phụ đề cũ. Xuất MP4 dọc 9:16 hoặc ngang 16:9 có tiếng, 30fps (có thể chọn 24/25/60/120fps, không nhầm FPS xuất với số drawing). Kiểm FFprobe, khung đầu/giữa/cuối, chuyển động và nghe thoại. Không số cảnh, huy hiệu, thanh tiến trình, không mất phí, không giả lập kết quả. Kiểm chứng nội dung lịch sử/văn hóa/khoa học nếu có.
+
+Nếu người dùng thích dùng riêng Image Creator, có thể phối hợp thêm skill này; không bắt buộc. Mẫu [hỏi khán giả](../assets/PROMPT-TUONG-TAC.txt).

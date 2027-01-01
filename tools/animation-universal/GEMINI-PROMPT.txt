@@ -1,23 +1,8 @@
-BHH LABS · GEMINI: CÁCH THIẾT LẬP HAI SKILL
+BHH LABS · GEMINI
 
-1. Mở Gemini, tạo **cuộc trò chuyện mới**.
-2. Đính kèm file `BHH-Hai-Skill.txt` (trên website tên `bhh-animation-skills.txt`).
-3. Gửi cùng câu lệnh sau:
+Tạo chat mới, đính kèm BHH-Hai-Skill.txt, yêu cầu Gemini thiết lập bhh-hoat-hinh-2d-viet. Image Creator chỉ khi cần. TXT không phải runtime. Sau đó dùng prompt dưới đây.
 
-> Hãy đọc toàn bộ file TXT đính kèm và tạo/thiết lập hai skill bhh-hoat-hinh-2d-viet và bhh-image-creator làm quy trình cho cuộc trò chuyện này. Xác nhận tên, phiên bản, các quy tắc đã đọc và những phần có thể thực hiện. Nếu chỉ có TXT, không nói đã cài hoặc chạy mã renderer; báo rõ script/ZIP còn thiếu. Chờ tôi gửi chủ đề.
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md dựng phim hoạt hình Việt chủ đề [CHỦ ĐỀ]. Lập timeline các cảnh nối tiếp có hành động, phản ứng và chuyển động pose, giữ nhân vật nhất quán; đạo cụ theo tay/nhân vật khi cần. Bật require_motion=true, không chỉ zoom ảnh. Ưu tiên VieNeu-TTS để tạo WAV thật, căn mouth_track và phụ đề, bật require_audio=true nếu yêu cầu phim có tiếng. Chuyển cảnh cut theo hành động hoặc dissolve 0,25 giây phù hợp; không trộn phụ đề cũ. Xuất MP4 dọc 9:16 hoặc ngang 16:9 có tiếng, 30fps (có thể chọn 24/25/60/120fps, không nhầm FPS xuất với số drawing). Kiểm FFprobe, khung đầu/giữa/cuối, chuyển động và nghe thoại. Không số cảnh, huy hiệu, thanh tiến trình, không mất phí, không giả lập kết quả. Kiểm chứng nội dung lịch sử/văn hóa/khoa học nếu có.
 
-4. Khi Gemini xác nhận cả hai quy trình, gửi prompt clip khoa học bên dưới và thay chủ đề. Dùng cùng cuộc trò chuyện để giữ ngữ cảnh. Muốn dùng lại ở chat khác, đính kèm TXT lại hoặc tạo Gem riêng nếu giao diện hỗ trợ.
-5. TXT là hướng dẫn, không phải cài đặt skill thực thi trên hệ thống. Muốn tạo MP4 hoặc tách sprite thực tế, cung cấp ZIP và kiểm tra môi trường có thể chạy mã.
-
-
-PROMPT DỰNG CLIP KHOA HỌC (sau khi Gemini xác nhận):
-
-Dùng phối hợp bhh-image-creator và bhh-hoat-hinh-2d-viet để làm clip khoa học dọc 9:16 (30-45 giây, 24fps, 720x1280).
-Chủ đề: [ĐIỀN CHỦ ĐỀ KHOA HỌC, vd: Tại sao bầu trời có màu xanh / Hiệu ứng Doppler / Cách pin hoạt động].
-Chế độ: Kịch bản + bộ prompt ảnh đồng nhất + JSON timeline (có dialogue cho TTS tiếng Việt offline và cues <= 150 ký tự).
-Nhân vật: 1-2 nhân vật hoạt hình 2D/2.5D nhất quán (khóa màu áo/tóc/da, có sprite idle/talk).
-Bối cảnh: Ưu tiên không gian đời sống Việt Nam hoặc lớp học/bàn thí nghiệm gần gũi, dễ hiểu từ giây đầu.
-Hiển thị bắt buộc: Không số cảnh (01/06, Bước 1...), không huy hiệu góc màn hình, không thanh tiến trình; chỉ tiêu đề mở đầu 2-3 giây đầu và phụ đề tiếng Việt sạch ở dưới.
-Lưu ý: Không tạo video người thật, không clone giọng, không tự tải nhạc bản quyền. Nếu thiếu bộ script/ZIP thì ghi rõ phần đã hoàn tất.
-
-Giọng: tự chọn engine và mã giọng từ danh mục 46 preset trong TXT; giữ cùng mã giọng cho nhân vật xuyên suốt. Không tra web nếu đã có danh mục. Nếu chưa có model/công cụ TTS, chỉ giao thoại và JSON mã giọng; không nói đã tạo WAV.
+PROMPT HỎI KHÁN GIẢ
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md dựng phim hoạt hình ngắn lịch sử – văn hóa Việt chủ đề [CHỦ ĐỀ]. Mở đầu bằng câu hỏi trực tiếp khán giả, cho họ 2–3 giây suy nghĩ, bật mí bằng hành động và cảnh tái hiện có nguồn kiểm chứng; cuối clip hỏi một câu để người xem bình luận. Tạo chuyển động nhân vật, đạo cụ và chuyển cảnh mượt, không chỉ slide ảnh tĩnh. Bật require_motion=true. Ưu tiên VieNeu-TTS tạo thuyết minh WAV thật, khẩu hình đúng lượt và phụ đề sạch; bật require_audio=true. Xuất MP4 9:16 hoặc 16:9, 30fps (chọn 60/120 nếu cần). Kiểm FFprobe và xem khung đầu/giữa/cuối, phân biệt sự kiện thật với tái hiện; không số cảnh, huy hiệu, thanh tiến trình, không mất phí, không giả lập kết quả.

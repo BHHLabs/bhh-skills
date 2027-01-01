@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Original BHH 2D renderer: deterministic vector-like Pillow scenes + FFmpeg."""
-import argparse, json, math, os, shutil, subprocess, tempfile
+import argparse, json, math, os, shutil, subprocess, tempfile, struct, hashlib
+from fractions import Fraction
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 SCENES={"cho-noi","hem-sai-gon","san-que","tiem-tap-hoa","nha-tro"}
 ACTIONS={"idle","walk","wave","talk","surprise"}
 EXPRESSIONS={"vui","buon","ngac-nhien","thuong"}
 W,H=360,640
+OUTPUT_FPS=(24,25,30,60,120)
 class Project(dict):
     """JSON mapping with trusted local source directory and decoded images as attributes."""
 
@@ -27,6 +29,7 @@ def validate_asset_path(path):
 def open_assets(project):
     images={};total_pixels=0;total_bytes=0
     alpha_needed={a[k] for a in project.get("actors",{}).values() for k in ("sprite","talk_sprite") if k in a}
+    alpha_needed.update(fid for a in project.get("actors",{}).values() for fid in a.get("mouth_poses",{}).values())
     alpha_needed.update(fid for a in project.get("actors",{}).values() for an in a.get("animations",{}).values() for fid in an["frames"])
     alpha_needed.update(l["asset"] for s in project["scenes"] for l in s.get("layers",[]) if l.get("role","behind")!="background")
     for key,path in project.get("assets",{}).items():
@@ -54,6 +57,8 @@ def validate(project):
     if not isinstance(project,dict) or not isinstance(project.get("scenes"),list) or not project["scenes"]:
         raise ValueError("Cần danh sách scenes không rỗng")
     if len(project["scenes"])>60: raise ValueError("Tối đa 60 cảnh")
+    if type(project.get("require_audio",False))is not bool:raise ValueError("require_audio phải là boolean")
+    if type(project.get("require_motion",False))is not bool:raise ValueError("require_motion phải là boolean")
     if not isinstance(project.get("title",""),str): raise ValueError("title phải là chuỗi")
     if project.get("subtitle_style","minimal") not in ("minimal","outline","soft"):raise ValueError("subtitle_style chỉ nhận minimal, outline hoặc soft")
     title_seconds=project.get("title_seconds",2.5)
@@ -71,6 +76,9 @@ def validate(project):
         for key in ("sprite","talk_sprite"):
             if key in v and (not isinstance(v[key],str) or v[key] not in assets):raise ValueError("Sprite chưa khai báo")
         if "talk_sprite" in v and "sprite" not in v:raise ValueError("talk_sprite cần sprite chính")
+        if "mouth_poses" in v:
+            mp=v["mouth_poses"]
+            if "sprite" not in v or not isinstance(mp,dict) or set(mp)!={"closed","mid","open"} or any(not isinstance(x,str) or x not in assets for x in mp.values()):raise ValueError("mouth_poses cần ba sprite closed/mid/open đã khai báo")
         animations=v.get("animations",{})
         if not isinstance(animations,dict) or len(animations)>24:raise ValueError("Tối đa 24 animation/nhân vật")
         if animations and "sprite" not in v:raise ValueError("animations cần sprite nghỉ chính")
@@ -88,11 +96,19 @@ def validate(project):
                 from PIL import ImageColor
                 if not isinstance(v[field],str): raise ValueError("Màu phải là chuỗi")
                 ImageColor.getrgb(v[field])
-    for s in project["scenes"]:
+    for scene_index,s in enumerate(project["scenes"]):
         if not isinstance(s,dict): raise ValueError("Cảnh phải là đối tượng")
         duration=s.get("seconds")
         if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or not .5<=duration<=60:
             raise ValueError("seconds phải từ 0.5 đến 60")
+        hold=s.get("intentional_hold",False)
+        if type(hold)is not bool or (hold and duration>1.5):raise ValueError("intentional_hold chỉ dành cho cảnh giữ hình tối đa 1.5 giây")
+        tr=s.get("transition",{"type":"cut"})
+        if not isinstance(tr,dict) or set(tr)-{"type","seconds"} or tr.get("type","cut") not in ("cut","dissolve"):raise ValueError("transition chỉ nhận cut/dissolve")
+        if tr.get("type","cut")=="dissolve":
+            interval=tr.get("seconds",.25)
+            if scene_index==0 or isinstance(interval,bool) or not isinstance(interval,(int,float)) or not math.isfinite(interval) or not .1<=interval<=min(.5,duration/2):raise ValueError("Dissolve từ 0.1–0.5 giây, không đặt cảnh đầu, tối đa nửa cảnh")
+        elif "seconds" in tr:raise ValueError("cut không cần seconds")
         if s.get("setting") not in SCENES and not (s.get("setting")=="custom" and "background_asset" in s): raise ValueError("Bối cảnh không hỗ trợ")
         if "background_asset" in s and (not isinstance(s["background_asset"],str) or s["background_asset"] not in assets):raise ValueError("Ảnh nền chưa khai báo")
         layers=s.get("layers",[])
@@ -102,6 +118,19 @@ def validate(project):
             for k,lo,hi,default in (("x",-180,540,180),("y",-320,960,440),("target_x",-180,540,l.get("x",180)),("height",1,640,100),("depth",-1,1,0),("opacity",0,1,1)):
                 v=l.get(k,default)
                 if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not lo<=v<=hi:raise ValueError("Thông số lớp ảnh ngoài phạm vi: "+k)
+            visible_start=l.get("visible_start",0);visible_end=l.get("visible_end",duration)
+            if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in (visible_start,visible_end)) or not 0<=visible_start<visible_end<=duration:raise ValueError("Mốc hiển thị đạo cụ không hợp lệ")
+            track=l.get("attachment_track",[])
+            if not isinstance(track,list) or len(track)>24:raise ValueError("attachment_track không hợp lệ")
+            last=0
+            for event in track:
+                if not isinstance(event,dict) or set(event)-{"start","end","actor","offset_x","offset_y"} or not isinstance(event.get("actor"),str):raise ValueError("Mốc gắn đạo cụ không hợp lệ")
+                a,b=event.get("start"),event.get("end")
+                if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in (a,b)) or not last<=a<b<=duration:raise ValueError("Mốc gắn đạo cụ chồng lấn hoặc ngoài cảnh")
+                for k in ("offset_x","offset_y"):
+                    v=event.get(k,0)
+                    if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not -360<=v<=360:raise ValueError("Offset đạo cụ không hợp lệ")
+                last=b
         if s.get("visual_mode",project.get("visual_mode","2d")) not in ("2d","2.5d"):raise ValueError("visual_mode của cảnh không hợp lệ")
         camera=s.get("camera",{})
         if not isinstance(camera,dict) or set(camera)-{"pan_start","pan_end","zoom_start","zoom_end","foreground"}:raise ValueError("Camera 2.5D không hợp lệ")
@@ -152,10 +181,20 @@ def validate(project):
         speech=s.get("speech",[])
         if not isinstance(speech,list):raise ValueError("speech phải là danh sách")
         last=0;cast_ids={a["id"] for a in s.get("cast",[])}
+        for l in layers:
+            if any(event["actor"] not in cast_ids for event in l.get("attachment_track",[])):raise ValueError("Đạo cụ gắn vào nhân vật không có trong cảnh")
         for item in speech:
             if not isinstance(item,dict) or item.get("id") not in cast_ids:raise ValueError("Nhân vật nói phải có trong cảnh")
             start,end=item.get("start"),item.get("end")
             if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in (start,end)) or not last<=start<end<=duration:raise ValueError("Mốc nói không hợp lệ hoặc chồng lấn")
+            last=end
+        mt=s.get("mouth_track",[])
+        if not isinstance(mt,list) or len(mt)>2000:raise ValueError("mouth_track quá dài hoặc không hợp lệ")
+        last=0
+        for item in mt:
+            if not isinstance(item,dict) or item.get("id") not in cast_ids or item.get("state") not in ("closed","mid","open"):raise ValueError("Mốc khẩu hình không hợp lệ")
+            start,end=item.get("start"),item.get("end")
+            if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in (start,end)) or not last<=start<end<=duration:raise ValueError("Mốc khẩu hình chồng lấn hoặc ngoài cảnh")
             last=end
     if sum(s["seconds"] for s in project["scenes"])>300: raise ValueError("Tối đa 300 giây mỗi clip")
     return project
@@ -224,7 +263,7 @@ def background(scene,t,f):
             label(d,(x+43,153),str((x//116)+1).zfill(2),f(15))
         d.rectangle((0,388,W,H),fill="#beafa0");d.line((0,402,W,402),fill="#ece1c9",width=4)
     return im
-def draw_actor(im,a,style,t,dur,speaking=None,ground=440):
+def draw_actor(im,a,style,t,dur,speaking=None,ground=440,mouth_state=None):
     d=ImageDraw.Draw(im);action=a.get("action","idle");expr=a.get("expression","thuong")
     x=a.get("x",180);target=a.get("target_x",x)
     if action=="walk": x+=(target-x)*min(1,t/dur)
@@ -249,8 +288,8 @@ def draw_actor(im,a,style,t,dur,speaking=None,ground=440):
         if (int(t*10)%49)==0: line([(ex-3,-126),(ex+3,-126)],"#443a35",2)
         else: oval((ex-3,-130,ex+3,-122),"#3f3b36")
     oval((-3,-121,3,-116),"#bd8868")
-    if (speaking if speaking is not None else action=="talk") or expr=="ngac-nhien":
-        opening=7+abs(math.sin(t*19))*5 if (speaking if speaking is not None else action=="talk") else 10
+    if mouth_state in ("mid","open") or (mouth_state is None and ((speaking if speaking is not None else action=="talk") or expr=="ngac-nhien")):
+        opening=5 if mouth_state=="mid" else 12 if mouth_state=="open" else 7+abs(math.sin(t*19))*5 if (speaking if speaking is not None else action=="talk") else 10
         oval((-6,-112,6,-112+opening),"#8a4d47")
     elif expr=="vui":d.arc((*xy(-10,-120),*xy(10,-103)),0,180,fill="#8b5448",width=max(1,int(2*scale)))
     elif expr=="buon":d.arc((*xy(-9,-111),*xy(9,-96)),180,360,fill="#8b5448",width=max(1,int(2*scale)))
@@ -299,8 +338,13 @@ def action_at(actor,t):
         if event["start"]<=t<event["end"]:return event["action"],t-event["start"]
     return actor.get("action","idle"),t
 
-def sprite_at(style,action,local_t,speaking=False):
+def sprite_at(style,action,local_t,speaking=False,mouth_state=None):
     # A walking pose cycle takes priority; talk frames can be authored as a separate action.
+    if mouth_state is not None and action in ("idle","talk"):
+        if style.get("mouth_poses"):return style["mouth_poses"][mouth_state]
+        if mouth_state=="closed":return style["sprite"]
+        if style.get("talk_sprite"):return style["talk_sprite"]
+    if action=="talk" and not speaking:action="idle"
     seq=style.get("animations",{}).get(action)
     if not seq and speaking and action in ("idle","talk"):
         seq=style.get("animations",{}).get("talk")
@@ -309,6 +353,10 @@ def sprite_at(style,action,local_t,speaking=False):
         idx=i%len(frames) if seq.get("loop",True) else min(i,len(frames)-1)
         return frames[idx]
     return style.get("talk_sprite",style["sprite"]) if speaking and action in ("idle","talk") and int(local_t*9)%2==0 else style["sprite"]
+
+def mouth_at(scene,actor_id,t):
+    if "mouth_track" not in scene:return None
+    return next((m["state"] for m in scene["mouth_track"] if m["id"]==actor_id and m["start"]<=t<m["end"]),"closed")
 
 def motion_at(actor,t,action,duration,ground):
     keys=actor.get("keyframes",[])
@@ -322,6 +370,19 @@ def motion_at(actor,t,action,duration,ground):
         q=(t-a["t"])/(b["t"]-a["t"])
     return tuple(a.get(k,d)+(b.get(k,d)-a.get(k,d))*q for k,d in (("x",180),("y",ground),("scale",1),("opacity",1)))
 
+def layer_pose(scene,layer,t,depth_mode=False):
+    q=max(0,min(1,t/scene["seconds"]));z=layer.get("depth",0)
+    x=layer.get("x",180)+(layer.get("target_x",layer.get("x",180))-layer.get("x",180))*q
+    y=layer.get("y",440);height=layer.get("height",100)
+    for event in layer.get("attachment_track",[]):
+        if event["start"]<=t<event["end"]:
+            actor=next(a for a in scene.get("cast",[]) if a["id"]==event["actor"])
+            z=actor.get("depth",0);action,_=action_at(actor,t)
+            ax,ay,scale,_=motion_at(actor,t,action,scene["seconds"],440+(z*22 if depth_mode else 0))
+            x=ax+event.get("offset_x",0)*scale;y=ay+event.get("offset_y",0)*scale;height*=scale
+            break
+    return x,y,height,z
+
 def title_visible(project,s,t,elapsed=None):
     if elapsed is None:
         elapsed=t
@@ -332,18 +393,18 @@ def title_visible(project,s,t,elapsed=None):
             elapsed=t
     return bool(project.get("title","")) and 0<=elapsed<project.get("title_seconds",2.5)
 
-def art_frame(project,s,t,font_path,size,elapsed=None):
+def art_frame(project,s,t,font_path,size,elapsed=None,overlay=True):
     # Artwork renders at the requested native output size, not a 360px upscale.
     images=getattr(project,"asset_images",None)
     if images is None:raise ValueError("Chưa đọc ảnh: dùng load(project.json)")
-    width,height=size; factor=width/W; depth=s.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
+    width,height=size; factor=height/H; xscale=width/W; depth=s.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
     pan,zoom=camera_state(s,t) if depth else (0,1)
     if s.get("background_asset"):
         src=images[s["background_asset"]]
         overscan=1.12*zoom if depth else 1
         bw,bh=round(width*overscan),round(height*overscan)
         big=ImageOps.fit(src,(bw,bh),Image.Resampling.LANCZOS)
-        x=max(0,min(bw-width,round((bw-width)/2+pan*.25*factor)))
+        x=max(0,min(bw-width,round((bw-width)/2+pan*.25*xscale)))
         y=(bh-height)//2
         canvas=big.crop((x,y,x+width,y+height)).convert("RGBA")
     else:
@@ -352,12 +413,12 @@ def art_frame(project,s,t,font_path,size,elapsed=None):
         h=max(1,round(h*factor));w=max(1,round(img.width*h/img.height))
         part=img.resize((w,h),Image.Resampling.LANCZOS)
         if opacity<1:part.putalpha(part.getchannel("A").point(lambda v:round(v*opacity)))
-        canvas.alpha_composite(part,(round(x*factor-w/2),round(y*factor-h)))
+        canvas.alpha_composite(part,(round(x*xscale-w/2),round(y*factor-h)))
     def layer(l):
-        q=max(0,min(1,t/s["seconds"]));z=l.get("depth",0)
-        x=l.get("x",180)+(l.get("target_x",l.get("x",180))-l.get("x",180))*q
+        if not l.get("visible_start",0)<=t<l.get("visible_end",s["seconds"]):return
+        x,y,h,z=layer_pose(s,l,t,depth)
         if depth:x=180+(x-180)*zoom-pan*(.65+.35*z)
-        paste_img(images[l["asset"]],x,l.get("y",440),l.get("height",100)*zoom*(1+.22*z if depth else 1),l.get("opacity",1))
+        paste_img(images[l["asset"]],x,y,h*zoom*(1+.22*z if depth else 1),l.get("opacity",1))
     for l in sorted(s.get("layers",[]),key=lambda v:v.get("depth",0)):
         if l.get("role","behind")!="front":layer(l)
     order=sorted(s.get("cast",[]),key=lambda a:(a.get("depth",0),a.get("scale",1)))
@@ -370,40 +431,46 @@ def art_frame(project,s,t,font_path,size,elapsed=None):
             x,y,scale,opacity=motion_at(a,t,action,s["seconds"],ground)
             if depth:x=180+(x-180)*zoom-pan*(.65+.35*z)
             h=style.get("sprite_height",180)*scale*zoom*(1+.22*z if depth else 1)
-            img=images[sprite_at(style,action,local_t,speaking)]
+            img=images[sprite_at(style,action,local_t,speaking,mouth_at(s,a["id"],t))]
             h=min(h,355);margin=min(170,h*img.width/img.height/2);x=max(margin,min(W-margin,x))
             if not a.get("keyframes"):y+=math.sin(t*9)*(2 if action in ("walk","run") else .6)
             paste_img(img,x,y,h,opacity)
         else:
-            layer_img=Image.new("RGBA",(W,H),(0,0,0,0));draw_actor(layer_img,a,style,t,s["seconds"],speaking)
+            layer_img=Image.new("RGBA",(W,H),(0,0,0,0));draw_actor(layer_img,a,style,t,s["seconds"],speaking,mouth_state=mouth_at(s,a["id"],t))
             canvas.alpha_composite(layer_img.resize(size,Image.Resampling.LANCZOS))
     for l in sorted(s.get("layers",[]),key=lambda v:v.get("depth",0)):
         if l.get("role","behind")=="front":layer(l)
+    if not overlay:return canvas.convert("RGB")
+    return art_overlay(project,s,t,font_path,canvas,elapsed)
+
+def art_overlay(project,s,t,font_path,canvas,elapsed=None):
+    size=canvas.size;width,height=size;factor=height/H;xscale=width/W
+    canvas=canvas.convert("RGBA")
     ui=Image.new("RGBA",size,(0,0,0,0));d=ImageDraw.Draw(ui)
     f=lambda n:font(font_path,max(1,round(n*factor)))
-    def rect(xy,fill):d.rounded_rectangle(tuple(round(v*factor) for v in xy),radius=round(8*factor),fill=fill)
-    def txt(x,y,text,n,fill):d.text((round(x*factor),round(y*factor)),text,font=f(n),fill=fill,anchor="mm")
+    def rect(xy,fill):d.rounded_rectangle(tuple(round(v*(xscale if i%2==0 else factor)) for i,v in enumerate(xy)),radius=round(8*factor),fill=fill)
+    def txt(x,y,text,n,fill):d.text((round(x*xscale),round(y*factor)),text,font=f(n),fill=fill,anchor="mm")
     if title_visible(project,s,t,elapsed):
         title=project["title"]
-        while d.textlength(title,font=f(15))>300*factor and len(title)>1:title=title[:-2]+"…"
+        while d.textlength(title,font=f(15))>width*.82 and len(title)>1:title=title[:-2]+"…"
         rect((22,25,338,58),(16,39,40,210));txt(180,41,title,15,"#fff5d7")
     cap=s.get("caption","")
     if s.get("cues"):cap=next((c["text"] for c in s["cues"] if c["start"]<=t<c["end"]),"")
     if cap:
-        sizefont=17;lines=wrap(d,cap,f(sizefont),286*factor)
-        if len(lines)>4:sizefont=14;lines=wrap(d,cap,f(sizefont),286*factor)
+        sizefont=17;lines=wrap(d,cap,f(sizefont),width*.79)
+        if len(lines)>4:sizefont=14;lines=wrap(d,cap,f(sizefont),width*.79)
         if len(lines)>4:raise ValueError("Phụ đề vượt vùng an toàn")
         top=560-len(lines)*22
         subtitle_style=project.get("subtitle_style","minimal")
         if subtitle_style=="soft":
             rect((24,top-8,336,top+len(lines)*22+8),(16,39,40,180))
         for i,l in enumerate(lines):
-            d.text((round(180*factor),round((top+i*22+11)*factor)),l,font=f(sizefont),fill="#fff5d7",anchor="mm",stroke_width=max(1,round(factor*(1.25 if subtitle_style=="outline" else .8))),stroke_fill="#253634")
+            d.text((round(width/2),round((top+i*22+11)*factor)),l,font=f(sizefont),fill="#fff5d7",anchor="mm",stroke_width=max(1,round(factor*(1.25 if subtitle_style=="outline" else .8))),stroke_fill="#253634")
     canvas.alpha_composite(ui)
     return canvas.convert("RGB")
 
-def frame(project,s,t,font_path,size=None,elapsed=None):
-    if asset_scene(project,s):return art_frame(project,s,t,font_path,size or (W,H),elapsed)
+def frame(project,s,t,font_path,size=None,elapsed=None,overlay=True):
+    if asset_scene(project,s):return art_frame(project,s,t,font_path,size or (W,H),elapsed,overlay)
     f=lambda n:font(font_path,n)
     im=background(s,t,f)
     depth_mode=s.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
@@ -419,10 +486,15 @@ def frame(project,s,t,font_path,size=None,elapsed=None):
             for k in ("x","target_x"):
                 x=180+(a.get(k,a.get("x",180))-180)*zoom-shift
                 b[k]=max(margin,min(W-margin,x))
-            draw_actor(im,b,project["actors"][a["id"]],t,s["seconds"],speaking,ground=440+z*22)
+            draw_actor(im,b,project["actors"][a["id"]],t,s["seconds"],speaking,ground=440+z*22,mouth_state=mouth_at(s,a["id"],t))
         else:
-            draw_actor(im,a,project.get("actors",{})[a["id"]],t,s["seconds"],speaking)
+            draw_actor(im,a,project.get("actors",{})[a["id"]],t,s["seconds"],speaking,mouth_state=mouth_at(s,a["id"],t))
     if depth_mode and s.get("camera",{}).get("foreground",True):foreground(im,pan)
+    if not overlay:return im
+    return vector_overlay(project,s,t,font_path,im,elapsed)
+
+def vector_overlay(project,s,t,font_path,im,elapsed=None):
+    f=lambda n:font(font_path,n)
     d=ImageDraw.Draw(im)
     if title_visible(project,s,t,elapsed):
         box(d,(21,24,339,60),"#284b45")
@@ -447,20 +519,109 @@ def load(p):
     project=Project(data);project.asset_root=path.parent
     if project.get("assets"):open_assets(project)
     return project
+def output_size(aspect,width=None):
+    if aspect=="9:16":
+        w=720 if width is None else width
+        if type(w)is not int or not 360<=w<=1080 or w%18:raise ValueError("Dọc 9:16: width 360–1080, chia hết cho 18")
+        return w,w*16//9
+    if aspect=="16:9":
+        w=1280 if width is None else width
+        if type(w)is not int or w not in (640,1280,1920):raise ValueError("Ngang 16:9: width 640/1280/1920")
+        return w,w*9//16
+    raise ValueError("Tỷ lệ không hợp lệ")
+
+def validate_output_layout(project,width,height):
+    if type(width)is not int or type(height)is not int:raise ValueError("Kích thước phải là số nguyên")
+    portrait=(type(width)is int and type(height)is int and width*16==height*9 and 360<=width<=1080 and width%2==0 and height%2==0)
+    landscape=(width,height) in ((640,360),(1280,720),(1920,1080))
+    if not portrait and not landscape:raise ValueError("Chọn khung dọc 9:16 hoặc ngang 16:9 hợp lệ")
+    if landscape:
+        images=getattr(project,"asset_images",{})
+        for scene in project["scenes"]:
+            bg=images.get(scene.get("background_asset"))
+            if bg is None or bg.width<=bg.height or not all(project["actors"][a["id"]].get("sprite") for a in scene.get("cast",[])):
+                raise ValueError("Ngang cần asset nền ngang riêng và sprite nhân vật; không kéo giãn cảnh vector dọc")
+    return portrait
+
+def transition_seconds(scene):
+    tr=scene.get("transition",{})
+    return float(tr.get("seconds",.25)) if tr.get("type")=="dissolve" else 0.
+
+def timeline_frame(project,scene_index,t,font_path,size,elapsed,previous=None):
+    scene=project["scenes"][scene_index];interval=transition_seconds(scene)
+    if scene_index==0 or interval==0 or t>=interval:
+        im=frame(project,scene,t,font_path,size,elapsed)
+        return im.resize(size,Image.Resampling.LANCZOS) if im.size!=size else im
+    art=asset_scene(project,scene);native=size if art else (W,H)
+    plate=frame(project,scene,t,font_path,native,elapsed,overlay=False)
+    if previous is None:
+        prior=project["scenes"][scene_index-1]
+        previous=frame(project,prior,max(0.,prior["seconds"]-1/60),font_path,size,overlay=False)
+    old=previous.resize(native,Image.Resampling.LANCZOS) if previous.size!=native else previous
+    if plate.size!=native:plate=plate.resize(native,Image.Resampling.LANCZOS)
+    q=max(0.,min(1.,t/interval));q=q*q*(3-2*q)
+    mixed=Image.blend(old.convert("RGB"),plate.convert("RGB"),q)
+    im=art_overlay(project,scene,t,font_path,mixed,elapsed) if art else vector_overlay(project,scene,t,font_path,mixed,elapsed)
+    return im.resize(size,Image.Resampling.LANCZOS) if im.size!=size else im
+
+def motion_report(project):
+    """Report authored motion apart from camera pan/zoom, captions and transition."""
+    images=getattr(project,"asset_images",{})
+    hashes={}
+    def distinct(ids):
+        for key in ids:
+            if key in images and key not in hashes:
+                im=images[key];hashes[key]=hashlib.sha256(str(im.size).encode()+im.tobytes()).digest()
+        return len({hashes[k] for k in ids if k in hashes})
+    output=[]
+    for i,scene in enumerate(project["scenes"]):
+        evidence=set();dur=scene["seconds"];depth=scene.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
+        for a in scene.get("cast",[]):
+            style=project.get("actors",{})[a["id"]]
+            track=a.get("action_track",[]);actions=[(a.get("action","idle"),dur-sum(e["end"]-e["start"] for e in track))]+[(e["action"],e["end"]-e["start"]) for e in track]
+            if not style.get("sprite") and any(action in ("walk","wave") and seconds>=.15 for action,seconds in actions):
+                evidence.add("vector_body")
+            for action,seconds in actions:
+                seq=style.get("animations",{}).get(action)
+                if seq and seconds>1/seq.get("fps",8) and distinct(seq["frames"])>=2 and action!="talk":evidence.add("body_poses")
+            active=[m for m in scene.get("mouth_track",[]) if m["id"]==a["id"] and m["state"]!="closed" and (not style.get("sprite") or action_at(a,(m["start"]+m["end"])/2)[0] in ("idle","talk"))]
+            speech=any(m["id"]==a["id"] and m["end"]-m["start"]>.12 and (not style.get("sprite") or action_at(a,(m["start"]+m["end"])/2)[0] in ("idle","talk")) for m in scene.get("speech",[]))
+            if active or speech:
+                poses=style.get("mouth_poses")
+                pair=list(poses.values()) if poses else [x for x in (style.get("sprite"),style.get("talk_sprite")) if x]
+                if not style.get("sprite") or distinct(pair)>=2:evidence.add("mouth_poses")
+        for l in scene.get("layers",[]):
+            if l.get("opacity",1)==0:continue
+            start=l.get("visible_start",0);end=l.get("visible_end",dur)
+            ts=[start+(end-start)*j/8 for j in range(8)]
+            ts.extend(x["start"] for x in l.get("attachment_track",[]) if start<=x["start"]<end)
+            positions={tuple(round(v,2) for v in layer_pose(scene,l,t,depth)[:3]) for t in ts}
+            if len(positions)>1:evidence.add("prop_motion")
+        intentional=scene.get("intentional_hold",False)
+        output.append({"scene":i+1,"evidence":sorted(evidence),"intentional_hold":intentional,"ok":bool(evidence) or intentional})
+    substantial=any(set(row["evidence"])&{"body_poses","vector_body","prop_motion"} for row in output)
+    return {"scenes":output,"ok":all(x["ok"] for x in output) and substantial,
+            "scope":"Authored poses or prop movement; not a human quality review"}
+
 def ffprobe(p):
     return json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(p)],text=True))
 def render(project,out,font_path,width=720,height=1280,fps=24,audio=None):
-    if width*16!=height*9 or width%2 or height%2 or not 360<=width<=1080:raise ValueError("Khung 9:16, chiều rộng 360–1080 và số chẵn")
-    if fps not in (24,25,30):raise ValueError("FPS phải là 24, 25 hoặc 30")
+    validate(project);validate_output_layout(project,width,height)
+    motion=motion_report(project)
+    if project.get("require_motion",False) and not motion["ok"]:raise ValueError("Phim yêu cầu chuyển động thật nhưng còn cảnh chỉ có ảnh tĩnh/camera; bổ sung pose hoặc đạo cụ chuyển động")
+    if type(fps)is not int or fps not in OUTPUT_FPS:raise ValueError("FPS phải là 24, 25, 30, 60 hoặc 120")
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):raise RuntimeError("Cần ffmpeg và ffprobe")
     out=Path(out);out.parent.mkdir(parents=True,exist_ok=True)
     if out.exists():raise FileExistsError("Không ghi đè đầu ra: "+str(out))
+    if project.get("require_audio",False) and not audio:raise ValueError("Yêu cầu có tiếng nhưng chưa có WAV/audio; không báo đã hoàn tất")
     count=sum(round(s["seconds"]*fps) for s in project["scenes"]);duration=count/fps
     if audio:
         info=ffprobe(audio);streams=info.get("streams",[])
         if not any(s.get("codec_type")=="audio" for s in streams):raise ValueError("Tệp giọng không chứa audio")
         length=float(info["format"]["duration"])
-        if abs(length-duration)>.25:raise ValueError("Thời lượng giọng lệch video >0.25 giây; chỉnh timeline trước")
+        if not math.isfinite(length) or abs(length-duration)>.25:raise ValueError("Thời lượng giọng lệch video >0.25 giây; chỉnh timeline trước")
+        pcm=subprocess.check_output(["ffmpeg","-v","error","-i",str(audio),"-map","0:a:0","-t","301","-ac","1","-ar","8000","-f","s16le","pipe:1"],timeout=60)
+        if not pcm or len(pcm)%2 or max(abs(v[0]) for v in struct.iter_unpack("<h",pcm))<100:raise ValueError("Audio gần như im lặng; không được báo đã có lời đọc")
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         temp=Path(tmp)/"video.mp4"
         cmd=["ffmpeg","-hide_banner","-loglevel","error","-f","rawvideo","-pixel_format","rgb24","-video_size",f"{width}x{height}","-framerate",str(fps),"-i","pipe:0"]
@@ -470,37 +631,44 @@ def render(project,out,font_path,width=720,height=1280,fps=24,audio=None):
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=subprocess.PIPE)
         try:
             frame_index=0
-            for s in project["scenes"]:
+            for scene_index,s in enumerate(project["scenes"]):
+                previous=None
+                if scene_index and transition_seconds(s):
+                    prior=project["scenes"][scene_index-1]
+                    previous=frame(project,prior,(round(prior["seconds"]*fps)-1)/fps,font_path,(width,height),overlay=False)
                 for n in range(round(s["seconds"]*fps)):
-                    im=frame(project,s,n/fps,font_path,(width,height),elapsed=frame_index/fps)
-                    if im.size!=(width,height):im=im.resize((width,height),Image.Resampling.LANCZOS)
+                    im=timeline_frame(project,scene_index,n/fps,font_path,(width,height),elapsed=frame_index/fps,previous=previous)
                     p.stdin.write(im.tobytes());frame_index+=1
             p.stdin.close();err=p.stderr.read();code=p.wait()
             if code:raise RuntimeError(err.decode(errors="replace"))
         except BaseException:
             if p.poll() is None:p.kill()
             p.wait();raise
+        finally:
+            if p.stdin and not p.stdin.closed:p.stdin.close()
+            if p.stderr and not p.stderr.closed:p.stderr.close()
         meta=ffprobe(temp);video=next(x for x in meta["streams"] if x["codec_type"]=="video")
-        if (video["width"],video["height"])!=(width,height) or abs(float(meta["format"]["duration"])-duration)>.25:raise RuntimeError("Nghiệm thu FFprobe không đạt")
+        if (video["width"],video["height"])!=(width,height) or abs(float(meta["format"]["duration"])-duration)>.25 or Fraction(video["avg_frame_rate"])!=fps or int(video.get("nb_frames","0"))!=count:raise RuntimeError("Nghiệm thu FFprobe kích thước/FPS/số khung không đạt")
         if audio and not any(s["codec_type"]=="audio" for s in meta["streams"]):raise RuntimeError("Thiếu audio")
         if out.exists():raise FileExistsError(out)
         os.replace(temp,out)
-    return {"path":str(out),"frames":count,"duration":duration,"width":width,"height":height,"fps":fps,"audio":bool(audio)}
+    return {"path":str(out),"frames":count,"duration":duration,"width":width,"height":height,"fps":fps,"audio":bool(audio),"motion":motion}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("project");p.add_argument("--validate",action="store_true");p.add_argument("--preview",type=float);p.add_argument("--out");p.add_argument("--font",default="/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf");p.add_argument("--width",type=int,default=720);p.add_argument("--fps",type=int,default=24);p.add_argument("--audio")
+    p=argparse.ArgumentParser();p.add_argument("project");p.add_argument("--validate",action="store_true");p.add_argument("--preview",type=float);p.add_argument("--out");p.add_argument("--font",default="/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf");p.add_argument("--width",type=int);p.add_argument("--aspect",choices=("9:16","16:9"),default="9:16");p.add_argument("--fps",type=int,default=24,choices=OUTPUT_FPS);p.add_argument("--audio")
     a=p.parse_args();project=load(a.project)
-    if a.validate:print(json.dumps({"valid":True,"scenes":len(project["scenes"])},ensure_ascii=False));return
+    size=output_size(a.aspect,a.width);validate_output_layout(project,*size)
+    if a.validate:print(json.dumps({"valid":True,"scenes":len(project["scenes"]),"width":size[0],"height":size[1],"motion":motion_report(project)},ensure_ascii=False));return
     if not a.out:p.error("Cần --out")
     if not Path(a.font).is_file():p.error("Cần --font trỏ tới font Unicode tiếng Việt")
     if a.preview is not None:
         if not math.isfinite(a.preview) or a.preview<0:p.error("Mốc preview không hợp lệ")
         t=a.preview
-        for s in project["scenes"]:
+        for scene_index,s in enumerate(project["scenes"]):
             if t<s["seconds"]:
                 path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True)
                 if path.exists():raise FileExistsError(path)
-                frame(project,s,t,a.font,(720,1280),elapsed=a.preview).resize((720,1280),Image.Resampling.LANCZOS).save(path);print(path);return
+                timeline_frame(project,scene_index,t,a.font,size,elapsed=a.preview).save(path);print(path);return
             t-=s["seconds"]
         p.error("Mốc vượt thời lượng")
-    print(json.dumps(render(project,a.out,a.font,a.width,a.width*16//9,a.fps,a.audio),ensure_ascii=False))
+    print(json.dumps(render(project,a.out,a.font,*size,a.fps,a.audio),ensure_ascii=False))
 if __name__=="__main__":main()

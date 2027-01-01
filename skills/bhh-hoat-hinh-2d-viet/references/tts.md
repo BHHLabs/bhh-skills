@@ -40,7 +40,7 @@ python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render
 
 TTS sinh từng câu riêng, xuất WAV mono PCM 48 kHz; đo số mẫu thật, tạo cue theo câu, thêm khoảng nghỉ 0.2 giây, giữ 0.25 giây cuối và căn số khung theo FPS. Không ghi đè đầu ra. Không rút ngắn cảnh hoặc cắt lời để ép vào clip; nếu vượt 60 giây/cảnh hay 300 giây/clip, chia clip. Có thể bỏ `--render` để kiểm tra WAV và timeline trước.
 
-Đầu ra: `voice.wav`, `timeline.json`, và `clip.mp4` nếu render. Dùng `--default-voice` để chọn giọng dẫn, `--fps 24|25|30` (mặc định 24), `--width` và `--font` cho renderer. TTS không tách giọng từ video; nếu nhập tệp ghi âm, trích đúng audio bằng FFmpeg và căn cue theo lời đã nghe.
+Đầu ra: `voice.wav`, `timeline.json`, và `clip.mp4` nếu render. Dùng `--default-voice` để chọn giọng dẫn, `--fps 24|25|30|60|120` (mặc định 24), `--width` và `--font` cho renderer. TTS không tách giọng từ video; nếu nhập tệp ghi âm, trích đúng audio bằng FFmpeg và căn cue theo lời đã nghe.
 
 ## Nghiệm thu
 
@@ -53,3 +53,5 @@ Thử Linux CPU ONNX INT8 với VNNI, SDK 3.9.2, cache đã tải; đặt HF_HUB
 ### Nghiệm thu v0.3.0
 
 Linux CPU ngoại tuyến sau tải cache: Turbo INT8 4,083 giây (98 khung), Nano 6 giây (144 khung, 720×1280), Korva 6 giây (144 khung, 360×640); FFprobe xác nhận H.264/AAC và thời lượng. RMS WAV tương ứng -21,4, -19,83, -19,39 dBFS. Không phải kết quả chấm chất lượng giọng hay đồng bộ âm vị; không thử trên máy người dùng.
+
+Từ v0.6.0 voice.py tạo mouth_track bằng RMS của từng đoạn PCM thật ở 12 mẫu/giây; nếu không nói, miệng đóng. Không phải căn âm vị. Renderer kiểm audio không im lặng, FFprobe kiểm FPS, số khung và thời lượng. 120fps không nâng số pose.

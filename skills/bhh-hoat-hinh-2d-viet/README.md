@@ -1,4 +1,4 @@
-# BHH Hoạt Hình 2D/2.5D Việt v0.5.2
+# BHH Hoạt Hình 2D/2.5D Việt v0.6.0
 
 Dựng clip hoạt hình 2D hoặc 2.5D dọc bằng Python/Pillow/FFmpeg, có 5 bối cảnh mẫu đời sống Việt Nam, nhân vật nhất quán, chuyển động, phụ đề theo mốc và tùy chọn tạo giọng Việt offline bằng VieNeu-TTS Turbo/Nano hoặc KorvaTTS, hoặc nhập tệp giọng đọc đã được phép. Không cần API trả phí.
 
@@ -111,3 +111,7 @@ Tham khảo [Hoạt hình 2D Việt của Lương Việt Hoàng](https://github.
 ## Danh mục giọng tích hợp
 
 [Xem 46 preset theo engine](references/voices.md). Chạy `python scripts/voice_catalog.py --engine vieneu-turbo` để đọc trực tiếp danh mục, không cần tải model. Nếu dựng WAV, phải có engine và cache hợp lệ như hướng dẫn TTS.
+
+## v0.6.0 — phim chuyển động
+
+[Tiêu chuẩn phim](references/film-standards.md), [prompt phim](assets/PROMPT-VIDEO.txt), [prompt hỏi người xem](assets/PROMPT-TUONG-TAC.txt). 16:9 có nền ngang/sprite; 24/25/30/60/120fps; require_motion/require_audio, dissolve, mouth_track, đạo cụ gắn vào nhân vật. Thử clip tranh cũ + WAV VieNeu đã có: 540×960, 60fps, 245 khung, 4,083 giây, H.264/AAC, xem khung đầu/giữa/cuối; không tạo giọng mới. 120fps kiểm bằng fixture ngắn trong Linux, không phải 120 drawing/giây.

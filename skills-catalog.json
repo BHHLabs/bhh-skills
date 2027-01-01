@@ -303,11 +303,11 @@
     {
       "id": "bhh-hoat-hinh-2d-viet",
       "name": "BHH Hoạt Hình 2D/2.5D Việt",
-      "version": "0.5.2",
+      "version": "0.6.0",
       "category": "Creative / Sáng tạo",
       "description": {
-        "en": "Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions",
-        "vi": "Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline"
+        "vi": "Phim hoạt hình Việt dọc/ngang, pose và khẩu hình theo WAV, chuyển cảnh, MP4 đến 120fps",
+        "en": "Vietnamese animation, portrait/landscape, poses, WAV mouth timing, transitions and up to 120fps"
       },
       "entrypoint": "skills/bhh-hoat-hinh-2d-viet/SKILL.md"
     },

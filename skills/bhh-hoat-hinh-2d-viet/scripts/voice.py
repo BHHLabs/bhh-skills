@@ -12,7 +12,7 @@ import tempfile
 import wave
 from pathlib import Path
 
-from render import load, validate, render, copy_project_assets
+from render import load, validate, render, copy_project_assets, output_size, validate_output_layout, OUTPUT_FPS
 
 RATE = 48000
 DEFAULT_VOICE = "Thiện Minh"
@@ -102,10 +102,25 @@ def pcm(path):
     return raw
 
 
+def mouth_cues(raw,start_samples,speaker):
+    """Derive volume-based poses from actual 48kHz PCM, not phoneme alignment."""
+    samples=len(raw)//2;step=RATE//12;levels=[]
+    for i in range(0,samples,step):
+        vals=list(struct.iter_unpack("<h",raw[2*i:2*min(samples,i+step)]))
+        levels.append(math.sqrt(sum((x[0]/32768)**2 for x in vals)/len(vals)) if vals else 0.)
+    peak=max(levels,default=0.);low=max(.008,peak*.16);high=max(.028,peak*.52)
+    rows=[]
+    for i,v in enumerate(levels):
+        state="closed" if v<low else "open" if v>=high else "mid"
+        a=(start_samples+i*step)/RATE;b=(start_samples+min(samples,(i+1)*step))/RATE
+        if rows and rows[-1]["state"]==state:rows[-1]["end"]=b
+        else:rows.append({"id":speaker,"start":a,"end":b,"state":state})
+    return rows
+
 def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
     validate(project)
-    if fps not in (24,25,30):
-        raise ValueError("FPS phải là 24, 25 hoặc 30")
+    if type(fps)is not int or fps not in OUTPUT_FPS:
+        raise ValueError("FPS phải là 24, 25, 30, 60 hoặc 120")
     out_dir = Path(out_dir)
     if out_dir.exists():
         raise FileExistsError(out_dir)
@@ -132,7 +147,7 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
             for scene, lines in zip(result["scenes"],scripts):
                 cursor=0
                 cues=[]
-                speech=[]
+                speech=[];mouth=[]
                 cast_ids={a["id"] for a in scene.get("cast",[])}
                 for text,voice,speaker in lines:
                     line_count+=1
@@ -144,6 +159,7 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
                     cues.append({"start":start,"end":end,"text":text})
                     if speaker in cast_ids:
                         speech.append({"start":start,"end":end,"id":speaker})
+                        mouth.extend(mouth_cues(raw,cursor,speaker))
                     dest.writeframesraw(raw)
                     cursor+=len(raw)//2
                     dest.writeframesraw(bytes(GAP*2));cursor+=GAP
@@ -157,7 +173,7 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
                 if lines:
                     scene.pop("caption",None)
                     scene["cues"]=cues
-                scene["speech"]=speech
+                scene["speech"]=speech;scene["mouth_track"]=mouth
                 total_frames+=frames
         validate(result)
         (stage/"timeline.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -169,9 +185,9 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("project",nargs="?");p.add_argument("--out-dir");p.add_argument("--list-voices",action="store_true")
-    p.add_argument("--engine",choices=("vieneu-turbo","vieneu-nano","korva"),default="vieneu-turbo");p.add_argument("--default-voice");p.add_argument("--fps",type=int,default=24,choices=(24,25,30))
+    p.add_argument("--engine",choices=("vieneu-turbo","vieneu-nano","korva"),default="vieneu-turbo");p.add_argument("--default-voice");p.add_argument("--fps",type=int,default=24,choices=OUTPUT_FPS)
     p.add_argument("--download-model",action="store_true",help="Cho phép tải mô hình lần đầu; mặc định chỉ dùng cache")
-    p.add_argument("--precision",choices=("fp32","int8"),default="fp32");p.add_argument("--render",action="store_true");p.add_argument("--width",type=int,default=720)
+    p.add_argument("--precision",choices=("fp32","int8"),default="fp32");p.add_argument("--render",action="store_true");p.add_argument("--width",type=int);p.add_argument("--aspect",choices=("9:16","16:9"),default="9:16")
     p.add_argument("--font",default="/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf")
     a=p.parse_args()
     if not a.list_voices and (not a.project or not a.out_dir):
@@ -181,6 +197,8 @@ def main():
     project=load(a.project) if a.project else None
     if not shutil.which("ffmpeg"):p.error("Cần ffmpeg")
     if a.render and not Path(a.font).is_file():p.error("Cần --font Unicode")
+    size=output_size(a.aspect,a.width)
+    if a.render:validate_output_layout(project,*size)
     try:
         synth,voices=local_synth(a.precision,a.download_model,a.engine)
     except Exception as exc:
@@ -193,7 +211,7 @@ def main():
     report=make_voice(project,a.out_dir,synth,a.fps,default)
     if a.render:
         out=Path(a.out_dir)/"clip.mp4"
-        report["video"]=render(load(report["timeline"]),out,a.font,a.width,a.width*16//9,a.fps,report["audio"])
+        report["video"]=render(load(report["timeline"]),out,a.font,*size,a.fps,report["audio"])
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

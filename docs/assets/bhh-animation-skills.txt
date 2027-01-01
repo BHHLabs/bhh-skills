@@ -1,19 +1,14 @@
-BHH LABS · HƯỚNG DẪN HAI SKILL CHO AI KHÔNG MỞ ĐƯỢC GITHUB
-Hoạt Hình 2D/2.5D v0.5.2 + Image Creator v0.2.1
+BHH LABS · HƯỚNG DẪN HOẠT HÌNH VIỆT v0.6.0 VÀ IMAGE CREATOR v0.2.1
 
-Đây là hướng dẫn TXT, không phải bộ mã renderer. Muốn chạy script, đính kèm ZIP đầy đủ hoặc Universal đã giải nén. Nếu chỉ đọc TXT, ghi rõ dùng hướng dẫn BHH, không nói đã chạy renderer.
-
-Bắt đầu trên Gemini: tạo chat mới, đính kèm chính file TXT này rồi gửi câu lệnh thiết lập trong mục Gemini bên dưới. Chỉ sau khi Gemini xác nhận đã hiểu hai quy trình thì gửi prompt chủ đề.
-
-Quy tắc màn hình: Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Tiêu đề tùy chọn: bật thì hiện 2–3 giây đầu, tắt thì không có tiêu đề. Giữ phụ đề tiếng Việt sạch phía dưới, kiểu chữ/UI tối giản như phim ngắn hoặc viền mỏng không nền. Chuyển cảnh mượt bằng camera hoặc tan mờ; kiểm khả năng renderer trước khi hứa hiệu ứng.
+Tạo chat mới trên Gemini, đính kèm TXT này và yêu cầu đọc/thiết lập bhh-hoat-hinh-2d-viet; Image Creator tùy chọn. TXT không có mã chạy; cần ZIP và môi trường có công cụ nếu dựng thật. Không giả đã cài/chạy.
 
 
 ========== bhh-hoat-hinh-2d-viet/SKILL.md ==========
 ---
 name: bhh-hoat-hinh-2d-viet
-description: Lập kịch bản và dựng MP4 hoạt hình 2D hoặc 2.5D dọc 9:16 bằng mã và bộ ảnh minh họa, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, animation theo pose, keyframe và chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
+description: Lập kịch bản và dựng MP4 hoạt hình 2D hoặc 2.5D dọc 9:16 hoặc ngang 16:9 bằng mã và bộ ảnh minh họa, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, animation theo pose, keyframe và chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
 metadata:
-  version: 0.5.2
+  version: 0.6.0
   author: BHH Labs
 ---
 
@@ -34,18 +29,20 @@ Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https:/
 
 ## Quy trình thực tế
 
-1. Chốt mục đích, người xem, câu chuyện, thời lượng, tỷ lệ, phong cách, giọng và có/không nhạc. Một tình huống dễ hiểu trong đầu clip; cho hành động dẫn chuyện, không chỉ chép phụ đề lên khung tĩnh.
+1. Chốt mục đích, người xem, câu chuyện, thời lượng, tỷ lệ, phong cách, giọng và có/không nhạc. Một tình huống dễ hiểu trong đầu clip; cho hành động dẫn chuyện, không chỉ chép phụ đề lên khung tĩnh. Đọc [tiêu chuẩn phim và tương tác](references/film-standards.md), dùng require_motion=true, hỏi người xem nếu yêu cầu.
 2. Nếu có công cụ hình ảnh hợp lệ, dùng [BHH Image Creator](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md) tạo nền, sprite idle/talk, đạo cụ; cân nhắc ảnh người dùng cung cấp, giữ continuity. Đọc [quy trình ảnh](references/art.md). Chọn 2D hoặc 2.5D (lớp nền/nhân vật/gần camera, không phải 3D). Viết JSON theo [schema](references/timeline.md), dựa trên [mẫu code](assets/mau.json) hoặc [mẫu bằng tranh](assets/mau-art.json). Khóa định danh và bảng màu nhân vật qua các cảnh; mô tả cảnh, chuyển động, biểu cảm, câu thoại. Nếu cần tay/chân chuyển động thật, vẽ bộ frame riêng và khai báo animations/action_track/keyframes theo [quy trình chuyển động](references/motion.md), không chỉ tween một ảnh.
 3. Kiểm tra: `python scripts/render.py assets/mau.json --validate`.
 4. Xem hình ở đầu, giữa, cuối: `python scripts/render.py assets/mau.json --preview 4 --out preview.png`. Sửa nếu che mặt, sai chữ, tràn vùng an toàn.
-5. Có giọng: khai báo `voices` và `dialogue`, cài engine theo [hướng dẫn TTS](references/tts.md), chỉ thêm `--download-model` khi được phép tải lần đầu, chạy `python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render`. Script sinh từng câu, đo WAV thật, tăng thời lượng nếu cần và tạo cue theo câu. Xem [hướng dẫn TTS](references/tts.md). Phải nghe lại toàn bộ, kiểm lỗi đọc và phần kết; miệng chuyển động theo lượt nói, không gọi đây là lip-sync âm vị.
-6. Dựng: `python scripts/render.py assets/mau.json --out clip.mp4 --width 720 --fps 24`. Có giọng hợp lệ thì thêm `--audio voice.wav`. Chọn 1080 nếu môi trường cho phép.
-7. Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Chỉ giữ tiêu đề mở đầu ở 2–3 giây đầu và phụ đề tiếng Việt sạch ở phía dưới. Dùng title_seconds=2.5 (mặc định), 0 để tắt hẳn khi người dùng chọn bỏ tiêu đề; không viết watermark lên video. Nếu người dùng chọn kiểu phụ đề hoặc chuyển cảnh riêng, tuân thủ; không tuyên bố renderer đã hỗ trợ hiệu ứng chưa triển khai. Kiểm tra FFprobe: khung dọc, thời lượng, FPS, codec, số luồng video/audio; xem nhiều khung, nghe đầy đủ nếu có giọng. Giao MP4 và nói rõ kết quả thật: đây là bản không tiếng hay đã có giọng, những gì chưa kiểm thử. Không ghi đè file đầu ra.
+5. Có giọng: khai báo `voices` và `dialogue`, cài engine theo [hướng dẫn TTS](references/tts.md), chỉ thêm `--download-model` khi được phép tải lần đầu, chạy `python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render`. Script sinh từng câu, đo WAV thật, tăng thời lượng nếu cần và tạo cue theo câu. Xem [hướng dẫn TTS](references/tts.md). Phải nghe lại toàn bộ, kiểm lỗi đọc và phần kết; miệng chọn closed/mid/open theo biên độ WAV trong mouth_track và đúng lượt nói, không gọi đây là lip-sync âm vị.
+6. Dựng: `python scripts/render.py assets/mau.json --out clip.mp4 --width 720 --fps 24`. Có giọng thì đặt require_audio=true và thêm `--audio voice.wav`. FPS 24/25/30/60/120, ngang `--aspect 16:9 --width 1280` cần nền ngang và sprite. FPS xuất không phải số drawing mới.
+7. Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Chỉ giữ tiêu đề mở đầu ở 2–3 giây đầu và phụ đề tiếng Việt sạch ở phía dưới. Dùng title_seconds=2.5 (mặc định), 0 để tắt hẳn khi người dùng chọn bỏ tiêu đề; không viết watermark lên video. Chuyển cảnh cut hoặc dissolve ngắn theo schema, không trộn phụ đề cũ. Kiểm tra FFprobe: tỷ lệ, số khung, thời lượng, FPS, codec, số luồng video/audio; xem nhiều khung, nghe đầy đủ nếu có giọng. Giao MP4 và nói rõ kết quả thật: đây là bản không tiếng hay đã có giọng, những gì chưa kiểm thử. Không ghi đè file đầu ra.
 8. Chỉ chuẩn bị bản đăng, không tự phát hành. Tin thực tế phải có nguồn chính thống và ngày cụ thể; phân biệt cảnh minh họa với footage thật. Nếu nền tảng yêu cầu, ghi nhãn nội dung AI.
 
 ## Chạy cục bộ
 
 Xem [hướng dẫn cài đặt](README.md) cho Codex, Claude Code và máy tính. Python 3.10+, Pillow (requirements.txt), FFmpeg/FFprobe và font Unicode tiếng Việt; tham khảo lệnh trong [timeline](references/timeline.md). Không cần API trả phí. Bản mẫu không có nhạc. Nếu người dùng muốn nhạc gốc, dùng phương thức tạo nhạc được hệ thống cho phép; không tải hoặc tái tạo nhạc có bản quyền từ nguồn ngoài.
+
+Mẫu [prompt phim](assets/PROMPT-VIDEO.txt) và [prompt hỏi người xem](assets/PROMPT-TUONG-TAC.txt).
 
 
 ========== bhh-hoat-hinh-2d-viet/references/platforms.md ==========
@@ -98,6 +95,11 @@ Trong thư mục skill hoạt hình, chạy `python scripts/preflight.py` (Windo
 
 Đây là đường dẫn/cách cài theo tài liệu nền tảng, không phải kết quả nghiệm thu cài trên mọi tài khoản hay thiết bị.
 
+## Mẫu prompt Gemini sau khi thiết lập
+
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md dựng phim hoạt hình Việt chủ đề [CHỦ ĐỀ]. Lập timeline các cảnh nối tiếp có hành động, phản ứng và chuyển động pose, giữ nhân vật nhất quán; đạo cụ theo tay/nhân vật khi cần. Bật require_motion=true, không chỉ zoom ảnh. Ưu tiên VieNeu-TTS để tạo WAV thật, căn mouth_track và phụ đề, bật require_audio=true nếu yêu cầu phim có tiếng. Chuyển cảnh cut theo hành động hoặc dissolve 0,25 giây phù hợp; không trộn phụ đề cũ. Xuất MP4 dọc 9:16 hoặc ngang 16:9 có tiếng, 30fps (có thể chọn 24/25/60/120fps, không nhầm FPS xuất với số drawing). Kiểm FFprobe, khung đầu/giữa/cuối, chuyển động và nghe thoại. Không số cảnh, huy hiệu, thanh tiến trình, không mất phí, không giả lập kết quả. Kiểm chứng nội dung lịch sử/văn hóa/khoa học nếu có.
+
+Nếu người dùng thích dùng riêng Image Creator, có thể phối hợp thêm skill này; không bắt buộc. Mẫu [hỏi khán giả](../assets/PROMPT-TUONG-TAC.txt).
 
 
 ========== bhh-hoat-hinh-2d-viet/references/timeline.md ==========
@@ -121,7 +123,7 @@ Mỗi cảnh:
 - `cast`: tối đa 3 nhân vật. Mỗi phần tử: `id` đã khai báo; `x` vị trí bắt đầu 25–335 trên khung chuẩn 360; `target_x` điểm đi đến, `scale` 0.5–1.5; `action`: idle, walk, wave, talk, surprise; `expression`: vui, buon, ngac-nhien, thuong.
 - `visual_mode`: 2d (mặc định) hoặc 2.5d ở cấp dự án/cảnh; `camera` tùy chọn `pan_start/pan_end` (-35..35), `zoom_start/zoom_end` (1..1.25), `foreground` (boolean). Các lớp nền xa, nhân vật và vật gần camera dịch khác nhau; `depth` của nhân vật từ -1 (xa) đến 1 (gần). Camera nội suy mượt và giữ khu vực nhân vật trong khung.
 - `speech`: danh sách mốc cục bộ `id,start,end` cho nhân vật đang nói, được voice.py tự tạo từ clip từng câu. Nếu có speech, nhân vật chỉ mấp máy trong lượt được gán. Người dẫn ngoài khung không gán miệng.
-- Chuyển cảnh là cắt trực tiếp. 2.5D là lớp ảnh 2D giả lập độ sâu, không phải renderer 3D hay hoạt ảnh xương. Miệng theo lượt không phải căn âm vị.
+- Chuyển cảnh mặc định là cut; có thể khai báo transition={"type":"dissolve","seconds":0.25} ở cảnh sau (0.1–0.5 giây, tối đa nửa cảnh). Blend hình cuối cảnh trước vào hình mới, giữ nguyên timeline và phủ phụ đề mới sau blend. 2.5D là lớp ảnh 2D giả lập độ sâu, không phải renderer 3D hay hoạt ảnh xương. Miệng theo lượt không phải căn âm vị.
 
 ## Animation theo nhiều pose
 
@@ -157,14 +159,20 @@ python scripts/render.py assets/mau.json --preview 1 --out shot1.png
 python scripts/render.py assets/mau.json --out demo.mp4 --width 720 --fps 24
 ```
 
-Bản xem trước 720×1280. MP4 H.264/yuv420p, tùy chọn width 360–1080 (số chẵn, 9:16 với chiều cao nguyên chẵn), fps 24/25/30. Font được hệ thống dùng tại lúc dựng, không bán kèm trong ZIP.
+Bản xem trước 720×1280. MP4 H.264/yuv420p, tùy chọn width 360–1080 (số chẵn, 9:16 với chiều cao nguyên chẵn), fps 24/25/30/60/120. Ngang 16:9 dùng --aspect 16:9 --width 1280 hoặc 1920, cần ảnh nền ngang riêng và sprite cho tất cả nhân vật. Font được hệ thống dùng tại lúc dựng, không bán kèm trong ZIP.
 
 ## Màn hình sạch
 
 `title_seconds` cấp dự án: mặc định 2.5 giây, chấp nhận 2–3 hoặc 0 để ẩn. Đồng hồ tính từ đầu video, không lặp lại khi sang cảnh. Không tự chèn số cảnh, nhãn bước, watermark góc hay thanh tiến trình. Phụ đề tiếng Việt ở phía dưới vùng an toàn.
 
-`subtitle_style` cấp dự án: minimal (mặc định, chữ sáng viền nhẹ), outline (viền rõ, không nền), soft (nền mờ nhẹ). Không tạo hộp cứng hoặc nhãn bước. Chuyển cảnh mặc định vẫn cắt trực tiếp; 2.5D có camera mượt. Muốn tan mờ thật, bổ sung renderer chuyển cảnh và kiểm lại audio/timeline; không tuyên bố đã hỗ trợ nếu chưa chạy.
+`subtitle_style` cấp dự án: minimal (mặc định, chữ sáng viền nhẹ), outline (viền rõ, không nền), soft (nền mờ nhẹ). Không tạo hộp cứng hoặc nhãn bước. Cut là mặc định; dissolve đã thực hiện ở v0.6.0, giữ độ dài cảnh, không trộn phụ đề cũ.
 
+## V0.6.0 phim chuyển động
+
+- require_motion=true chặn phim chỉ pan/zoom; intentional_hold tối đa 1,5 giây, toàn phim phải có chuyển động thân hoặc đạo cụ. Báo motion trong JSON. require_audio=true chặn render thiếu hoặc rỗng audio.
+- mouth_poses ở actor (closed, mid, open là ID sprite đã khai báo); mouth_track ở scene là danh sách {id,start,end,state}, ưu tiên khi idle/talk. Walking pose giữ ưu tiên; dùng Anime Studio rig nếu cần đồng thời toàn thân/miệng.
+- attachment_track ở layer: [{start,end,actor,offset_x,offset_y}]; offset theo anchor/ground nhân vật, cho đạo cụ bám theo hoặc chuyển tay theo timeline. visible_start/visible_end điều khiển xuất hiện. Căn pose tay và vị trí bàn giao thủ công.
+- Tỷ lệ 16:9 chỉ dùng asset nền ngang và sprite, không kéo giãn cảnh mặc định. Xem [tiêu chuẩn phim](film-standards.md).
 
 
 ========== bhh-hoat-hinh-2d-viet/references/art.md ==========
@@ -197,6 +205,7 @@ python scripts/voice.py assets/mau-art.json --engine vieneu-nano --out-dir art-b
 
 Cài TTS, tải model lần đầu nếu đồng ý theo [tts.md](tts.md). Thư mục đầu ra tự sao chép ảnh được tham chiếu để timeline chạy độc lập. Không ghi đè ảnh/clip gốc. Xem hình đầu/giữa/cuối, hiệu ứng chuyển động, chữ phụ đề và nghe toàn bộ trước bàn giao. Bản mẫu chợ nổi là tranh nguyên bản tạo bằng công cụ hình ảnh, không sử dụng IP hoặc sprite game bên ngoài.
 
+Ngang 16:9: nền ngang và sprite alpha; dùng bố cục riêng, không kéo giãn khung dọc. Ba sprite mouth_poses phải cùng thiết kế; hỗ trợ attachment_track cho đạo cụ.
 
 
 ========== bhh-hoat-hinh-2d-viet/references/motion.md ==========
@@ -220,6 +229,7 @@ python scripts/render.py assets/mau-animation.json --out walk.mp4 --width 720 --
 
 Bộ mẫu có 4 pose bước đi được tạo từ thiết kế Nam đã có, camera 2.5D, hai cảnh với track walk → idle, giỏ và quần áo nhất quán. TTS là tùy chọn. Vẫn chưa có rig xương, IK, nội suy hình thái hoặc hoạt ảnh quần áo vật lý. Muốn chuyển động phức tạp phải vẽ thêm frame hoặc dùng công cụ rig phù hợp; không gọi tween vị trí là chạy chân thật.
 
+Từ v0.6.0: attachment_track hỗ trợ đạo cụ đi theo actor hoặc đổi người cầm; mouth_track theo WAV, mouth_poses tùy chọn. require_motion kiểm pose/đạo cụ thật, không coi camera là chuyển động thân thể. Xem [timeline](timeline.md) và [tiêu chuẩn phim](film-standards.md).
 
 
 ========== bhh-hoat-hinh-2d-viet/references/tts.md ==========
@@ -265,7 +275,7 @@ python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render
 
 TTS sinh từng câu riêng, xuất WAV mono PCM 48 kHz; đo số mẫu thật, tạo cue theo câu, thêm khoảng nghỉ 0.2 giây, giữ 0.25 giây cuối và căn số khung theo FPS. Không ghi đè đầu ra. Không rút ngắn cảnh hoặc cắt lời để ép vào clip; nếu vượt 60 giây/cảnh hay 300 giây/clip, chia clip. Có thể bỏ `--render` để kiểm tra WAV và timeline trước.
 
-Đầu ra: `voice.wav`, `timeline.json`, và `clip.mp4` nếu render. Dùng `--default-voice` để chọn giọng dẫn, `--fps 24|25|30` (mặc định 24), `--width` và `--font` cho renderer. TTS không tách giọng từ video; nếu nhập tệp ghi âm, trích đúng audio bằng FFmpeg và căn cue theo lời đã nghe.
+Đầu ra: `voice.wav`, `timeline.json`, và `clip.mp4` nếu render. Dùng `--default-voice` để chọn giọng dẫn, `--fps 24|25|30|60|120` (mặc định 24), `--width` và `--font` cho renderer. TTS không tách giọng từ video; nếu nhập tệp ghi âm, trích đúng audio bằng FFmpeg và căn cue theo lời đã nghe.
 
 ## Nghiệm thu
 
@@ -278,6 +288,8 @@ Thử Linux CPU ONNX INT8 với VNNI, SDK 3.9.2, cache đã tải; đặt HF_HUB
 ### Nghiệm thu v0.3.0
 
 Linux CPU ngoại tuyến sau tải cache: Turbo INT8 4,083 giây (98 khung), Nano 6 giây (144 khung, 720×1280), Korva 6 giây (144 khung, 360×640); FFprobe xác nhận H.264/AAC và thời lượng. RMS WAV tương ứng -21,4, -19,83, -19,39 dBFS. Không phải kết quả chấm chất lượng giọng hay đồng bộ âm vị; không thử trên máy người dùng.
+
+Từ v0.6.0 voice.py tạo mouth_track bằng RMS của từng đoạn PCM thật ở 12 mẫu/giây; nếu không nói, miệng đóng. Không phải căn âm vị. Renderer kiểm audio không im lặng, FFprobe kiểm FPS, số khung và thời lượng. 120fps không nâng số pose.
 
 
 ========== bhh-hoat-hinh-2d-viet/references/voices.md ==========
@@ -368,6 +380,26 @@ Cài đặt: `korvatts==0.1.3`; [mã nguồn](https://github.com/dogenthq/KorvaT
 Gợi ý vai: narrator_male = gia_bao; narrator_female = khanh_vy; science_male = quang_huy; science_female = phuong_linh.
 
 
+
+========== bhh-hoat-hinh-2d-viet/references/film-standards.md ==========
+# Tiêu chuẩn phim hoạt hình Việt và tương tác người xem
+
+## Phim, không phải trình chiếu
+- Dùng cấu trúc cảnh → hành động → phản ứng → chuyển cảnh; khóa ngoại hình, vị trí và hướng nhìn nhân vật. Tạo pose, keyframe cho cử động thật; đạo cụ có thể chuyển tay bằng attachment_track. Camera và pan/zoom chỉ hỗ trợ kể chuyện.
+- Bật require_motion=true để kiểm bằng chứng chuyển động pose (ảnh pixel khác nhau), body vector hoặc đạo cụ di chuyển. Không tính zoom/pan/caption/dissolve là hoạt họa. Cảnh giữ hình ngắn có thể khai báo intentional_hold=true tối đa 1,5 giây; toàn phim vẫn cần chuyển động thân thể/đạo cụ.
+- Khi cần thoại bật require_audio=true; không có WAV hoặc audio lệch/rỗng thì từ chối xuất hoàn chỉnh. Mouth track dùng biên độ WAV, không phải lip-sync âm vị. Để đi, nói và chuyển động từng bộ phận độc lập, có thể dùng [Anime Studio](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-anime-studio/SKILL.md).
+- Chuyển cảnh liên tục: cùng không gian thì ưu tiên cut đúng hành động hoặc camera nhẹ; đổi địa điểm/thời gian thì dissolve ngắn 0,1–0,5 giây. Tan mờ trộn hình cảnh trước, không trộn phụ đề/tiêu đề cũ, không đổi tổng thời lượng/timeline. Không lạm dụng chồng hình nhân vật khi cùng một cảnh.
+- Xuất 24/25/30/60/120fps nếu môi trường cho phép. 120fps là tốc độ khung xuất; pose gốc vẫn tối đa 24fps, không hứa 120 drawing độc lập. 60/120fps tốn thời gian render và dung lượng; đo trước khi dựng dài.
+- 16:9 dùng nền ngang riêng và sprite của mọi nhân vật, bố cục ngang; không kéo giãn scene vector 9:16. 9:16 là mặc định. 
+
+## Lịch sử, văn hóa, đồ vật Việt và khoa học
+- Chủ đề có câu hỏi, bằng chứng, hành trình, ví dụ: trống đồng, nón lá, nghề gốm, áo dài, lễ hội hoặc hiện tượng khoa học. Ưu tiên nguồn bảo tàng/cơ quan văn hóa/tài liệu khoa học. Xác minh mốc thời kỳ, hiện vật, địa danh, vật liệu và quy trình; phân biệt bằng chứng, giả thuyết, truyền thuyết và tái hiện hư cấu. Không bịa lời lịch sử, không dùng ảnh tái hiện như tư liệu thật.
+- Nếu người dùng muốn tương tác: mở đầu hỏi trực tiếp khán giả, cho 2–3 giây suy nghĩ (không dùng thanh tiến trình), tiếp theo bật mí bằng hành động, kết thúc câu hỏi để họ bình luận. MP4 là tuyến tính; không giả nhận người xem đã trả lời. Có thể bỏ tương tác nếu làm phim kể chuyện.
+- Dùng phụ đề sạch, lời đọc tự nhiên; không có số cảnh, huy hiệu hoặc watermark.
+
+[Prompt phim](../assets/PROMPT-VIDEO.txt) · [Prompt hỏi khán giả](../assets/PROMPT-TUONG-TAC.txt).
+
+
 ========== bhh-image-creator/SKILL.md ==========
 ---
 name: bhh-image-creator
@@ -424,7 +456,6 @@ Chỉ gửi đường dẫn file đã tạo và xác minh. Phân biệt ảnh co
 For video keyframes or recurring characters, save a continuity specification (identity, silhouette, wardrobe, palette, camera, reference hashes and approved output paths) and a distinct input version for each asset. Coordinate with BHH Creative Director if installed for budget and scene manifest preflight. Use actual reference-image features supported by the chosen provider; do not promise identity locking from text or seeds alone. Revalidate dependent scenes if a reference changes. Preserve original files and check rights before external uploads.
 
 
-
 ========== bhh-image-creator/references/animation-art.md ==========
 # Hình ảnh đồng nhất cho hoạt hình 2D/2.5D
 
@@ -440,13 +471,8 @@ Dùng khi tạo tranh minh họa, nhân vật, đạo cụ hoặc sprite cho phi
 Mỗi nền/pose là một ảnh độc lập có quyền sử dụng. Không tự clone danh tính/giọng người thật hay chuyển tài sản riêng tư sang dịch vụ ngoài trái phép.
 
 
-========== PROMPT GEMINI SAU KHI CÀI SKILL ==========
-Dùng phối hợp bhh-image-creator và bhh-hoat-hinh-2d-viet để làm clip khoa học dọc 9:16 (30-45 giây, 24fps, 720x1280).
-Chủ đề: [ĐIỀN CHỦ ĐỀ KHOA HỌC, vd: Tại sao bầu trời có màu xanh / Hiệu ứng Doppler / Cách pin hoạt động].
-Chế độ: Kịch bản + bộ prompt ảnh đồng nhất + JSON timeline (có dialogue cho TTS tiếng Việt offline và cues <= 150 ký tự).
-Nhân vật: 1-2 nhân vật hoạt hình 2D/2.5D nhất quán (khóa màu áo/tóc/da, có sprite idle/talk).
-Bối cảnh: Ưu tiên không gian đời sống Việt Nam hoặc lớp học/bàn thí nghiệm gần gũi, dễ hiểu từ giây đầu.
-Hiển thị bắt buộc: Không số cảnh (01/06, Bước 1...), không huy hiệu góc màn hình, không thanh tiến trình; chỉ tiêu đề mở đầu 2-3 giây đầu và phụ đề tiếng Việt sạch ở dưới.
-Lưu ý: Không tạo video người thật, không clone giọng, không tự tải nhạc bản quyền. Nếu thiếu bộ script/ZIP thì ghi rõ phần đã hoàn tất.
+========== PROMPT PHIM ==========
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md dựng phim hoạt hình Việt chủ đề [CHỦ ĐỀ]. Lập timeline các cảnh nối tiếp có hành động, phản ứng và chuyển động pose, giữ nhân vật nhất quán; đạo cụ theo tay/nhân vật khi cần. Bật require_motion=true, không chỉ zoom ảnh. Ưu tiên VieNeu-TTS để tạo WAV thật, căn mouth_track và phụ đề, bật require_audio=true nếu yêu cầu phim có tiếng. Chuyển cảnh cut theo hành động hoặc dissolve 0,25 giây phù hợp; không trộn phụ đề cũ. Xuất MP4 dọc 9:16 hoặc ngang 16:9 có tiếng, 30fps (có thể chọn 24/25/60/120fps, không nhầm FPS xuất với số drawing). Kiểm FFprobe, khung đầu/giữa/cuối, chuyển động và nghe thoại. Không số cảnh, huy hiệu, thanh tiến trình, không mất phí, không giả lập kết quả. Kiểm chứng nội dung lịch sử/văn hóa/khoa học nếu có.
 
-Giọng: tự chọn engine và mã giọng từ danh mục 46 preset trong TXT; giữ cùng mã giọng cho nhân vật xuyên suốt. Nếu chưa có model/công cụ TTS, chỉ giao thoại và JSON mã giọng, không giả lập WAV.
+========== PROMPT HỎI KHÁN GIẢ ==========
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md dựng phim hoạt hình ngắn lịch sử – văn hóa Việt chủ đề [CHỦ ĐỀ]. Mở đầu bằng câu hỏi trực tiếp khán giả, cho họ 2–3 giây suy nghĩ, bật mí bằng hành động và cảnh tái hiện có nguồn kiểm chứng; cuối clip hỏi một câu để người xem bình luận. Tạo chuyển động nhân vật, đạo cụ và chuyển cảnh mượt, không chỉ slide ảnh tĩnh. Bật require_motion=true. Ưu tiên VieNeu-TTS tạo thuyết minh WAV thật, khẩu hình đúng lượt và phụ đề sạch; bật require_audio=true. Xuất MP4 9:16 hoặc 16:9, 30fps (chọn 60/120 nếu cần). Kiểm FFprobe và xem khung đầu/giữa/cuối, phân biệt sự kiện thật với tái hiện; không số cảnh, huy hiệu, thanh tiến trình, không mất phí, không giả lập kết quả.

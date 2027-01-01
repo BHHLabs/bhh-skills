@@ -49,6 +49,8 @@ for(const item of data){
   if(item.id==="bhh-hoat-hinh-2d-viet"){
     assert.ok(partial.includes("Hành trình của một giọt nước")&&partial.includes("tiếng Anh")&&partial.includes("Chỉ lập phương án"));
     const custom=buildBhhSkillPrompt(item,{values:["Tấm ảnh lúc 5 giờ","6 cảnh"],extra:"Giữ ngoại hình An"},"vi","direct");
+    const film=buildBhhSkillPrompt(item,{values,extra:"",viewerMode:"question",aspectMode:"16:9",fpsMode:"120"},"vi","direct");
+    assert.ok(film.includes("Tương tác khán giả")&&film.includes("120fps")&&film.includes("ngang 16:9")&&film.includes("require_motion=true")&&film.includes("require_audio=true"));
     const combined=buildBhhSkillPrompt(item,{values,extra:"",skillMode:"art"},"vi","direct");
     assert.ok(combined.includes("/skills/bhh-hoat-hinh-2d-viet/SKILL.md")&&combined.includes("/skills/bhh-image-creator/SKILL.md")&&!combined.includes("/skills/bhh-voice-studio/SKILL.md"));
     const withVoice=buildBhhSkillPrompt(item,{values,extra:"",skillMode:"voice"},"vi","direct");

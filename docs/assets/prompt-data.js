@@ -892,8 +892,8 @@ const BHH_PROMPT_DATA = [
     "name": "BHH Hoạt Hình 2D/2.5D Việt",
     "category": "Creative / Sáng tạo",
     "description": {
-      "en": "Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions",
-      "vi": "Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline"
+      "vi": "Phim hoạt hình Việt dọc/ngang, pose và khẩu hình theo WAV, chuyển cảnh, MP4 đến 120fps",
+      "en": "Vietnamese animation, portrait/landscape, poses, WAV mouth timing, transitions and up to 120fps"
     },
     "fields": [
       {
@@ -904,25 +904,25 @@ const BHH_PROMPT_DATA = [
       {
         "vi": "Thời lượng, tỉ lệ và diễn biến cảnh",
         "en": "Duration, aspect ratio and scene sequence",
-        "example": "Video dọc 9:16, 45–60 giây, gồm sáu cảnh nối tiếp: Mặt Trời làm nóng biển, nước bốc hơi, hơi nước ngưng tụ thành mây, mưa rơi, nước chảy qua sông suối về biển, vòng tuần hoàn bắt đầu lại."
+        "example": "45–60 giây, gồm sáu cảnh nối tiếp: Mặt Trời làm nóng biển, nước bốc hơi, hơi nước ngưng tụ thành mây, mưa rơi, nước chảy qua sông suối về biển, vòng tuần hoàn bắt đầu lại."
       },
       {
         "vi": "Đạo cụ, nhân vật và chuyển động",
         "en": "Props, characters and motion",
-        "example": "Giữ nhân vật và đạo cụ nhất quán, tạo parallax và chuyển động camera mượt. Bổ sung pose cho động tác cần chuyển động chân tay."
+        "example": "Giữ nhân vật nhất quán, dùng pose thực cho chuyển động thân thể, đạo cụ gắn theo tay/nhân vật. Không chỉ zoom/pan ảnh."
       },
       {
         "vi": "Giọng đọc và phụ đề",
         "en": "Voice and captions",
-        "example": "Tạo thuyết minh tiếng Việt thật, ưu tiên VieNeu-TTS v3 Turbo offline; Nano cho máy yếu, KorvaTTS nếu VieNeu không khả dụng. Căn phụ đề theo WAV thực."
+        "example": "Ưu tiên VieNeu-TTS tạo WAV tiếng Việt thật; mouth_track theo biên độ, đúng lượt nói; căn phụ đề."
       },
       {
         "vi": "Đầu ra và nghiệm thu",
         "en": "Output and verification",
-        "example": "Xuất MP4 dọc 9:16 có tiếng, 30fps; kiểm tra đầu/giữa/cuối và FFprobe xác nhận có luồng audio."
+        "example": "Xuất MP4 có tiếng; kiểm FFprobe, đầu/giữa/cuối và số khung thật."
       }
     ],
-    "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera, bộ ảnh nền/sprite/đạo cụ, pose chuyển động, action_track/keyframes và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
+    "rule": "Timeline, pose/body/prop, require_motion, require_audio; mouth_track theo WAV, cut/dissolve giữ timeline. Tỷ lệ dọc hoặc ngang có nền ngang riêng; 24/25/30/60/120fps. Tương tác người xem nếu chọn. Không giả lập.",
     "deliverable": "Kịch bản/timeline, ảnh xem trước, MP4 thật nếu môi trường hỗ trợ, kết quả FFprobe và những phần chưa kiểm chứng."
   },
   {
