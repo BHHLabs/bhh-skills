@@ -90,6 +90,9 @@ def call_bounded(fn, deadline, abort=None):
     if not ok:
         if isinstance(value, MCPError):
             raise value
+        # Socket timeouts can reach the worker before the queue's deadline.
+        if isinstance(value, TimeoutError):
+            raise MCPError("timeout") from None
         raise MCPError("transport-error") from None
     return value
 

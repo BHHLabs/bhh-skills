@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 from demo_server import DemoHTTP, TOOLS
 import mcp_manager as manager
-from transports import MCPError, decode, message_kind, process_env
+from transports import MCPError, call_bounded, decode, message_kind, process_env
 
 HERE = Path(__file__).resolve().parent
 EXPECTED_METHODS = ["initialize", "notifications/initialized", "ping", "tools/list", "tools/list"]
@@ -169,6 +169,16 @@ class ManagerTests(unittest.TestCase):
             report, code = manager.probe("http", http_config(server))
             self.assertEqual((code, report["error"]), (2, "http-status"))
             self.assertEqual(server.demo.methods, [])
+
+    def test_bounded_io_exception_classification(self):
+        for exception, expected in ((TimeoutError("FIXTURE_SECRET"), "timeout"),
+                                    (ConnectionResetError("FIXTURE_SECRET"), "transport-error")):
+            with self.subTest(expected=expected):
+                def fail():
+                    raise exception
+                with self.assertRaises(MCPError) as raised:
+                    call_bounded(fail, time.monotonic() + 2)
+                self.assertEqual(str(raised.exception), expected)
 
     def test_http_timeout(self):
         with http_server(fault="timeout") as server:

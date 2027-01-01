@@ -20,3 +20,7 @@ Log thực: [suite chính](evidence/manager-tests.log), [suite SDK](evidence/sdk
 Các server demo chạy subprocess/local HTTP thật. Không dùng API trả phí. Không mở kết nối tới dịch vụ bên ngoài và không ghi GitHub trong đợt phát triển này.
 
 Lưu ý: kết quả chỉ xác nhận phạm vi triển khai và môi trường phía trên. Không chứng nhận an toàn cho mọi MCP server.
+
+## Bổ sung trong Draft PR #4 — bản vá tương thích CI
+
+CI Windows/Python 3.10 lần đầu báo lỗi `test_http_timeout`: socket hết hạn trả `transport-error` thay vì `timeout`. [Job thực tế](https://github.com/BHHLabs/bhh-skills/actions/runs/53141676910/job/164560644804). Bản vá tối thiểu phân loại `TimeoutError` ở worker, vẫn giữ lỗi kết nối khác và không lộ thông báo ngoại lệ. Test hồi quy tái hiện lỗi trước bản vá; sau vá, Linux/Python 3.12.16 đạt 29/29 suite chính và 3/3 SDK. Các log ban đầu vẫn giữ nguyên để đối chiếu. Kết quả CI của commit vá phải kiểm tra riêng; chưa xác nhận Termux.
