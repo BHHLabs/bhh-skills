@@ -1,0 +1,9 @@
+.animation-inline{margin-top:14px;border:1px solid var(--line,#aaa5);border-radius:12px;padding:10px 12px;background:var(--panel,#8881)}
+.animation-inline[hidden]{display:none!important}
+.animation-inline summary{cursor:pointer;font-weight:700;line-height:1.4;font-size:14px}
+.animation-inline .demo-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.animation-inline .demo-media{min-width:0}
+.animation-inline .demo-media strong{display:block;font-size:13px;margin:0 0 4px}
+.animation-inline video{display:block;width:100%;aspect-ratio:9/16;max-height:270px;border-radius:8px;background:#102d2e;object-fit:contain}
+.animation-inline .demo-details-link{display:block;font-size:13px;margin-top:8px}
+@media(max-width:340px){.animation-inline .demo-media-grid{grid-template-columns:1fr}.animation-inline video{max-height:220px}}
