@@ -1,4 +1,4 @@
 interface:
-  display_name: "BHH Hoạt Hình 2D Việt"
-  short_description: "Dựng hoạt hình 2D Việt, giọng offline tùy chọn"
+  display_name: "BHH Hoạt Hình 2D/2.5D Việt"
+  short_description: "Dựng hoạt hình 2D/2.5D Việt, giọng offline tùy chọn"
   default_prompt: "Dùng $bhh-hoat-hinh-2d-viet dựng clip 9:16 theo kịch bản, tạo giọng tiếng Việt offline nếu được yêu cầu, kiểm tra đầu ra và xuất MP4 thật."

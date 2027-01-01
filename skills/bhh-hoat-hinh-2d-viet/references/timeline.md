@@ -16,7 +16,9 @@ Mỗi cảnh:
 - `seconds`: 0,5–60 giây.
 - `caption`: phụ đề trong cả cảnh, hoặc thay bằng `cues`: danh sách đối tượng `start,end,text` theo thời gian **cục bộ của cảnh**, không chồng nhau. Mỗi đoạn ≤150 ký tự; chia ngắn để tránh quá 4 dòng.
 - `cast`: tối đa 3 nhân vật. Mỗi phần tử: `id` đã khai báo; `x` vị trí bắt đầu 25–335 trên khung chuẩn 360; `target_x` điểm đi đến, `scale` 0.5–1.5; `action`: idle, walk, wave, talk, surprise; `expression`: vui, buon, ngac-nhien, thuong.
-- Chuyển cảnh là cắt trực tiếp; bản 0.1 chưa có thư viện hoạt ảnh xương hoặc đồng bộ môi bằng âm vị. Action talk mấp máy theo thời gian, không phải lip-sync xác minh.
+- `visual_mode`: 2d (mặc định) hoặc 2.5d ở cấp dự án/cảnh; `camera` tùy chọn `pan_start/pan_end` (-35..35), `zoom_start/zoom_end` (1..1.25), `foreground` (boolean). Các lớp nền xa, nhân vật và vật gần camera dịch khác nhau; `depth` của nhân vật từ -1 (xa) đến 1 (gần). Camera nội suy mượt và giữ khu vực nhân vật trong khung.
+- `speech`: danh sách mốc cục bộ `id,start,end` cho nhân vật đang nói, được voice.py tự tạo từ clip từng câu. Nếu có speech, nhân vật chỉ mấp máy trong lượt được gán. Người dẫn ngoài khung không gán miệng.
+- Chuyển cảnh là cắt trực tiếp. 2.5D là lớp ảnh 2D giả lập độ sâu, không phải renderer 3D hay hoạt ảnh xương. Miệng theo lượt không phải căn âm vị.
 
 ## TTS tùy chọn
 

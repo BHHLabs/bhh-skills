@@ -6,3 +6,7 @@
 ## TTS tùy chọn (v0.2.0)
 
 [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) và [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) của Phạm Nguyễn Ngọc Bảo. SDK/mô hình cài riêng theo giấy phép Apache-2.0 của phiên bản này; không sao chép hoặc phân phối lại trọng số hay giọng, không dùng mô hình v2 để mặc định. BHH chỉ cung cấp mã tích hợp và đồng bộ timeline.
+
+## Nguồn bổ sung v0.3.0
+
+[VieNeu-TTS v3 Nano](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano) (Phạm Nguyễn Ngọc Bảo) và [KorvaTTS](https://github.com/dogenthq/KorvaTTS) (dogenthq) được sử dụng như phụ thuộc tùy chọn, không phân phối trọng số. KorvaTTS ghi công Supertonic, BlueTTS/BlueCodec và PhoAudiobook; xem giấy phép và NOTICE của dự án. BHH tự phát triển renderer 2D/2.5D và timeline.

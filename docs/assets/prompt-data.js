@@ -889,11 +889,11 @@ const BHH_PROMPT_DATA = [
   },
   {
     "id": "bhh-hoat-hinh-2d-viet",
-    "name": "BHH Hoạt Hình 2D Việt",
+    "name": "BHH Hoạt Hình 2D/2.5D Việt",
     "category": "Creative / Sáng tạo",
     "description": {
-      "en": "Vietnamese 2D vertical animation, optional offline TTS and captions",
-      "vi": "Dựng hoạt hình 2D Việt 9:16, giọng offline và phụ đề"
+      "en": "Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions",
+      "vi": "Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline"
     },
     "fields": [
       {
@@ -909,12 +909,12 @@ const BHH_PROMPT_DATA = [
       {
         "vi": "Nhân vật và chuyển động",
         "en": "Characters and motion",
-        "example": "Nam áo cam, Mai áo xanh, đi bộ và vẫy tay; giữ nhất quán."
+        "example": "Nam áo cam, Mai áo xanh; 2.5D camera pan/zoom, lớp gần/xa; giữ ngoại hình."
       },
       {
         "vi": "Giọng đọc và phụ đề",
         "en": "Narration and captions",
-        "example": "Phụ đề tiếng Việt theo mốc; dùng giọng được phép nếu có, nếu không thì bản không tiếng."
+        "example": "Giọng nữ miền Nam bằng TTS offline; tạo WAV riêng từng câu và căn phụ đề."
       },
       {
         "vi": "Đầu ra và nghiệm thu",
@@ -922,7 +922,7 @@ const BHH_PROMPT_DATA = [
         "example": "MP4 H.264 720×1280, 24 FPS; kiểm FFprobe và xem nhiều khung."
       }
     ],
-    "rule": "Viết timeline JSON, xác định nhân vật và mốc cue; dựng bằng renderer cục bộ, kiểm tra khung, phụ đề, thời lượng. Không tự tải mô hình hay nhạc; chỉ nhập giọng được phép và báo rõ nếu bản không tiếng. Không báo đã dựng nếu chỉ có kịch bản.",
+    "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
     "deliverable": "Kịch bản/timeline, ảnh xem trước, MP4 thật nếu môi trường hỗ trợ, kết quả FFprobe và những phần chưa kiểm chứng."
   }
 ];

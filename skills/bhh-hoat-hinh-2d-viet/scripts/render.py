@@ -12,6 +12,7 @@ def validate(project):
         raise ValueError("Cần danh sách scenes không rỗng")
     if len(project["scenes"])>60: raise ValueError("Tối đa 60 cảnh")
     if not isinstance(project.get("title",""),str): raise ValueError("title phải là chuỗi")
+    if project.get("visual_mode","2d") not in ("2d","2.5d"):raise ValueError("visual_mode chỉ nhận 2d hoặc 2.5d")
     actors=project.get("actors",{})
     if not isinstance(actors,dict): raise ValueError("actors phải là đối tượng")
     for k,v in actors.items():
@@ -27,6 +28,13 @@ def validate(project):
         if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or not .5<=duration<=60:
             raise ValueError("seconds phải từ 0.5 đến 60")
         if s.get("setting") not in SCENES: raise ValueError("Bối cảnh không hỗ trợ")
+        if s.get("visual_mode",project.get("visual_mode","2d")) not in ("2d","2.5d"):raise ValueError("visual_mode của cảnh không hợp lệ")
+        camera=s.get("camera",{})
+        if not isinstance(camera,dict) or set(camera)-{"pan_start","pan_end","zoom_start","zoom_end","foreground"}:raise ValueError("Camera 2.5D không hợp lệ")
+        for k,lo,hi in (("pan_start",-35,35),("pan_end",-35,35),("zoom_start",1,1.25),("zoom_end",1,1.25)):
+            v=camera.get(k,1 if k.startswith("zoom") else 0)
+            if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not lo<=v<=hi:raise ValueError("Thông số camera ngoài phạm vi: "+k)
+        if "foreground" in camera and not isinstance(camera["foreground"],bool):raise ValueError("foreground phải là boolean")
         if not isinstance(s.get("caption",""),str): raise ValueError("caption phải là chuỗi")
         if len(s.get("caption",""))>150: raise ValueError("Giới hạn 150 ký tự phụ đề mỗi cảnh")
         if not isinstance(s.get("cast",[]),list) or len(s.get("cast",[]))>3: raise ValueError("Tối đa 3 nhân vật/cảnh")
@@ -34,7 +42,7 @@ def validate(project):
             if not isinstance(a,dict) or a.get("id") not in actors: raise ValueError("Nhân vật chưa khai báo")
             if a.get("action","idle") not in ACTIONS: raise ValueError("Hành động không hỗ trợ")
             if a.get("expression","thuong") not in EXPRESSIONS: raise ValueError("Biểu cảm không hỗ trợ")
-            for field,default,lo,hi in (("x",180,25,335),("target_x",180,25,335),("scale",1,.5,1.5)):
+            for field,default,lo,hi in (("x",180,25,335),("target_x",180,25,335),("scale",1,.5,1.5),("depth",0,-1,1)):
                 v=a.get(field,default)
                 if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not lo<=v<=hi: raise ValueError("Tọa độ hoặc kích thước ngoài giới hạn: "+field)
         cues=s.get("cues",[])
@@ -44,6 +52,14 @@ def validate(project):
             if not isinstance(c,dict) or not isinstance(c.get("text"),str) or len(c["text"])>150: raise ValueError("Cue không hợp lệ")
             start,end=c.get("start"),c.get("end")
             if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in (start,end)) or not last<=start<end<=duration: raise ValueError("Cue chồng lấn hoặc sai mốc")
+            last=end
+        speech=s.get("speech",[])
+        if not isinstance(speech,list):raise ValueError("speech phải là danh sách")
+        last=0;cast_ids={a["id"] for a in s.get("cast",[])}
+        for item in speech:
+            if not isinstance(item,dict) or item.get("id") not in cast_ids:raise ValueError("Nhân vật nói phải có trong cảnh")
+            start,end=item.get("start"),item.get("end")
+            if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in (start,end)) or not last<=start<end<=duration:raise ValueError("Mốc nói không hợp lệ hoặc chồng lấn")
             last=end
     if sum(s["seconds"] for s in project["scenes"])>300: raise ValueError("Tối đa 300 giây mỗi clip")
     return project
@@ -112,11 +128,11 @@ def background(scene,t,f):
             label(d,(x+43,153),str((x//116)+1).zfill(2),f(15))
         d.rectangle((0,388,W,H),fill="#beafa0");d.line((0,402,W,402),fill="#ece1c9",width=4)
     return im
-def draw_actor(im,a,style,t,dur):
+def draw_actor(im,a,style,t,dur,speaking=None,ground=440):
     d=ImageDraw.Draw(im);action=a.get("action","idle");expr=a.get("expression","thuong")
     x=a.get("x",180);target=a.get("target_x",x)
     if action=="walk": x+=(target-x)*min(1,t/dur)
-    scale=a.get("scale",1);ground=440; bob=math.sin(t*10)*(2 if action=="walk" else 1)
+    scale=a.get("scale",1);bob=math.sin(t*10)*(2 if action=="walk" else 1)
     y=ground+bob
     def xy(px,py):return (x+px*scale,y+py*scale)
     def rect(b,fill):d.rounded_rectangle((*xy(b[0],b[1]),*xy(b[2],b[3])),radius=max(2,int(6*scale)),fill=fill)
@@ -137,8 +153,8 @@ def draw_actor(im,a,style,t,dur):
         if (int(t*10)%49)==0: line([(ex-3,-126),(ex+3,-126)],"#443a35",2)
         else: oval((ex-3,-130,ex+3,-122),"#3f3b36")
     oval((-3,-121,3,-116),"#bd8868")
-    if action=="talk" or expr=="ngac-nhien":
-        opening=7+abs(math.sin(t*19))*5 if action=="talk" else 10
+    if (speaking if speaking is not None else action=="talk") or expr=="ngac-nhien":
+        opening=7+abs(math.sin(t*19))*5 if (speaking if speaking is not None else action=="talk") else 10
         oval((-6,-112,6,-112+opening),"#8a4d47")
     elif expr=="vui":d.arc((*xy(-10,-120),*xy(10,-103)),0,180,fill="#8b5448",width=max(1,int(2*scale)))
     elif expr=="buon":d.arc((*xy(-9,-111),*xy(9,-96)),180,360,fill="#8b5448",width=max(1,int(2*scale)))
@@ -152,10 +168,53 @@ def wrap(d,txt,f,maxw):
         else:row=attempt
     if row:lines.append(row)
     return lines
+def camera_state(s,t):
+    c=s.get("camera",{})
+    q=max(0,min(1,t/s["seconds"]))
+    q=q*q*(3-2*q)
+    pan=c.get("pan_start",-10)+(c.get("pan_end",10)-c.get("pan_start",-10))*q
+    zoom=c.get("zoom_start",1.04)+(c.get("zoom_end",1.12)-c.get("zoom_start",1.04))*q
+    return pan,zoom
+
+def depth_background(im,pan,zoom):
+    # Camera sees a cropped oversized background; distant layer moves less.
+    overscan=1.20*zoom
+    bw,bh=round(W*overscan),round(H*overscan)
+    large=im.resize((bw,bh),Image.Resampling.BICUBIC)
+    x=max(0,min(bw-W,round((bw-W)/2+pan*.25)))
+    y=(bh-H)//2
+    return large.crop((x,y,x+W,y+H))
+
+def foreground(im,pan):
+    # Near silhouettes shift further than the distant landscape.
+    overlay=Image.new("RGBA",(W,H),(0,0,0,0));d=ImageDraw.Draw(overlay)
+    for side in (-1,1):
+        x=(8 if side<0 else W-8)-pan*1.2
+        for j in range(4):
+            px=x+side*j*7
+            d.ellipse((px-18,405+j*9,px+18,463+j*12),fill=(29,69,59,110))
+    im.paste(overlay,(0,0),overlay)
+
 def frame(project,s,t,font_path):
     f=lambda n:font(font_path,n)
     im=background(s,t,f)
-    for a in sorted(s.get("cast",[]),key=lambda x:x.get("scale",1)):draw_actor(im,a,project.get("actors",{})[a["id"]],t,s["seconds"])
+    depth_mode=s.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
+    if depth_mode:
+        pan,zoom=camera_state(s,t);im=depth_background(im,pan,zoom)
+    order=sorted(s.get("cast",[]),key=lambda x: (x.get("depth",0),x.get("scale",1)) if depth_mode else (x.get("scale",1),))
+    for a in order:
+        speaking=None if "speech" not in s else any(m["id"]==a["id"] and m["start"]<=t<m["end"] for m in s["speech"])
+        if depth_mode:
+            z=a.get("depth",0);shift=pan*(.65+.35*z);b=dict(a)
+            b["scale"]=max(.45,min(1.65,a.get("scale",1)*zoom*(1+.22*z)))
+            margin=48*b["scale"]
+            for k in ("x","target_x"):
+                x=180+(a.get(k,a.get("x",180))-180)*zoom-shift
+                b[k]=max(margin,min(W-margin,x))
+            draw_actor(im,b,project["actors"][a["id"]],t,s["seconds"],speaking,ground=440+z*22)
+        else:
+            draw_actor(im,a,project.get("actors",{})[a["id"]],t,s["seconds"],speaking)
+    if depth_mode and s.get("camera",{}).get("foreground",True):foreground(im,pan)
     d=ImageDraw.Draw(im)
     box(d,(21,24,339,60),"#284b45")
     title=project.get("title","BHH · Hoạt hình 2D")

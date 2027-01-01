@@ -1,0 +1,9 @@
+{
+  "title": "CHỢ NỔI BUỔI SỚM",
+  "visual_mode": "2.5d",
+  "actors": {"nam":{"shirt":"#c97c52"},"mai":{"shirt":"#518a80"}},
+  "scenes": [
+    {"setting":"cho-noi","seconds":3,"camera":{"pan_start":-12,"pan_end":12,"zoom_start":1.02,"zoom_end":1.12},"dialogue":[{"text":"Chợ nổi bắt đầu ngày mới."}],"cast":[{"id":"nam","x":102,"target_x":160,"depth":-0.4,"action":"walk","expression":"vui"},{"id":"mai","x":255,"depth":0.5,"action":"wave","expression":"vui"}]},
+    {"setting":"cho-noi","seconds":3,"camera":{"pan_start":10,"pan_end":-10,"zoom_start":1.1,"zoom_end":1.04},"dialogue":[{"text":"Những chiếc thuyền chở đầy trái cây."}],"cast":[{"id":"nam","x":135,"depth":0.2,"action":"idle"},{"id":"mai","x":245,"depth":-0.2,"action":"idle"}]}
+  ]
+}

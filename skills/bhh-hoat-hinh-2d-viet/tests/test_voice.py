@@ -27,6 +27,7 @@ class TestVoice(unittest.TestCase):
                 self.assertGreaterEqual(s["seconds"],3.45)
                 self.assertEqual(s["cues"][0]["text"],original["dialogue"][0]["text"])
                 self.assertEqual(s["cues"][0]["end"],3)
+                self.assertEqual(s["speech"][0]["id"],original["dialogue"][0]["speaker"])
             self.assertEqual(p,SAMPLE)
             with self.assertRaises(FileExistsError):voice.make_voice(p,out,fixture)
     def test_multiple_lines(self):
@@ -38,6 +39,8 @@ class TestVoice(unittest.TestCase):
             cues=json.loads((out/"timeline.json").read_text())["scenes"][0]["cues"]
             self.assertAlmostEqual(cues[1]["start"],3.2)
             self.assertAlmostEqual(cues[1]["end"],6.2)
+            speech=json.loads((out/"timeline.json").read_text())["scenes"][0]["speech"]
+            self.assertEqual([x["id"] for x in speech],["nam"]) # Mai not on-screen
     def test_no_speech(self):
         p=copy.deepcopy(SAMPLE)
         for s in p["scenes"]:s["dialogue"]=[]
@@ -58,6 +61,18 @@ class TestVoice(unittest.TestCase):
     def test_voice_mapping(self):
         self.assertEqual(voice.dialogue(SAMPLE["scenes"][1],SAMPLE["voices"],"default")[0][1],"Trúc Ly")
     def test_legacy_caption(self):
-        self.assertEqual(voice.dialogue({"caption":"Xin chào"},{}, "Thiện Minh"),[("Xin chào","Thiện Minh")])
+        self.assertEqual(voice.dialogue({"caption":"Xin chào"},{}, "Thiện Minh"),[("Xin chào","Thiện Minh",None)])
     def test_explicit_silent(self):
         self.assertEqual(voice.dialogue({"caption":"Xin chào","dialogue":[]},{}, "Thiện Minh"),[])
+
+    def test_narrator_no_mouth_motion(self):
+        p=copy.deepcopy(SAMPLE)
+        p["scenes"][0]["dialogue"]=[{"text":"Trời sáng."}]
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"new";voice.make_voice(p,out,fixture)
+            s=json.loads((out/"timeline.json").read_text())["scenes"][0]
+            self.assertEqual(s["speech"],[])
+    def test_talk_timing_validation(self):
+        p=copy.deepcopy(SAMPLE)
+        p["scenes"][0]["speech"]=[{"id":"mai","start":0,"end":1}]
+        with self.assertRaises(ValueError):voice.validate(p)

@@ -76,7 +76,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | [BHH Web QA](skills/bhh-web-qa/README.md) | Kiểm thử web/PWA trên trình duyệt thật, responsive và hồi quy. | [ZIP](downloads/bhh-web-qa-v1.0.0.zip?raw=true) |
 | [BHH Cloudflare Deploy](skills/bhh-cloudflare-deploy/README.md) | Triển khai Cloudflare Pages/Workers, domain, D1 và admin. | [ZIP](downloads/bhh-cloudflare-deploy-v1.0.0.zip?raw=true) |
 | [BHH Game Asset Studio](skills/bhh-game-asset-studio/README.md) | Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game. | [ZIP](downloads/bhh-game-asset-studio-v1.0.0.zip?raw=true) |
-| [BHH Hoạt Hình 2D Việt](skills/bhh-hoat-hinh-2d-viet/README.md) | Hoạt hình dọc 2D, cảnh Việt, giọng offline tùy chọn, phụ đề, dựng MP4. | [ZIP](downloads/bhh-hoat-hinh-2d-viet-v0.2.0.zip?raw=true) |
+| [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/README.md) | Hoạt hình 2D/2.5D, camera parallax, nhiều giọng offline, phụ đề và MP4. | [ZIP](downloads/bhh-hoat-hinh-2d-viet-v0.3.0.zip?raw=true) |
 
 ### Cài đặt bộ Community
 
@@ -144,7 +144,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | [BHH Novel Creator Community](skills/bhh-novel-creator-community/SKILL.md) | 1.0.0 | Novel outlining, chapter drafts and continuity checks | Lập đề cương, viết chương và kiểm tra tính liên tục |
 | [BHH Logo Design Community](skills/bhh-logo-design-community/SKILL.md) | 1.1.1 | App, shop, game and mascot logo design, SVG and brand assets | Logo app, shop, game, mascot, kiểm SVG và bộ nhận diện |
 | [BHH Game Asset Studio](skills/bhh-game-asset-studio/SKILL.md) | 1.0.0 | Modular game sprites, animation, tilesets, UI, VFX and PNG export | Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game |
-| [BHH Hoạt Hình 2D Việt](skills/bhh-hoat-hinh-2d-viet/SKILL.md) | 0.2.0 | Vietnamese 2D vertical animation, optional offline TTS and captions | Dựng hoạt hình 2D Việt 9:16, giọng offline và phụ đề |
+| [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/SKILL.md) | 0.3.0 | Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions | Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline |
 
 [Tải toàn bộ thư viện ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Duyệt thư mục skill](skills/) · [Danh mục JSON](skills-catalog.json)
 

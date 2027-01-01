@@ -1,6 +1,6 @@
-# BHH Hoạt Hình 2D Việt v0.2.0
+# BHH Hoạt Hình 2D/2.5D Việt v0.3.0
 
-Dựng clip hoạt hình 2D dọc bằng Python/Pillow/FFmpeg, có 5 bối cảnh mẫu đời sống Việt Nam, nhân vật nhất quán, chuyển động, phụ đề theo mốc và tùy chọn tạo giọng Việt offline bằng VieNeu-TTS hoặc nhập tệp giọng đọc đã được phép. Không cần API trả phí.
+Dựng clip hoạt hình 2D hoặc 2.5D dọc bằng Python/Pillow/FFmpeg, có 5 bối cảnh mẫu đời sống Việt Nam, nhân vật nhất quán, chuyển động, phụ đề theo mốc và tùy chọn tạo giọng Việt offline bằng VieNeu-TTS Turbo/Nano hoặc KorvaTTS, hoặc nhập tệp giọng đọc đã được phép. Không cần API trả phí.
 
 [SKILL.md](SKILL.md) · [Thông số timeline](references/timeline.md) · [Nguồn tham khảo](references/credit.md)
 
@@ -53,19 +53,30 @@ Mặc định dùng Noto Sans Bold ở đường dẫn Linux. Nếu thiếu font
 
 ### Giọng đọc
 
-**Tạo giọng tự động (tùy chọn, không cần API):** cài thêm VieNeu-TTS v3 Turbo. Lần đầu cần Internet để tải mô hình; sau khi có cache có thể chạy offline. Không cài TTS nếu chỉ muốn dựng hình.
+**Tạo giọng tự động (tùy chọn, không cần API):** cài thêm VieNeu-TTS v3 Turbo. Lần đầu cần Internet và cờ `--download-model` để tải mô hình; mặc định chỉ chạy offline từ cache. Không cài TTS nếu chỉ muốn dựng hình.
 
 ```bash
 python -m pip install -r requirements-tts.txt
-python scripts/voice.py --list-voices
+python scripts/voice.py --download-model --list-voices
 python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render
 ```
 
-Trên Windows dùng `py -3` thay `python` và thêm `--font "C:/Windows/Fonts/arialbd.ttf"`. Trên máy yếu thử `--precision int8` chỉ khi CPU hỗ trợ VNNI. Dùng thư mục mới cho mỗi lần dựng. Kết quả gồm `voice.wav`, `timeline.json`, `clip.mp4`. Xem [hướng dẫn TTS](references/tts.md). Nếu có giọng ghi âm riêng thì vẫn dùng `render.py --audio voice.wav`. Chưa lip-sync âm vị; không tạo nhạc tự động.
+Trên Windows dùng `py -3` thay `python` và thêm `--font "C:/Windows/Fonts/arialbd.ttf"`. Trên máy yếu thử `--precision int8` chỉ khi CPU hỗ trợ VNNI. Dùng thư mục mới cho mỗi lần dựng. Kết quả gồm `voice.wav`, `timeline.json`, `clip.mp4`. Xem [hướng dẫn TTS](references/tts.md). Nếu có giọng ghi âm riêng thì vẫn dùng `render.py --audio voice.wav`. Chọn `--engine vieneu-nano` nếu muốn model nhẹ hoặc `--engine korva` sau khi cài `requirements-korva.txt`. Mỗi engine có danh sách tên giọng riêng. Miệng nhân vật chuyển động đúng lượt thoại; chưa lip-sync âm vị; không tạo nhạc tự động.
+
+## Chế độ 2.5D
+
+```bash
+python scripts/render.py assets/mau-25d.json --out demo25d.mp4 --width 720 --fps 24
+python scripts/voice.py assets/mau-25d.json --engine vieneu-nano --out-dir demo25d-voice --render
+```
+
+Thêm `"visual_mode":"2.5d"` vào dự án hoặc từng cảnh; điều chỉnh `camera` (pan/zoom) và `depth` cho nhân vật. Chế độ cũ vẫn mặc định 2D. 2.5D là mô phỏng độ sâu bằng các lớp đồ họa 2D (không phải mô hình 3D). Xem [timeline](references/timeline.md).
 
 ## Kiểm thử
 
-`python -m unittest discover -s tests -v` (chạy từ thư mục skill). Trên Linux, 13 ca kiểm thử đạt, render mẫu MP4 9 giây 720×1280 / 24 FPS, 216 khung H.264. Ghép audio đã thử bằng WAV im lặng, từ chối audio lệch thời lượng và ghi đè. Chưa thử cài trên Windows/macOS. 21 ca kiểm thử skill đạt (8 ca TTS dùng tín hiệu fixture đo timing). Đã chạy thật VieNeu-TTS 3.9.2 v3 Turbo ONNX INT8 ngoại tuyến với preset Thiện Minh và Trúc Ly; 2 lời thoại tạo WAV mono 48 kHz, xuất MP4 H.264/AAC 360×640, 24 FPS, 100 khung, 4,167 giây. FFprobe xác nhận thời lượng khớp và âm thanh không im lặng. Chưa nghiệm thu nghe chủ quan hoặc căn từng từ.
+`python -m unittest discover -s tests -v` (chạy từ thư mục skill). Trên Linux, 13 ca kiểm thử đạt, render mẫu MP4 9 giây 720×1280 / 24 FPS, 216 khung H.264. Ghép audio đã thử bằng WAV im lặng, từ chối audio lệch thời lượng và ghi đè. Chưa thử cài trên Windows/macOS. Bản 0.2.0: 21 ca kiểm thử skill đạt (8 ca TTS dùng tín hiệu fixture đo timing). Đã chạy thật VieNeu-TTS 3.9.2 v3 Turbo ONNX INT8 ngoại tuyến với preset Thiện Minh và Trúc Ly; 2 lời thoại tạo WAV mono 48 kHz, xuất MP4 H.264/AAC 360×640, 24 FPS, 100 khung, 4,167 giây. FFprobe xác nhận thời lượng khớp và âm thanh không im lặng. Chưa nghiệm thu nghe chủ quan hoặc căn từng từ.
+
+**Bản 0.3.0:** 31 ca kiểm thử skill đạt. Thử thật trên Linux, CPU và cache ngoại tuyến với ba engine: Turbo INT8 (2 câu, 4,083 giây), Nano (2 câu, 6 giây, 2.5D 720×1280, 144 khung) và Korva (2 câu, 6 giây, 2.5D 360×640, 144 khung). Tất cả MP4 H.264/AAC 24 FPS, WAV mono 48 kHz sau chuẩn hóa, tín hiệu không rỗng. Thử thiếu cache cũng từ chối tải tự động. Các model không được đóng gói. Chưa kiểm nghe chất lượng phát âm chủ quan, chưa thử chạy model Windows/macOS.
 
 ## Ghi công
 

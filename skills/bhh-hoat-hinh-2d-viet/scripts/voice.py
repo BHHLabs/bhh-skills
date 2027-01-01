@@ -44,17 +44,35 @@ def dialogue(scene, voices, default):
         voice = line.get("voice", voices.get(speaker, default))
         if not isinstance(voice, str) or not voice.strip() or len(voice)>100:
             raise ValueError("Tên giọng không hợp lệ")
-        result.append((text.strip(), voice))
+        result.append((text.strip(), voice, speaker))
     return result
 
 
-def local_synth(precision="fp32"):
+def local_synth(precision="fp32", download_model=False, model="vieneu-turbo"):
+    # Default to a strictly local cache. Only the explicit setup flag permits model download.
+    if not download_model:
+        os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    if model=="korva":
+        try:
+            from korvatts import TTS
+        except ImportError as exc:
+            raise RuntimeError("Cài python -m pip install -r requirements-korva.txt trước") from exc
+        os.environ["KORVATTS_HF_REPO"]="dogenthq/KorvaTTS"
+        engine=TTS(device="cpu",num_threads=2)
+        names=engine.list_voices()
+        voices={n:n for n in names}
+        def synth(text,voice,path):
+            if voice not in voices:raise ValueError("Giọng Korva không có trong preset: "+voice)
+            wav,_=engine.synthesize(text,voice=voice,lang="vi",total_steps=16)
+            engine.save_audio(wav,str(path))
+        return synth,voices
     try:
         from vieneu import Vieneu
     except ImportError as exc:
         raise RuntimeError("Cài python -m pip install -r requirements-tts.txt trước") from exc
     # Explicit local model: never select a remote backend or a clone voice.
-    engine = Vieneu(mode="v3turbo", backend="onnx", device="cpu", precision=precision, threads=2)
+    engine = Vieneu(mode="v3nano",threads=2) if model=="vieneu-nano" else Vieneu(mode="v3turbo", backend="onnx", device="cpu", precision=precision, threads=2)
     voices = dict(engine.list_preset_voices())
     if not voices:
         raise RuntimeError("VieNeu không trả danh sách giọng")
@@ -107,7 +125,9 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
             for scene, lines in zip(result["scenes"],scripts):
                 cursor=0
                 cues=[]
-                for text,voice in lines:
+                speech=[]
+                cast_ids={a["id"] for a in scene.get("cast",[])}
+                for text,voice,speaker in lines:
                     line_count+=1
                     path=temp/f"line-{line_count}.wav"
                     synth(text,voice,path)
@@ -115,6 +135,8 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
                     start=cursor/RATE
                     end=(cursor+len(raw)//2)/RATE
                     cues.append({"start":start,"end":end,"text":text})
+                    if speaker in cast_ids:
+                        speech.append({"start":start,"end":end,"id":speaker})
                     dest.writeframesraw(raw)
                     cursor+=len(raw)//2
                     dest.writeframesraw(bytes(GAP*2));cursor+=GAP
@@ -128,6 +150,7 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
                 if lines:
                     scene.pop("caption",None)
                     scene["cues"]=cues
+                scene["speech"]=speech
                 total_frames+=frames
         validate(result)
         (stage/"timeline.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -139,7 +162,8 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("project",nargs="?");p.add_argument("--out-dir");p.add_argument("--list-voices",action="store_true")
-    p.add_argument("--default-voice",default=DEFAULT_VOICE);p.add_argument("--fps",type=int,default=24,choices=(24,25,30))
+    p.add_argument("--engine",choices=("vieneu-turbo","vieneu-nano","korva"),default="vieneu-turbo");p.add_argument("--default-voice");p.add_argument("--fps",type=int,default=24,choices=(24,25,30))
+    p.add_argument("--download-model",action="store_true",help="Cho phép tải mô hình lần đầu; mặc định chỉ dùng cache")
     p.add_argument("--precision",choices=("fp32","int8"),default="fp32");p.add_argument("--render",action="store_true");p.add_argument("--width",type=int,default=720)
     p.add_argument("--font",default="/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf")
     a=p.parse_args()
@@ -150,10 +174,16 @@ def main():
     project=load(a.project) if a.project else None
     if not shutil.which("ffmpeg"):p.error("Cần ffmpeg")
     if a.render and not Path(a.font).is_file():p.error("Cần --font Unicode")
-    synth,voices=local_synth(a.precision)
+    try:
+        synth,voices=local_synth(a.precision,a.download_model,a.engine)
+    except Exception as exc:
+        if not a.download_model:
+            raise RuntimeError("Không khởi động được TTS offline. Kiểm tra cache hoặc dùng --download-model nếu đồng ý tải lần đầu.") from exc
+        raise
     if a.list_voices:
         print(json.dumps(voices,ensure_ascii=False,indent=2));return
-    report=make_voice(project,a.out_dir,synth,a.fps,a.default_voice)
+    default=a.default_voice or {"vieneu-turbo":DEFAULT_VOICE,"vieneu-nano":"Minh Quân","korva":"gia_bao"}[a.engine]
+    report=make_voice(project,a.out_dir,synth,a.fps,default)
     if a.render:
         out=Path(a.out_dir)/"clip.mp4"
         report["video"]=render(load(report["timeline"]),out,a.font,a.width,a.width*16//9,a.fps,report["audio"])
