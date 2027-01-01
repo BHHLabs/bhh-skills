@@ -9,3 +9,5 @@
 @media(max-width:340px){.animation-inline .demo-media-grid{grid-template-columns:1fr}.animation-inline video{max-height:220px}}
 
 .animation-templates .animation-template{margin-top:14px}.animation-template h4{font-size:14px;margin:0 0 6px}.animation-template textarea{width:100%;resize:vertical;font:inherit;font-size:13px;line-height:1.5;padding:10px;min-height:120px;border-radius:8px;background:var(--panel,#8881);color:inherit;border:1px solid var(--line,#aaa5)}.animation-template button{margin-top:6px}.animation-templates p{font-size:13px;margin:8px 0}
+
+#ps-animation-install textarea{width:100%;font:12px/1.5 monospace;background:var(--panel,#8881);color:inherit;padding:9px;border:1px solid var(--line,#aaa5);border-radius:8px;resize:vertical}#ps-animation-install h4{font-size:14px;margin:12px 0 5px}#ps-animation-install code{overflow-wrap:anywhere}

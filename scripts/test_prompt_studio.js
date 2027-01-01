@@ -38,11 +38,19 @@ for(const item of data){
     if(f.choices){assert.ok(f.choices.includes(f.example));assert.equal(new Set(f.choices).size,f.choices.length)}
   }
   const prompt=buildBhhSkillPrompt(item,{values,extra:"Không dùng API trả phí."},"vi","direct");
-  assert.ok(prompt.includes(item.id)&&prompt.includes(item.rule)&&prompt.includes(item.deliverable)&&prompt.includes("tiếng Việt"));
+  if(item.id==="bhh-hoat-hinh-2d-viet"){
+    assert.ok(prompt.startsWith("Dùng hai skill sau để dựng"));
+    assert.ok(prompt.includes("/skills/bhh-hoat-hinh-2d-viet/SKILL.md")&&prompt.includes("/skills/bhh-image-creator/SKILL.md"));
+    assert.ok(prompt.includes("Không mất phí, không giả lập kết quả")&&prompt.includes("tiếng Việt"));
+  }else assert.ok(prompt.includes(item.id)&&prompt.includes(item.rule)&&prompt.includes(item.deliverable)&&prompt.includes("tiếng Việt"));
   for(const v of values)assert.ok(prompt.includes(v));
   assert.ok(!prompt.includes("Thông tin chưa nhập"));
   const partial=buildBhhSkillPrompt(item,{values:[],extra:""},"en","plan");
-  assert.ok(partial.includes("Thông tin chưa nhập")&&partial.includes("tiếng Anh")&&partial.includes("Chỉ lập phương án"));
+  if(item.id==="bhh-hoat-hinh-2d-viet"){
+    assert.ok(partial.includes("Hành trình của một giọt nước")&&partial.includes("tiếng Anh")&&partial.includes("Chỉ lập phương án"));
+    const custom=buildBhhSkillPrompt(item,{values:["Tấm ảnh lúc 5 giờ","6 cảnh"],extra:"Giữ ngoại hình An"},"vi","direct");
+    assert.ok(custom.includes("Tấm ảnh lúc 5 giờ")&&custom.includes("6 cảnh")&&custom.includes("Giữ ngoại hình An")&&!custom.includes("Hành trình của một giọt nước"));
+  }else assert.ok(partial.includes("Thông tin chưa nhập")&&partial.includes("tiếng Anh")&&partial.includes("Chỉ lập phương án"));
   assert.ok(!partial.includes("undefined"));
   count+=2;
 }

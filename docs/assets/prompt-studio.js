@@ -1,5 +1,28 @@
 "use strict";
+const ANIMATION_SKILL_ID="bhh-hoat-hinh-2d-viet";
+function buildAnimationPrompt(current,d,answerLanguage,workMode){
+  const raw=current.fields.map((f,i)=>String((d.values||[])[i]||"").trim());
+  const filled=raw.some(Boolean);
+  const v=filled?raw:current.fields.map(f=>f.example);
+  const topic=v[0],title=topic?(/^video\s/i.test(topic)?topic:"video hoạt hình chủ đề "+topic):"video hoạt hình theo yêu cầu bên dưới";
+  const parts=[
+    "Dùng hai skill sau để dựng "+title+":",
+    "- Hoạt hình: https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md",
+    "- Hình ảnh: https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md",
+    "Đọc nội dung hai SKILL.md và dùng đúng thư mục, script đi kèm. Nếu AI không đọc được GitHub, yêu cầu người dùng cung cấp hai ZIP; không giả vờ đã cài skill.",
+    "Yêu cầu: "+(v[1]||"Lập 4–6 cảnh nối tiếp theo chủ đề, chọn thời lượng và tỉ lệ phù hợp, nêu giả định nếu chưa ấn định. Không tự đổi nội dung quan trọng."),
+    (v[2]||"Vẽ nền, nhân vật và đạo cụ bằng công cụ tạo ảnh thực tế nếu có. Giữ ngoại hình nhất quán; tách lớp, tạo animation pose/keyframe, parallax nếu chọn 2.5D.")+" Không dùng hình khối sơ sài thay tranh minh họa khi có công cụ phù hợp.",
+    v[3]||"Nếu cần giọng, dùng VieNeu-TTS hoặc KorvaTTS offline, chỉ tải model nếu được phép. Căn timeline và phụ đề từ WAV thực; không tạo nhạc hoặc giọng trái phép.",
+    v[4]||"Xuất MP4 dọc 9:16, 1080×1920 nếu môi trường cho phép. Kiểm tra khung đầu, giữa, cuối, phụ đề, âm thanh và FFprobe; nêu rõ những phần chưa kiểm chứng."
+  ];
+  if(!topic)parts.push("Chỉ hỏi chủ đề nếu không thể suy ra từ các yêu cầu đã nhập; không tự thay bằng chủ đề mẫu.");
+  if(String(d.extra||"").trim())parts.push("Yêu cầu thêm: "+String(d.extra).trim());
+  parts.push(workMode==="plan"?"Chỉ lập phương án hoặc bản nháp trong lượt này; không gọi công cụ render hay ghi ra hệ thống bên ngoài.":"Không mất phí, không giả lập kết quả. Nếu thiếu chức năng xử lý ảnh/chuyển động, bổ sung renderer và kiểm thử trong phạm vi được phép trước khi dựng; nếu không thể chạy, báo blocker cụ thể. Bàn giao tệp thật nếu có thể, không chỉ viết kịch bản.");
+  parts.push("Trả lời bằng "+(answerLanguage==="en"?"tiếng Anh":"tiếng Việt")+".");
+  return parts.join("\n\n");
+}
 function buildBhhSkillPrompt(current,d,answerLanguage,workMode){
+  if(current.id===ANIMATION_SKILL_ID)return buildAnimationPrompt(current,d,answerLanguage,workMode);
   const parts=["Hãy sử dụng quy trình "+current.name+" ("+current.id+"). Nếu có SKILL.md đã cài hoặc được cung cấp, áp dụng đúng nội dung; nếu không, dựa vào hướng dẫn bên dưới và không giả đã gọi skill."];
   const entries=current.fields.map((f,i)=>({label:f.vi,value:(d.values[i]||"").trim()})).filter(x=>x.value);
   parts.push("THÔNG TIN CÔNG VIỆC:",...entries.map(x=>"- "+x.label+": "+x.value));
@@ -26,7 +49,7 @@ if(typeof document!=="undefined")(function(){
  function buildSkills(selected){const list=group.value==="all"?data:data.filter(x=>x.category===group.value);skill.replaceChildren(...list.map(x=>option(x.id,x.name)));skill.value=list.some(x=>x.id===selected)?selected:list[0].id}
  function saved(id){if(!drafts.has(id))drafts.set(id,{values:["","",""],extra:""});return drafts.get(id)}
  function capture(){if(!current)return;const d=saved(current.id);d.values=[...fields.querySelectorAll("textarea,select")].map(x=>x.value);d.extra=extra.value}
- function describe(){el("ps-desc").textContent=current.description[lang()];el("ps-source").href="https://github.com/BHHLabs/bhh-skills/blob/main/skills/"+current.id+"/SKILL.md";el("ps-install").href="install.html?skill="+encodeURIComponent(current.id);const demo=el("ps-animation-demo");if(demo){demo.hidden=current.id!=="bhh-hoat-hinh-2d-viet";if(demo.hidden){demo.open=false;demo.querySelectorAll("video").forEach(v=>v.pause())}}const templates=el("ps-animation-templates");if(templates)templates.hidden=current.id!=="bhh-hoat-hinh-2d-viet";}
+ function describe(){el("ps-desc").textContent=current.description[lang()];el("ps-source").href="https://github.com/BHHLabs/bhh-skills/blob/main/skills/"+current.id+"/SKILL.md";el("ps-install").href="install.html?skill="+encodeURIComponent(current.id);const demo=el("ps-animation-demo");if(demo){demo.hidden=current.id!=="bhh-hoat-hinh-2d-viet";if(demo.hidden){demo.open=false;demo.querySelectorAll("video").forEach(v=>v.pause())}}const templates=el("ps-animation-templates");if(templates)templates.hidden=current.id!=="bhh-hoat-hinh-2d-viet";const install=el("ps-animation-install");if(install)install.hidden=current.id!=="bhh-hoat-hinh-2d-viet";}
  function drawFields(){const d=saved(current.id);fields.replaceChildren();current.fields.forEach((f,i)=>{
   const label=document.createElement("label"),span=document.createElement("span"),ta=document.createElement(f.choices?"select":"textarea");
   span.textContent=f[lang()];ta.id="ps-input-"+i;if(f.choices){ta.append(option("",tr("Chọn nếu phù hợp","Select if applicable")),...f.choices.map(x=>option(x,x)))}else{ta.rows=3;ta.placeholder=f.example}ta.value=d.values[i]||"";ta.addEventListener("input",()=>{capture();generate()});label.append(span,ta);fields.append(label)
@@ -45,7 +68,7 @@ if(typeof document!=="undefined")(function(){
  el("ps-download").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([out.value],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=current.id+"-prompt.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=tr("Đã yêu cầu tải tệp TXT.","TXT download requested.")});
  el("lang").addEventListener("click",()=>{capture();const id=current.id,g=group.value,old=out.value,wasManual=manual;buildGroups(g);buildSkills(id);drawFields();if(wasManual){out.value=old;manual=true}else generate();extra.placeholder=tr("Ví dụ: không dùng API trả phí; chỉ sửa bản sao…","Example: no paid API; edit a copy only…")});
  const initial=new URLSearchParams(location.search).get("skill");
- document.querySelectorAll(".ps-template-copy").forEach(b=>b.addEventListener("click",async()=>{const source=el(b.dataset.promptId),msg=el("ps-animation-copy-status");try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(source.value);msg.textContent=tr("Đã sao chép prompt mẫu.","Template copied.")}catch{source.focus();source.select();try{if(document.execCommand("copy")){msg.textContent=tr("Đã sao chép prompt mẫu.","Template copied.");return}}catch{}msg.textContent=tr("Đã chọn prompt; hãy bấm sao chép.","Prompt selected; copy manually.")}}));
+ document.querySelectorAll(".ps-template-copy").forEach(b=>b.addEventListener("click",async()=>{const source=el(b.dataset.promptId),msg=el(b.dataset.promptId==="ps-animation-install-cmd"?"ps-install-copy-status":"ps-animation-copy-status");try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(source.value);msg.textContent=tr("Đã sao chép prompt mẫu.","Template copied.")}catch{source.focus();source.select();try{if(document.execCommand("copy")){msg.textContent=tr("Đã sao chép prompt mẫu.","Template copied.");return}}catch{}msg.textContent=tr("Đã chọn prompt; hãy bấm sao chép.","Prompt selected; copy manually.")}}));
  buildGroups();buildSkills(initial);selectSkill();
  extra.placeholder=tr("Ví dụ: không dùng API trả phí; chỉ sửa bản sao…","Example: no paid API; edit a copy only…")
 })();

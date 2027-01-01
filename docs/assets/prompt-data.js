@@ -897,29 +897,29 @@ const BHH_PROMPT_DATA = [
     },
     "fields": [
       {
-        "vi": "Câu chuyện và đối tượng",
-        "en": "Story and audience",
-        "example": "Bạn nhỏ đi chợ nổi quên giỏ, clip vui cho gia đình."
+        "vi": "Chủ đề và đối tượng",
+        "en": "Topic and audience",
+        "example": "video hoạt hình khoa học 2.5D chủ đề Hành trình của một giọt nước"
       },
       {
-        "vi": "Thời lượng và bối cảnh",
-        "en": "Duration and setting",
-        "example": "15 giây, 9:16, 3 cảnh chợ nổi và sân quê."
+        "vi": "Thời lượng, tỉ lệ và diễn biến cảnh",
+        "en": "Duration, aspect ratio and scene sequence",
+        "example": "Video dọc 9:16, 45–60 giây, gồm sáu cảnh nối tiếp: Mặt Trời làm nóng biển, nước bốc hơi, hơi nước ngưng tụ thành mây, mưa rơi, nước chảy qua sông suối về biển, vòng tuần hoàn bắt đầu lại."
       },
       {
-        "vi": "Nhân vật và chuyển động",
-        "en": "Characters and motion",
-        "example": "Vẽ nền, sprite Nam/Mai và 4–8 pose đi bộ; khai báo FPS, cycle, action_track, keyframes; camera 2.5D, giữ ngoại hình."
+        "vi": "Hình ảnh, asset và chuyển động",
+        "en": "Artwork, assets and motion",
+        "example": "Vẽ bối cảnh và nhân vật giọt nước bằng công cụ tạo ảnh thực tế nếu có, phong cách hoạt hình điện ảnh 2D, màu sắc hài hòa, chi tiết rõ nét. Tách nền, nhân vật và đạo cụ thành các lớp, giữ thiết kế nhất quán, tạo parallax và chuyển động camera mượt. Vẽ bộ pose cho động tác cần chuyển động chân tay."
       },
       {
         "vi": "Giọng đọc và phụ đề",
-        "en": "Narration and captions",
-        "example": "Giọng nữ miền Nam bằng TTS offline; tạo WAV riêng từng câu và căn phụ đề."
+        "en": "Voice and captions",
+        "example": "Tạo thuyết minh tiếng Việt bằng VieNeu-TTS hoặc KorvaTTS offline, căn thời gian và phụ đề từ WAV thực."
       },
       {
         "vi": "Đầu ra và nghiệm thu",
         "en": "Output and verification",
-        "example": "MP4 H.264 720×1280, 24 FPS; kiểm FFprobe và xem nhiều khung."
+        "example": "Kiểm chứng kiến thức khoa học, xuất MP4 1080×1920 nếu chạy được, xem khung đầu/giữa/cuối và kiểm FFprobe."
       }
     ],
     "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera, bộ ảnh nền/sprite/đạo cụ, pose chuyển động, action_track/keyframes và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
