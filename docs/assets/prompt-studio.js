@@ -9,9 +9,10 @@ function buildAnimationPrompt(current,d,answerLanguage,workMode){
     "Dùng hai skill sau để dựng "+title+":",
     "- Hoạt hình: https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md",
     "- Hình ảnh: https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md",
-    "Đọc nội dung hai SKILL.md và dùng đúng thư mục, script đi kèm. Nếu AI không đọc được GitHub, yêu cầu người dùng cung cấp hai ZIP; không giả vờ đã cài skill.",
+    "Đọc nội dung hai SKILL.md và dùng đúng thư mục, script đi kèm. Nếu AI không đọc được GitHub, dùng bản TXT hướng dẫn hoặc yêu cầu người dùng đính kèm hai ZIP. TXT cung cấp hướng dẫn, ZIP có mã/script. Không giả vờ đã cài hoặc chạy skill.",
     "Yêu cầu: "+(v[1]||"Lập 4–6 cảnh nối tiếp theo chủ đề, chọn thời lượng và tỉ lệ phù hợp, nêu giả định nếu chưa ấn định. Không tự đổi nội dung quan trọng."),
     (v[2]||"Vẽ nền, nhân vật và đạo cụ bằng công cụ tạo ảnh thực tế nếu có. Giữ ngoại hình nhất quán; tách lớp, tạo animation pose/keyframe, parallax nếu chọn 2.5D.")+" Không dùng hình khối sơ sài thay tranh minh họa khi có công cụ phù hợp.",
+    "Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Chỉ giữ tiêu đề mở đầu ở 2–3 giây đầu và phụ đề tiếng Việt sạch ở phía dưới.",
     v[3]||"Nếu cần giọng, dùng VieNeu-TTS hoặc KorvaTTS offline, chỉ tải model nếu được phép. Căn timeline và phụ đề từ WAV thực; không tạo nhạc hoặc giọng trái phép.",
     v[4]||"Xuất MP4 dọc 9:16, 1080×1920 nếu môi trường cho phép. Kiểm tra khung đầu, giữa, cuối, phụ đề, âm thanh và FFprobe; nêu rõ những phần chưa kiểm chứng."
   ];
