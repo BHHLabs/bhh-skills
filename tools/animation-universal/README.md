@@ -1,6 +1,6 @@
 # BHH Animation Universal
 
-Gói cài chung Hoạt Hình 2D/2.5D Việt v0.5.1 và Image Creator v0.2.1, không chứa model TTS nặng hoặc API key. Có hai thư mục skill theo chuẩn mở và TXT hướng dẫn dùng cho AI không mở được GitHub.
+Gói cài chung Hoạt Hình 2D/2.5D Việt v0.5.2 và Image Creator v0.2.1, không chứa model TTS nặng hoặc API key. Có hai thư mục skill theo chuẩn mở và TXT hướng dẫn dùng cho AI không mở được GitHub.
 
 ## Cài nhanh trên máy có coding agent
 
@@ -26,3 +26,7 @@ Hướng dẫn chi tiết và nguồn chính thức nằm trong thư mục Hoạ
 ## Prompt Gemini sau khi cài hai skill
 
 Mở GEMINI-PROMPT.txt trong gói, thay [ĐIỀN CHỦ ĐỀ KHOA HỌC] bằng nội dung thực. Prompt này chỉ yêu cầu kịch bản, bộ prompt ảnh và timeline; không tự yêu cầu render MP4.
+
+## Chọn giọng nhanh
+
+TXT và skill có bảng 46 preset theo engine, mã giọng và ví dụ. AI chọn trực tiếp, không cần tra VieNeu hoặc Korva. Khi sinh WAV vẫn phải có engine và model thực, không kèm trọng số trong ZIP.

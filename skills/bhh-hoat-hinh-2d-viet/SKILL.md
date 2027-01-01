@@ -2,7 +2,7 @@
 name: bhh-hoat-hinh-2d-viet
 description: Lập kịch bản và dựng MP4 hoạt hình 2D hoặc 2.5D dọc 9:16 bằng mã và bộ ảnh minh họa, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, animation theo pose, keyframe và chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
 metadata:
-  version: 0.5.1
+  version: 0.5.2
   author: BHH Labs
 ---
 
@@ -18,7 +18,7 @@ Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https:/
 
 - **Kịch bản:** giao lời kể và storyboard nếu người dùng chỉ muốn kế hoạch.
 - **Dựng mẫu:** chạy renderer để giao MP4 thật có hình chuyển động và phụ đề.
-- **Dựng có giọng:** dùng VieNeu-TTS v3 Turbo/Nano hoặc KorvaTTS ngoại tuyến qua `scripts/voice.py`, hoặc nhập giọng hợp lệ. Chỉ dùng preset được phép; không clone giọng. Cài mô hình riêng khi người dùng đồng ý tải lần đầu, không gọi API trả phí.
+- **Dựng có giọng:** dùng VieNeu-TTS v3 Turbo/Nano hoặc KorvaTTS ngoại tuyến qua `scripts/voice.py`, hoặc nhập giọng hợp lệ. Chọn trực tiếp từ [danh mục 46 preset theo engine](references/voices.md) hoặc assets/voice-catalog.json, kiểm mã bằng scripts/voice_catalog.py; không cần tra website. Chỉ dùng preset được phép; không clone giọng. Cài mô hình riêng khi người dùng đồng ý tải lần đầu, không gọi API trả phí.
 - Nếu cần nhân vật/bối cảnh ngoài 5 mẫu có sẵn, bổ sung mã vẽ và kiểm thử; không coi bản mẫu như giới hạn sáng tạo.
 
 ## Quy trình thực tế
