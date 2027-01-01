@@ -6,11 +6,11 @@
 
 BHH Skills cung cấp các hướng dẫn AI có thể sử dụng lại. Bạn có thể chọn đúng kỹ năng cho nhu cầu của mình, từ soạn giáo án, luyện tập và ra đề đến lập trình, thiết kế website, viết truyện và quản lý công việc.
 
-**28 skill Community · 8 gói giáo dục · 4 cấp học · MIT License**
+**29 skill Community · 8 gói giáo dục · 4 cấp học · MIT License**
 
 ## Bắt đầu nhanh
 
-- [Tạo prompt mẫu cho 28 skill Community](https://bhhlabs.github.io/bhh-skills/prompt-studio.html): chọn công việc, điền dữ kiện, sao chép hoặc tải TXT. Nội dung tạo cục bộ, không tự gọi AI.
+- [Tạo prompt mẫu cho 29 skill Community](https://bhhlabs.github.io/bhh-skills/prompt-studio.html): chọn công việc, điền dữ kiện, sao chép hoặc tải TXT. Nội dung tạo cục bộ, không tự gọi AI.
 
 - Dùng **ChatGPT, Claude hoặc Gemini**: mở skill cần dùng, sao chép toàn bộ SKILL.md vào cuộc trò chuyện mới. Nếu tài khoản có tính năng lưu kỹ năng, bạn có thể lưu rồi thử trong chat khác.
 - Dùng **Claude Code, Codex hoặc Antigravity**: xem [hướng dẫn cài đặt theo nền tảng](docs/multi-agent-install.md).
@@ -51,7 +51,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 
 ## BHH Community · v1.8.0
 
-**28 kỹ năng miễn phí** giúp bạn làm việc có phương pháp, từ ý tưởng đến kết quả. Thư viện gồm bốn nhóm:
+**29 kỹ năng miễn phí** giúp bạn làm việc có phương pháp, từ ý tưởng đến kết quả. Thư viện gồm bốn nhóm:
 
 | Nhóm | Công việc |
 | --- | --- |
@@ -60,7 +60,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | Tri thức & chatbot | Quản lý ngữ cảnh, khai thác tài liệu, thiết kế chatbot và theo dõi thông tin thị trường. |
 | Sáng tạo | Viết văn bản, phát triển truyện, lập kịch bản, thiết kế ảnh và dựng video. |
 
-[Bảng chọn đúng skill theo công việc](docs/skill-routing.md) · [Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 28 skill](#all-28-community-skills--danh-mục-28-skill-miễn-phí)
+[Bảng chọn đúng skill theo công việc](docs/skill-routing.md) · [Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 29 skill](#all-29-community-skills--danh-mục-29-skill-miễn-phí)
 
 ### Kỹ năng nổi bật
 
@@ -94,7 +94,7 @@ Chọn cách phù hợp với ứng dụng AI của bạn. Các gói Giáo dục
 
 > Việc cài trực tiếp tùy phiên bản và tài khoản AI; chưa kiểm thử trên mọi nền tảng. Nếu không có chức năng cài skill, dùng cách dán SKILL.md vào chat.
 
-## All 28 Community skills / Danh mục 28 skill miễn phí
+## All 29 Community skills / Danh mục 29 skill miễn phí
 
 [Development / Lập trình](#development--lập-trình) · [Agents & automation / Agent và tự động hóa](#agents--automation--agent-và-tự-động-hóa) · [Knowledge & chatbot / Tri thức và chatbot](#knowledge--chatbot--tri-thức-và-chatbot) · [Creative / Sáng tạo](#creative--sáng-tạo)
 
@@ -107,6 +107,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | [BHH Developer Workflow](skills/bhh-developer-workflow/SKILL.md) | 1.0.1 | Change plans, code review and test evidence | Lập kế hoạch sửa code, kiểm duyệt và kiểm thử |
 | [BHH Agent Debugger](skills/bhh-agent-debugger/SKILL.md) | 1.0.1 | Reproduce, diagnose, fix and verify agent defects | Tái hiện, chẩn đoán, sửa lỗi và kiểm tra hồi quy |
 | [BHH Skill Doctor](skills/bhh-skill-doctor/SKILL.md) | 0.2.1 | Read-only static audit of agent skills | Rà soát tĩnh cấu trúc và rủi ro skill |
+| [BHH MCP Inspector](skills/bhh-mcp-inspector/SKILL.md) | 0.1.0 | Offline review of MCP tool schemas, risk hints and contract drift | Rà soát ngoại tuyến schema, gợi ý rủi ro và thay đổi hợp đồng MCP |
 | [BHH Local Deployer](skills/bhh-local-deployer/SKILL.md) | 1.0.1 | Local setup, start/stop and recovery runbooks | Cài đặt, chạy/dừng và khôi phục cục bộ |
 | [BHH Code Loop Community](skills/bhh-code-loop-community/SKILL.md) | 1.0.0 | Measured code optimization and regression testing | Tối ưu mã nguồn có đo lường, kiểm thử hồi quy |
 | [BHH Web Studio Community](skills/bhh-web-studio-community/SKILL.md) | 1.3.3 | UI/UX research, palettes, icons, PHP and assistant widgets | Nghiên cứu UI/UX, bảng màu, icon, PHP và trợ lý web |
