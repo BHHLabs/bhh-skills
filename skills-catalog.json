@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 28,
+  "count": 29,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -310,6 +310,17 @@
         "vi": "Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline"
       },
       "entrypoint": "skills/bhh-hoat-hinh-2d-viet/SKILL.md"
+    },
+    {
+      "id": "bhh-voice-studio",
+      "name": "BHH Voice Studio",
+      "version": "0.1.0",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Vietnamese offline voiceover, 46 preset choices, WAV and timed SRT",
+        "vi": "Giọng Việt offline, 46 lựa chọn preset, xuất WAV và SRT đồng bộ"
+      },
+      "entrypoint": "skills/bhh-voice-studio/SKILL.md"
     }
   ]
 }

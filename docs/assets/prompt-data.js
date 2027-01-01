@@ -907,23 +907,57 @@ const BHH_PROMPT_DATA = [
         "example": "Video dọc 9:16, 45–60 giây, gồm sáu cảnh nối tiếp: Mặt Trời làm nóng biển, nước bốc hơi, hơi nước ngưng tụ thành mây, mưa rơi, nước chảy qua sông suối về biển, vòng tuần hoàn bắt đầu lại."
       },
       {
-        "vi": "Hình ảnh, asset và chuyển động",
-        "en": "Artwork, assets and motion",
-        "example": "Vẽ bối cảnh và nhân vật giọt nước bằng công cụ tạo ảnh thực tế nếu có, phong cách hoạt hình điện ảnh 2D, màu sắc hài hòa, chi tiết rõ nét. Tách nền, nhân vật và đạo cụ thành các lớp, giữ thiết kế nhất quán, tạo parallax và chuyển động camera mượt. Vẽ bộ pose cho động tác cần chuyển động chân tay."
+        "vi": "Đạo cụ, nhân vật và chuyển động",
+        "en": "Props, characters and motion",
+        "example": "Giữ nhân vật và đạo cụ nhất quán, tạo parallax và chuyển động camera mượt. Bổ sung pose cho động tác cần chuyển động chân tay."
       },
       {
         "vi": "Giọng đọc và phụ đề",
         "en": "Voice and captions",
-        "example": "Tạo thuyết minh tiếng Việt bằng VieNeu-TTS hoặc KorvaTTS offline, căn thời gian và phụ đề từ WAV thực."
+        "example": "Tạo thuyết minh tiếng Việt thật, ưu tiên VieNeu-TTS v3 Turbo offline; Nano cho máy yếu, KorvaTTS nếu VieNeu không khả dụng. Căn phụ đề theo WAV thực."
       },
       {
         "vi": "Đầu ra và nghiệm thu",
         "en": "Output and verification",
-        "example": "Kiểm chứng kiến thức khoa học, xuất MP4 1080×1920 nếu chạy được, xem khung đầu/giữa/cuối và kiểm FFprobe."
+        "example": "Xuất MP4 dọc 9:16 có tiếng, 30fps; kiểm tra đầu/giữa/cuối và FFprobe xác nhận có luồng audio."
       }
     ],
     "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera, bộ ảnh nền/sprite/đạo cụ, pose chuyển động, action_track/keyframes và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
     "deliverable": "Kịch bản/timeline, ảnh xem trước, MP4 thật nếu môi trường hỗ trợ, kết quả FFprobe và những phần chưa kiểm chứng."
+  },
+  {
+    "id": "bhh-voice-studio",
+    "name": "BHH Voice Studio",
+    "category": "Creative / Sáng tạo",
+    "description": {
+      "en": "Vietnamese offline voiceover, 46 preset choices, WAV and timed SRT",
+      "vi": "Giọng Việt offline, 46 lựa chọn preset, xuất WAV và SRT đồng bộ"
+    },
+    "fields": [
+      {
+        "vi": "Nội dung lời đọc",
+        "en": "Narration text",
+        "example": "Xin chào các bạn! Hôm nay chúng ta tìm hiểu vòng tuần hoàn nước."
+      },
+      {
+        "vi": "Engine và giọng",
+        "en": "Engine and voice",
+        "example": "VieNeu-TTS Turbo, Thiện Minh",
+        "choices": [
+          "VieNeu-TTS Turbo, Thiện Minh",
+          "VieNeu-TTS Turbo, Trúc Ly",
+          "VieNeu-TTS Nano, Minh Quân",
+          "KorvaTTS, gia_bao"
+        ]
+      },
+      {
+        "vi": "Đầu ra và yêu cầu",
+        "en": "Output and requirements",
+        "example": "WAV mono 48kHz, SRT đúng mốc WAV; không clone giọng, không mất phí."
+      }
+    ],
+    "rule": "Ưu tiên model VieNeu Turbo. Dùng danh mục 46 preset trong assets/voice-catalog.json, chọn mã hợp lệ theo engine, kiểm cache và phụ thuộc trước khi tạo giọng. Chỉ tải model nếu được phép, không tự đổi giọng, không gọi API trả phí. Chia câu 1–150 ký tự; đo WAV thật, kiểm phụ đề, nghe lại. TXT không có runtime thì báo rõ không thể xuất WAV.",
+    "deliverable": "WAV thật, WAV từng câu, SRT và report.json; ghi engine, giọng, thời lượng, giới hạn và kết quả kiểm tra thực."
   }
 ];
 if(typeof module==="object"&&module.exports)module.exports=BHH_PROMPT_DATA;

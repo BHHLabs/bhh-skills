@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bhh-skills-community",
-  "version": "1.8.0",
-  "description": "28 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog."
+  "version": "1.9.0",
+  "description": "29 free AI agent skills for development, automation, knowledge and creative workflows. English/Vietnamese catalog."
 }

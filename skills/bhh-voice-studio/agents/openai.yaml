@@ -1,0 +1,4 @@
+interface:
+  display_name: BHH Voice Studio
+  short_description: Chọn giọng Việt offline, xuất WAV và phụ đề SRT
+  default_prompt: "Dùng $bhh-voice-studio tạo lời đọc tiếng Việt với VieNeu-TTS, chọn preset hợp lệ, xuất WAV và SRT từ âm thanh thật nếu chạy được."

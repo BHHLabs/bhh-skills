@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""BHH's CPU TTS orchestration for licensed upstream preset models."""
+import argparse, importlib.metadata, json, math, os, shutil, struct, subprocess, tempfile, wave
+from pathlib import Path
+from voice_catalog import load_catalog, resolve
+
+RATE=48000
+GAP=RATE//5
+MAX_SPEECH=60*RATE
+ENGINES=("vieneu-turbo","vieneu-nano","korva")
+
+def get_engine(name, allow_download=False, precision="fp32"):
+    # No external API. Require explicit download permission; offline flags before imports.
+    os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
+    if not allow_download:
+        os.environ["HF_HUB_OFFLINE"]="1"
+    try:
+        import onnxruntime
+        onnxruntime.disable_telemetry_events()
+    except (ImportError,AttributeError) as exc:
+        raise RuntimeError("ONNX Runtime telemetry control unavailable; engine not initialized.") from exc
+    if name=="korva":
+        from korvatts import TTS
+        os.environ["KORVATTS_HF_REPO"]="dogenthq/KorvaTTS"
+        engine=TTS(device="cpu",num_threads=2)
+        names=set(engine.list_voices())
+        def make(text,voice,path):
+            if voice not in names:raise ValueError("Preset missing from runtime: "+voice)
+            samples,_=engine.synthesize(text,voice=voice,lang="vi",total_steps=16)
+            engine.save_audio(samples,str(path))
+        return make,names
+    if name not in ENGINES:raise ValueError("Unknown engine")
+    from vieneu import Vieneu
+    model=Vieneu(mode="v3nano",threads=2) if name=="vieneu-nano" else Vieneu(mode="v3turbo",backend="onnx",device="cpu",precision=precision,threads=2)
+    names=dict(model.list_preset_voices())
+    def make(text,voice,path):
+        if voice not in names and voice not in names.values():raise ValueError("Preset missing from runtime: "+voice)
+        model.save(model.infer(text,voice=names.get(voice,voice)),str(path))
+    return make,set(names)|set(names.values())
+
+def validate_lines(rows,engine):
+    if not isinstance(rows,list) or not 1<=len(rows)<=300:
+        raise ValueError("Use 1–300 dialogue lines.")
+    default=load_catalog()["engines"][engine]["default"]
+    result=[]
+    for row in rows:
+        if not isinstance(row,dict) or set(row)-{"text","voice","speaker"}:
+            raise ValueError("Only text, voice and speaker accepted.")
+        t=row.get("text")
+        if not isinstance(t,str) or not 1<=len(t.strip())<=150:
+            raise ValueError("Each line must have 1–150 characters; split long text.")
+        voice=resolve(engine,row.get("voice",default))
+        speaker=row.get("speaker","")
+        if not isinstance(speaker,str) or len(speaker)>80:raise ValueError("Invalid speaker")
+        result.append({"text":t.strip(),"voice":voice,"speaker":speaker})
+    return result
+
+def decode_pcm(path):
+    raw=subprocess.check_output(["ffmpeg","-hide_banner","-loglevel","error","-i",str(path),"-map","0:a:0","-t","61","-ac","1","-ar",str(RATE),"-f","s16le","pipe:1"],timeout=120)
+    if len(raw)%2 or not RATE//5<=len(raw)//2<=MAX_SPEECH:
+        raise ValueError("Invalid WAV duration")
+    if max(abs(x[0]) for x in struct.iter_unpack("<h",raw))<100:
+        raise ValueError("WAV nearly silent")
+    return raw
+
+def format_srt(seconds):
+    ms=round(seconds*1000);h,ms=divmod(ms,3600000);m,ms=divmod(ms,60000);s,ms=divmod(ms,1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+def build(rows,engine,out,synth):
+    lines=validate_lines(rows,engine);out=Path(out)
+    if out.exists():raise FileExistsError(out)
+    if not shutil.which("ffmpeg"):raise RuntimeError("Install FFmpeg first.")
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        root=Path(tmp);stage=root/"result";stage.mkdir();parts=stage/"lines";parts.mkdir()
+        cues=[];cursor=0
+        with wave.open(str(stage/"voice.wav"),"wb") as wav:
+            wav.setnchannels(1);wav.setsampwidth(2);wav.setframerate(RATE)
+            for i,line in enumerate(lines,1):
+                target=root/f"raw-{i}.wav"
+                synth(line["text"],line["voice"],target)
+                pcm=decode_pcm(target);n=len(pcm)//2
+                if cursor+n>RATE*3600:raise ValueError("Total output over 1 hour")
+                with wave.open(str(parts/f"{i:03d}.wav"),"wb") as w:
+                    w.setnchannels(1);w.setsampwidth(2);w.setframerate(RATE);w.writeframes(pcm)
+                cues.append({**line,"start":cursor/RATE,"end":(cursor+n)/RATE})
+                wav.writeframesraw(pcm);cursor+=n
+                if i<len(lines):wav.writeframesraw(bytes(GAP*2));cursor+=GAP
+        subtitle="\n\n".join(f"{i}\n{format_srt(c['start'])} --> {format_srt(c['end'])}\n{c['text']}" for i,c in enumerate(cues,1))+"\n"
+        (stage/"subtitles.srt").write_text(subtitle,encoding="utf-8")
+        report={"engine":engine,"seconds":cursor/RATE,"sample_rate":RATE,"lines":cues,"status":"WAV generated by supplied engine; listen before release"}
+        (stage/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        if out.exists():raise FileExistsError(out)
+        os.rename(stage,out)
+    return {**report,"output":str(out)}
+
+def preflight(engine):
+    package="korvatts" if engine=="korva" else "vieneu"
+    versions={}
+    for name in [package,"onnxruntime","huggingface-hub"]:
+        try:versions[name]=importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:versions[name]=None
+    return {"engine":engine,"versions":versions,"ffmpeg":bool(shutil.which("ffmpeg")),"model_cache_verified":False,"network_checked":False,"note":"Metadata only; no TTS initialized."}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--engine",choices=ENGINES,default="vieneu-turbo")
+    p.add_argument("--preflight",action="store_true")
+    p.add_argument("--catalog",action="store_true")
+    p.add_argument("--list-voices",action="store_true",help="Initialize actual model and list its preset IDs")
+    p.add_argument("--allow-download",action="store_true",help="Explicit permission to retrieve weights on first run")
+    p.add_argument("--precision",choices=("fp32","int8"),default="fp32")
+    group=p.add_mutually_exclusive_group()
+    group.add_argument("--text")
+    group.add_argument("--dialogue",help="JSON array of text, voice, optional speaker")
+    p.add_argument("--voice")
+    p.add_argument("--out")
+    a=p.parse_args()
+    if a.catalog:
+        result=load_catalog()["engines"][a.engine]
+    elif a.preflight:
+        result=preflight(a.engine)
+    else:
+        if not a.list_voices and (not a.out or (a.text is None and not a.dialogue)):p.error("Provide --text/--dialogue and --out.")
+        rows=None
+        if not a.list_voices:
+            if Path(a.out).exists():p.error("Refusing overwrite.")
+            if not shutil.which("ffmpeg"):p.error("Install FFmpeg.")
+            rows=json.loads(Path(a.dialogue).read_text(encoding="utf-8")) if a.dialogue else [{"text":a.text,**({"voice":a.voice} if a.voice else {})}]
+            rows=validate_lines(rows,a.engine)
+        synth,names=get_engine(a.engine,a.allow_download,a.precision)
+        if a.list_voices:result={"engine":a.engine,"voices":sorted(names)}
+        else:
+            missing={x["voice"] for x in rows}-set(names)
+            if missing:p.error("Missing runtime presets: "+", ".join(sorted(missing)))
+            result=build(rows,a.engine,a.out,synth)
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()

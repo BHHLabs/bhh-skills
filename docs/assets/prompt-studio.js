@@ -15,19 +15,17 @@ function buildAnimationPrompt(current,d,answerLanguage,workMode){
   const v=filled?raw:current.fields.map(f=>f.example);
   const topic=v[0],title=topic?(/^video\s/i.test(topic)?topic:"video hoạt hình chủ đề "+topic):"video hoạt hình theo yêu cầu bên dưới";
   const parts=[
-    "Dùng hai skill sau để dựng "+title+":",
-    "- Hoạt hình: https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md",
-    "- Hình ảnh: https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md",
-    "Đọc nội dung hai SKILL.md và dùng đúng thư mục, script đi kèm. Nếu AI không đọc được GitHub, dùng bản TXT hướng dẫn hoặc yêu cầu người dùng đính kèm hai ZIP. TXT cung cấp hướng dẫn, ZIP có mã/script. Không giả vờ đã cài hoặc chạy skill.",
+    "Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md dựng "+title+".",
+    "Đọc SKILL.md và dùng đúng script. Nếu không đọc được GitHub, đính kèm TXT hướng dẫn hoặc ZIP hoạt hình; không giả vờ đã cài/chạy.",
     "Yêu cầu: "+(v[1]||"Lập 4–6 cảnh nối tiếp theo chủ đề, chọn thời lượng và tỉ lệ phù hợp, nêu giả định nếu chưa ấn định. Không tự đổi nội dung quan trọng."),
-    (v[2]||"Vẽ nền, nhân vật và đạo cụ bằng công cụ tạo ảnh thực tế nếu có. Giữ ngoại hình nhất quán; tách lớp, tạo animation pose/keyframe, parallax nếu chọn 2.5D.")+" Không dùng hình khối sơ sài thay tranh minh họa khi có công cụ phù hợp.",
+    v[2]||"Bổ sung đạo cụ, giữ nhân vật nhất quán và tạo timeline với chuyển động pose/keyframe, parallax nếu chọn 2.5D. Không biến phim thành slide tĩnh.",
     animationTitlePolicy(d),
-    v[3]||"Nếu cần giọng, dùng VieNeu-TTS hoặc KorvaTTS offline, chỉ tải model nếu được phép. Căn timeline và phụ đề từ WAV thực; không tạo nhạc hoặc giọng trái phép.",
-    v[4]||"Xuất MP4 dọc 9:16, 1080×1920 nếu môi trường cho phép. Kiểm tra khung đầu, giữa, cuối, phụ đề, âm thanh và FFprobe; nêu rõ những phần chưa kiểm chứng."
+    v[3]||"Tạo thuyết minh tiếng Việt thật, ưu tiên VieNeu-TTS v3 Turbo offline; Nano cho máy yếu, KorvaTTS nếu VieNeu không khả dụng. Chỉ tải model nếu được phép, căn phụ đề theo WAV thật.",
+    v[4]||"Xuất MP4 9:16 có tiếng, 30fps nếu chạy được; kiểm tra khung đầu/giữa/cuối, phụ đề và FFprobe xác nhận có luồng audio."
   ];
   if(!topic)parts.push("Chỉ hỏi chủ đề nếu không thể suy ra từ các yêu cầu đã nhập; không tự thay bằng chủ đề mẫu.");
   if(String(d.extra||"").trim())parts.push("Yêu cầu thêm: "+String(d.extra).trim());
-  parts.push(workMode==="plan"?"Chỉ lập phương án hoặc bản nháp trong lượt này; không gọi công cụ render hay ghi ra hệ thống bên ngoài.":"Không mất phí, không giả lập kết quả. Nếu thiếu chức năng xử lý ảnh/chuyển động, bổ sung renderer và kiểm thử trong phạm vi được phép trước khi dựng; nếu không thể chạy, báo blocker cụ thể. Bàn giao tệp thật nếu có thể, không chỉ viết kịch bản.");
+  parts.push(workMode==="plan"?"Chỉ lập phương án hoặc bản nháp trong lượt này; không gọi công cụ render hay ghi ra hệ thống bên ngoài.":"Không mất phí, không giả lập kết quả. Nếu thiếu tính năng chuyển động, bổ sung renderer và kiểm thử trong phạm vi được phép; nếu không thể tạo WAV/MP4, báo blocker cụ thể, không xuất bản im tiếng như đã hoàn tất. Bàn giao tệp thật nếu có thể, không chỉ viết kịch bản.");
   parts.push("Trả lời bằng "+(answerLanguage==="en"?"tiếng Anh":"tiếng Việt")+".");
   return parts.join("\n\n");
 }
