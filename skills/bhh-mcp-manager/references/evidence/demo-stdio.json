@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "server": "demo-stdio",
+  "transport": "stdio",
+  "connected": true,
+  "protocol": "2025-11-25",
+  "ping": true,
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "authorization": "not_granted",
+  "pages": 2,
+  "inspector": {
+    "version": 1,
+    "tool_count": 2,
+    "findings": [],
+    "drift": null,
+    "authorization": "not_granted",
+    "manual_review_required": true
+  },
+  "elapsed_ms": 203
+}
