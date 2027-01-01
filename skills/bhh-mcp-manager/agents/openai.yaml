@@ -1,0 +1,4 @@
+interface:
+  display_name: "BHH MCP Manager"
+  short_description: "Probe approved MCP connections and inspect tools"
+  default_prompt: "Use $bhh-mcp-manager to test my approved MCP connection without calling any target tools."

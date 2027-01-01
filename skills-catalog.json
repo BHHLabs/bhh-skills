@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 28,
+  "count": 29,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -79,6 +79,17 @@
         "vi": "Tích hợp API/MCP/CLI và đối soát thao tác ghi"
       },
       "entrypoint": "skills/bhh-tool-integrator/SKILL.md"
+    },
+    {
+      "id": "bhh-mcp-manager",
+      "name": "BHH MCP Manager",
+      "version": "0.1.0",
+      "category": "Agents & automation / Agent và tự động hóa",
+      "description": {
+        "en": "Manage and probe approved MCP connections; inspect tools offline after discovery",
+        "vi": "Quản lý và kiểm thử kết nối MCP đã duyệt; rà danh mục tool bằng Inspector"
+      },
+      "entrypoint": "skills/bhh-mcp-manager/SKILL.md"
     },
     {
       "id": "bhh-agent-evaluator",

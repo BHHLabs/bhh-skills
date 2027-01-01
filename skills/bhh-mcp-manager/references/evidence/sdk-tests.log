@@ -1,0 +1,8 @@
+test_sdk_http_json (test_sdk_interop.SDKInteropTests.test_sdk_http_json) ... ok
+test_sdk_http_sse (test_sdk_interop.SDKInteropTests.test_sdk_http_sse) ... ok
+test_sdk_stdio (test_sdk_interop.SDKInteropTests.test_sdk_stdio) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.418s
+
+OK

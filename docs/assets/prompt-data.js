@@ -196,6 +196,34 @@ const BHH_PROMPT_DATA = [
     "deliverable": "Hợp đồng API, ví dụ payload giả, bảng mã lỗi, retry/idempotency và test."
   },
   {
+    "id": "bhh-mcp-manager",
+    "name": "BHH MCP Manager",
+    "category": "Agents & automation / Agent và tự động hóa",
+    "description": {
+      "en": "Manage and probe approved MCP connections; inspect tools offline after discovery",
+      "vi": "Quản lý và kiểm thử kết nối MCP đã duyệt; rà danh mục tool bằng Inspector"
+    },
+    "fields": [
+      {
+        "vi": "Môi trường, config và alias đã duyệt",
+        "en": "Environment, config and approved alias",
+        "example": "Windows 11 hoặc Termux, Python 3.10+, examples/servers.json, alias demo-stdio."
+      },
+      {
+        "vi": "Transport và phạm vi kết nối",
+        "en": "Transport and connection scope",
+        "example": "STDIO server demo do tôi tin cậy; chỉ initialize, ping và tools/list, không gọi tool."
+      },
+      {
+        "vi": "Tiêu chí nghiệm thu và baseline (nếu có)",
+        "en": "Acceptance criteria and optional baseline",
+        "example": "Kiểm phiên bản, ping, đủ trang, schema, risk hints và drift nếu có snapshot cùng server đã xác minh."
+      }
+    ],
+    "rule": "Kiểm config offline trước. Chỉ kết nối một alias do người dùng duyệt, từ xa cần HTTPS và phê duyệt riêng; không dán token hoặc dữ liệu thô, không cài server, không gọi tools/call, không tự cấp quyền. Nếu chưa có bằng chứng, báo chưa kiểm thử.",
+    "deliverable": "Kết quả kết nối, phiên bản, ping, capability, số trang/tool, mã lỗi và báo cáo Inspector; trạng thái kiểm thử và giới hạn."
+  },
+  {
     "id": "bhh-agent-evaluator",
     "name": "BHH Agent Evaluator",
     "category": "Agents & automation / Agent và tự động hóa",

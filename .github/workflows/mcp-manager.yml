@@ -1,0 +1,55 @@
+name: MCP Manager CI
+on:
+  push:
+    paths:
+      - 'skills/bhh-mcp-manager/**'
+      - '.github/workflows/mcp-manager.yml'
+  pull_request:
+    paths:
+      - 'skills/bhh-mcp-manager/**'
+      - '.github/workflows/mcp-manager.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stdlib:
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: skills/bhh-mcp-manager
+    steps:
+      - name: Preserve approved source bytes on checkout
+        working-directory: .
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify approved source hashes
+        run: python -c "import hashlib,pathlib; rows=pathlib.Path('SHA256SUMS.txt').read_text(encoding='utf-8').splitlines(); assert all(hashlib.sha256(pathlib.Path(line.split(maxsplit=1)[1]).read_bytes()).hexdigest()==line.split(maxsplit=1)[0] for line in rows); print(len(rows), 'verified source hashes')"
+      - run: python -B -m unittest discover -s scripts -v
+      - run: python -m compileall -q scripts tests
+      - run: python -B scripts/mcp_manager.py --config examples/servers.json probe demo-stdio
+  sdk-interop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: skills/bhh-mcp-manager
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install mcp==1.29.0
+      - run: python -B -m unittest discover -s tests -v

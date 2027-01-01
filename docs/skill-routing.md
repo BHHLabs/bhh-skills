@@ -16,6 +16,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Automation Planner | Thiết kế workflow/trigger, phụ thuộc, ngân sách, quyền | Agent Orchestrator cho thực hiện dự án; không coi kế hoạch là automation đã chạy |
 | Agent Orchestrator | Điều phối dự án nhiều tác vụ và nghiệm thu | Không giả có agent/công cụ thật; không thay kiểm thử chuyên môn |
 | Tool Integrator | Kết nối API/MCP/CLI, hợp đồng dữ liệu, lỗi ghi và retry | Local Deployer cho vận hành; Debugger tìm nguyên nhân lỗi có sẵn |
+| MCP Manager | Quản lý config, probe một MCP server đã duyệt qua STDIO/HTTP, rà tools/list với Inspector | Tool Integrator cho thực thi tool hoặc ghi dữ liệu; Inspector cho snapshot đã có; không tự cài hay cấp quyền |
 | Agent Evaluator | Tập ca để đánh giá phiên bản Agent theo minh chứng | Skill Doctor kiểm tĩnh; Agent Debugger sửa nguyên nhân |
 | Chatbot Designer | Intent, hội thoại, prompt, fallback và chuyển người thật ở cấp thiết kế | Agent Debugger khi lỗi runtime đã quan sát được |
 | Memory Manager | Bộ nhớ lâu dài có phiên bản, quyền, thời hạn, sửa/quên | Context Guard giữ nguyên quyết định phiên; Knowledge Grounding truy xuất nguồn |
@@ -43,6 +44,7 @@ Phần người học: một điểm vướng → Gia sư; nhiều chủ đề/l
 
 - “Tối ưu hàm nhưng giữ kết quả từng trường hợp” → Code Loop; không tự đổi nghiệp vụ.
 - “Bot đã tạo hai đơn sau timeout” → Agent Debugger + Tool Integrator; kiểm tình trạng ghi trước retry.
+- “Kiểm tra kết nối MCP đã duyệt và schema tool, không thực thi tool” → MCP Manager; chỉ probe đúng alias, hoặc dùng Inspector nếu đã có snapshot.
 - “Rà SKILL.md xem có YAML trùng khóa” → Skill Doctor; không chạy script đích.
 - “Giảm output tool trùng, không bỏ ID bắt buộc” → Context Optimizer + Context Guard; không báo đã lưu vĩnh viễn.
 - “Làm 3 cảnh thật từ nhân vật đã duyệt” → Creative Director → Image/Video Creator, phân biệt kế hoạch và file thật.

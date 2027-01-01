@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "servers": {
+    "demo-stdio": {
+      "transport": "stdio",
+      "command": "@python",
+      "args": ["demo_server.py"],
+      "cwd": "../scripts"
+    },
+    "demo-http": {
+      "transport": "http",
+      "url": "http://127.0.0.1:8765/mcp"
+    }
+  }
+}

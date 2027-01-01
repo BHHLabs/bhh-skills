@@ -1,0 +1,33 @@
+test_annotation_review_no_echo (test_mcp_manager.ManagerTests.test_annotation_review_no_echo) ... ok
+test_config_duplicate_and_oversize (test_mcp_manager.ManagerTests.test_config_duplicate_and_oversize) ... ok
+test_config_rejects_bad_values (test_mcp_manager.ManagerTests.test_config_rejects_bad_values) ... ok
+test_duplicate_tools (test_mcp_manager.ManagerTests.test_duplicate_tools) ... ok
+test_environment_minimized (test_mcp_manager.ManagerTests.test_environment_minimized) ... ok
+test_export_drift_and_no_overwrite (test_mcp_manager.ManagerTests.test_export_drift_and_no_overwrite) ... ok
+test_http_json_and_session (test_mcp_manager.ManagerTests.test_http_json_and_session) ... ok
+test_http_redirect_not_followed (test_mcp_manager.ManagerTests.test_http_redirect_not_followed) ... ok
+test_http_sse (test_mcp_manager.ManagerTests.test_http_sse) ... ok
+test_http_timeout (test_mcp_manager.ManagerTests.test_http_timeout) ... ok
+test_http_token_env_and_no_echo (test_mcp_manager.ManagerTests.test_http_token_env_and_no_echo) ... ok
+test_incomplete_baseline_blocked (test_mcp_manager.ManagerTests.test_incomplete_baseline_blocked) ... ok
+test_inspector_provenance (test_mcp_manager.ManagerTests.test_inspector_provenance) ... ok
+test_list_no_launch (test_mcp_manager.ManagerTests.test_list_no_launch) ... ok
+test_malformed_lists (test_mcp_manager.ManagerTests.test_malformed_lists) ... ok
+test_no_tools (test_mcp_manager.ManagerTests.test_no_tools) ... ok
+test_pagination_loop (test_mcp_manager.ManagerTests.test_pagination_loop) ... ok
+test_reject_nonfinite_and_duplicate (test_mcp_manager.ManagerTests.test_reject_nonfinite_and_duplicate) ... ok
+test_remote_requires_explicit_consent (test_mcp_manager.ManagerTests.test_remote_requires_explicit_consent) ... ok
+test_response_id_property (test_mcp_manager.ManagerTests.test_response_id_property) ... ok
+test_stdio_bad_json (test_mcp_manager.ManagerTests.test_stdio_bad_json) ... ok
+test_stdio_large (test_mcp_manager.ManagerTests.test_stdio_large) ... ok
+test_stdio_overflow (test_mcp_manager.ManagerTests.test_stdio_overflow) ... ok
+test_stdio_real_process (test_mcp_manager.ManagerTests.test_stdio_real_process) ... ok
+test_stdio_server_callback_is_declined (test_mcp_manager.ManagerTests.test_stdio_server_callback_is_declined) ... ok
+test_stdio_timeout (test_mcp_manager.ManagerTests.test_stdio_timeout) ... ok
+test_stdio_wrong_id (test_mcp_manager.ManagerTests.test_stdio_wrong_id) ... ok
+test_unknown_protocol (test_mcp_manager.ManagerTests.test_unknown_protocol) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 7.949s
+
+OK
