@@ -8,6 +8,7 @@ Chọn theo **sản phẩm cần bàn giao và trạng thái công việc**, kh�
 | Code Loop | Tối ưu/giảm chi phí mã, so baseline và hồi quy | Developer Workflow cho thay đổi nghiệp vụ thông thường |
 | Agent Debugger | Agent/chatbot đang lỗi có log, trạng thái, ca tái hiện | Chatbot Designer cho thiết kế hội thoại mới; Evaluator cho đánh giá tập ca |
 | Skill Doctor | Kiểm tra tĩnh skill trước khi cài/phát hành | Agent Evaluator cho hành vi thật; không chạy mã lạ |
+| MCP Inspector | Rà snapshot tools/list JSON đã loại bỏ bí mật: schema, risk hints và drift ngoại tuyến | Tool Integrator cho kết nối thật; Skill Doctor cho cấu trúc skill; không cấp quyền hoặc chạy tool đích |
 | Local Deployer | Dự án đã có, cần setup/chạy/dừng/khôi phục | Tool Integrator cho hợp đồng API; Developer Workflow cho sửa mã |
 | Minecraft Pack Bridge | Link ZIP có quyền / pack PC Java → audit, Bedrock/PE 2D và Geyser mappings | Image Creator cho ảnh độc lập; Developer Workflow cho plugin/game server mới |
 | Web QA | Web đã có lỗi trình duyệt/mobile/PWA cần tái hiện và nghiệm thu | Web Studio để thiết kế mới; không báo thiết bị thật từ viewport giả lập |
@@ -44,6 +45,7 @@ Phần người học: một điểm vướng → Gia sư; nhiều chủ đề/l
 - “Tối ưu hàm nhưng giữ kết quả từng trường hợp” → Code Loop; không tự đổi nghiệp vụ.
 - “Bot đã tạo hai đơn sau timeout” → Agent Debugger + Tool Integrator; kiểm tình trạng ghi trước retry.
 - “Rà SKILL.md xem có YAML trùng khóa” → Skill Doctor; không chạy script đích.
+- “So sánh hai snapshot tools/list của cùng MCP server” → MCP Inspector; chỉ so khi cùng danh tính đã xác minh, đủ trang và không gọi tool.
 - “Giảm output tool trùng, không bỏ ID bắt buộc” → Context Optimizer + Context Guard; không báo đã lưu vĩnh viễn.
 - “Làm 3 cảnh thật từ nhân vật đã duyệt” → Creative Director → Image/Video Creator, phân biệt kế hoạch và file thật.
 - “Bài kiểm tra có ma trận và đề nghị cho điểm bài làm” → Chấm và phản hồi, chỉ theo biểu điểm đã duyệt, không công bố điểm.

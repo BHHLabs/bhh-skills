@@ -84,6 +84,34 @@ const BHH_PROMPT_DATA = [
     "deliverable": "Bảng lỗi theo mức độ, vị trí file/dòng, bằng chứng, đề xuất vá và giới hạn kiểm tĩnh."
   },
   {
+    "id": "bhh-mcp-inspector",
+    "name": "BHH MCP Inspector",
+    "category": "Development / Lập trình",
+    "description": {
+      "en": "Offline review of MCP tool schemas, risk hints and contract drift",
+      "vi": "Rà soát ngoại tuyến schema, gợi ý rủi ro và thay đổi hợp đồng MCP"
+    },
+    "fields": [
+      {
+        "vi": "Snapshot MCP và danh tính server đã xác minh",
+        "en": "MCP snapshot and verified server identity",
+        "example": "current.json: kết quả tools/list đã loại bỏ thông tin nhạy cảm; server test đã xác minh; đủ trang."
+      },
+      {
+        "vi": "Snapshot đã duyệt để đối chiếu (nếu có)",
+        "en": "Previously approved snapshot for comparison (optional)",
+        "example": "previous.json của cùng server, đủ trang; chỉ dùng nếu được cung cấp."
+      },
+      {
+        "vi": "Phạm vi rà soát và tiêu chí",
+        "en": "Review scope and acceptance criteria",
+        "example": "Kiểm schema, tên tool trùng, risk hints và drift; báo mã lỗi theo chỉ số, không gọi tool."
+      }
+    ],
+    "rule": "Chỉ đọc snapshot JSON được cung cấp và đã loại bỏ bí mật; xác minh danh tính server và phân trang trước khi so sánh. Không kết nối, chạy tool đích, tự cài server hoặc tự cấp quyền. Không coi risk hint là bảo đảm an toàn; không lộ dữ liệu thô.",
+    "deliverable": "Báo cáo JSON mã lỗi và chỉ số tool, exit code nếu đã chạy, drift nếu đủ điều kiện, đề xuất kiểm tra thủ công và giới hạn chưa xác minh."
+  },
+  {
     "id": "bhh-local-deployer",
     "name": "BHH Local Deployer",
     "category": "Development / Lập trình",

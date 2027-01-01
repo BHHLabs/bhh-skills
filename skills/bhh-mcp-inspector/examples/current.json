@@ -1,0 +1,1 @@
+{"tools":[{"name":"lookup","description":"Look up a public item","inputSchema":{"type":"object","properties":{"id":{"type":"string"},"region":{"type":"string"}},"required":["id"]},"annotations":{"readOnlyHint":true,"openWorldHint":false}},{"name":"update_item","inputSchema":{"type":"object"}}]}
