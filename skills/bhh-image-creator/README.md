@@ -1,4 +1,4 @@
-# BHH Image Creator v0.2.0
+# BHH Image Creator v0.2.1
 
 Skill tạo hình ảnh thực tế, banner, minh họa, tài nguyên hoạt hình và game đa phong cách. Không mặc định một engine, game hoặc thương hiệu. Có công cụ kiểm ảnh, tách sprite và đóng gói asset hoạt hình.
 

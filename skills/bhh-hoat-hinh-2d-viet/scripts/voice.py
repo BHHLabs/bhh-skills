@@ -52,7 +52,13 @@ def local_synth(precision="fp32", download_model=False, model="vieneu-turbo"):
     # Default to a strictly local cache. Only the explicit setup flag permits model download.
     if not download_model:
         os.environ["HF_HUB_OFFLINE"] = "1"
-    os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    os.environ["HF_HUB_DISABLE_TELEMETRY"]="1"
+    # Explicitly disable ONNX Runtime platform telemetry before creating sessions.
+    try:
+        import onnxruntime
+        onnxruntime.disable_telemetry_events()
+    except (ImportError,AttributeError) as exc:
+        raise RuntimeError("Không có API tắt telemetry của ONNX Runtime; kiểm tra phụ thuộc trước khi chạy TTS") from exc
     if model=="korva":
         try:
             from korvatts import TTS

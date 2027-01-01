@@ -27,6 +27,7 @@ def validate_asset_path(path):
 def open_assets(project):
     images={};total_pixels=0;total_bytes=0
     alpha_needed={a[k] for a in project.get("actors",{}).values() for k in ("sprite","talk_sprite") if k in a}
+    alpha_needed.update(fid for a in project.get("actors",{}).values() for an in a.get("animations",{}).values() for fid in an["frames"])
     alpha_needed.update(l["asset"] for s in project["scenes"] for l in s.get("layers",[]) if l.get("role","behind")!="background")
     for key,path in project.get("assets",{}).items():
         p=safe_asset(project,path)
@@ -67,6 +68,16 @@ def validate(project):
         for key in ("sprite","talk_sprite"):
             if key in v and (not isinstance(v[key],str) or v[key] not in assets):raise ValueError("Sprite chưa khai báo")
         if "talk_sprite" in v and "sprite" not in v:raise ValueError("talk_sprite cần sprite chính")
+        animations=v.get("animations",{})
+        if not isinstance(animations,dict) or len(animations)>24:raise ValueError("Tối đa 24 animation/nhân vật")
+        if animations and "sprite" not in v:raise ValueError("animations cần sprite nghỉ chính")
+        for action,seq in animations.items():
+            if not isinstance(action,str) or not action or len(action)>40 or not isinstance(seq,dict):raise ValueError("Animation không hợp lệ")
+            frames=seq.get("frames")
+            if not isinstance(frames,list) or not 1<=len(frames)<=48 or any(not isinstance(x,str) or x not in assets for x in frames):raise ValueError("Animation cần 1–48 frame ảnh đã khai báo")
+            afps=seq.get("fps",8)
+            if isinstance(afps,bool) or not isinstance(afps,(int,float)) or not math.isfinite(afps) or not 1<=afps<=24:raise ValueError("FPS animation không hợp lệ")
+            if not isinstance(seq.get("loop",True),bool):raise ValueError("loop phải là boolean")
         sh=v.get("sprite_height",180)
         if isinstance(sh,bool) or not isinstance(sh,(int,float)) or not math.isfinite(sh) or not 60<=sh<=350:raise ValueError("sprite_height ngoài phạm vi")
         for field in ("shirt","hair","skin"):
@@ -100,7 +111,29 @@ def validate(project):
         if not isinstance(s.get("cast",[]),list) or len(s.get("cast",[]))>3: raise ValueError("Tối đa 3 nhân vật/cảnh")
         for a in s.get("cast",[]):
             if not isinstance(a,dict) or a.get("id") not in actors: raise ValueError("Nhân vật chưa khai báo")
-            if a.get("action","idle") not in ACTIONS: raise ValueError("Hành động không hỗ trợ")
+            style=actors[a["id"]];allowed=ACTIONS|set(style.get("animations",{}))
+            if a.get("action","idle") not in allowed: raise ValueError("Hành động không hỗ trợ")
+            track=a.get("action_track",[])
+            if not isinstance(track,list) or len(track)>48:raise ValueError("action_track không hợp lệ")
+            if track and not style.get("sprite"):raise ValueError("action_track yêu cầu sprite")
+            last_action_end=0
+            for event in track:
+                if not isinstance(event,dict) or event.get("action") not in allowed:raise ValueError("Hành động theo timeline không hợp lệ")
+                start,end=event.get("start"),event.get("end")
+                if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in (start,end)) or not last_action_end<=start<end<=duration:raise ValueError("Mốc hành động chồng lấn hoặc ngoài cảnh")
+                last_action_end=end
+            keys=a.get("keyframes",[])
+            if not isinstance(keys,list) or len(keys)>48:raise ValueError("keyframes không hợp lệ")
+            if keys and not style.get("sprite"):raise ValueError("keyframes yêu cầu sprite")
+            last_time=-1
+            for key in keys:
+                if not isinstance(key,dict) or set(key)-{"t","x","y","scale","opacity"} or not {"t","x","y"}<=set(key):raise ValueError("Keyframe cần t,x,y")
+                for k,lo,hi,default in (("t",0,duration,0),("x",25,335,180),("y",100,620,440),("scale",.25,2,1),("opacity",0,1,1)):
+                    v=key.get(k,default)
+                    if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not lo<=v<=hi:raise ValueError("Keyframe ngoài giới hạn: "+k)
+                if key["t"]<=last_time:raise ValueError("Thời gian keyframe phải tăng")
+                last_time=key["t"]
+            if keys and keys[0]["t"]!=0:raise ValueError("Keyframe đầu tiên phải ở t=0")
             if a.get("expression","thuong") not in EXPRESSIONS: raise ValueError("Biểu cảm không hỗ trợ")
             for field,default,lo,hi in (("x",180,25,335),("target_x",180,25,335),("scale",1,.5,1.5),("depth",0,-1,1)):
                 v=a.get(field,default)
@@ -258,6 +291,34 @@ def foreground(im,pan):
 def asset_scene(project,s):
     return bool(s.get("background_asset") or s.get("layers") or any(project["actors"][a["id"]].get("sprite") for a in s.get("cast",[])))
 
+def action_at(actor,t):
+    for event in actor.get("action_track",[]):
+        if event["start"]<=t<event["end"]:return event["action"],t-event["start"]
+    return actor.get("action","idle"),t
+
+def sprite_at(style,action,local_t,speaking=False):
+    # A walking pose cycle takes priority; talk frames can be authored as a separate action.
+    seq=style.get("animations",{}).get(action)
+    if not seq and speaking and action in ("idle","talk"):
+        seq=style.get("animations",{}).get("talk")
+    if seq:
+        frames=seq["frames"];i=max(0,int(local_t*seq.get("fps",8)))
+        idx=i%len(frames) if seq.get("loop",True) else min(i,len(frames)-1)
+        return frames[idx]
+    return style.get("talk_sprite",style["sprite"]) if speaking and action in ("idle","talk") and int(local_t*9)%2==0 else style["sprite"]
+
+def motion_at(actor,t,action,duration,ground):
+    keys=actor.get("keyframes",[])
+    if not keys:
+        x=actor.get("x",180)
+        if action in ("walk","run"):x+=(actor.get("target_x",x)-x)*max(0,min(1,t/duration))
+        return x,ground,actor.get("scale",1),1
+    if t>=keys[-1]["t"]:a=b=keys[-1];q=0
+    else:
+        a,b=next((a,b) for a,b in zip(keys,keys[1:]) if a["t"]<=t<=b["t"])
+        q=(t-a["t"])/(b["t"]-a["t"])
+    return tuple(a.get(k,d)+(b.get(k,d)-a.get(k,d))*q for k,d in (("x",180),("y",ground),("scale",1),("opacity",1)))
+
 def art_frame(project,s,t,font_path,size):
     # Artwork renders at the requested native output size, not a 360px upscale.
     images=getattr(project,"asset_images",None)
@@ -291,15 +352,15 @@ def art_frame(project,s,t,font_path,size):
         style=project["actors"][a["id"]];z=a.get("depth",0);q=max(0,min(1,t/s["seconds"]))
         speaking=any(m["id"]==a["id"] and m["start"]<=t<m["end"] for m in s.get("speech",[])) if "speech" in s else a.get("action")=="talk"
         if style.get("sprite"):
-            x=a.get("x",180)
-            if a.get("action")=="walk":x+=(a.get("target_x",x)-x)*q
+            action,local_t=action_at(a,t)
+            ground=440+(z*22 if depth else 0)
+            x,y,scale,opacity=motion_at(a,t,action,s["seconds"],ground)
             if depth:x=180+(x-180)*zoom-pan*(.65+.35*z)
-            h=style.get("sprite_height",180)*a.get("scale",1)*zoom*(1+.22*z if depth else 1)
-            img=images[style.get("talk_sprite",style["sprite"]) if speaking and int(t*9)%2==0 else style["sprite"]]
-            # Feet anchor; preserve aspect ratio and keep the sprite inside frame.
+            h=style.get("sprite_height",180)*scale*zoom*(1+.22*z if depth else 1)
+            img=images[sprite_at(style,action,local_t,speaking)]
             h=min(h,355);margin=min(170,h*img.width/img.height/2);x=max(margin,min(W-margin,x))
-            ground=440+(z*22 if depth else 0)+math.sin(t*9)*(2 if a.get("action")=="walk" else .6)
-            paste_img(img,x,ground,h)
+            if not a.get("keyframes"):y+=math.sin(t*9)*(2 if action in ("walk","run") else .6)
+            paste_img(img,x,y,h,opacity)
         else:
             layer_img=Image.new("RGBA",(W,H),(0,0,0,0));draw_actor(layer_img,a,style,t,s["seconds"],speaking)
             canvas.alpha_composite(layer_img.resize(size,Image.Resampling.LANCZOS))

@@ -1,8 +1,8 @@
 ---
 name: bhh-hoat-hinh-2d-viet
-description: Lập kịch bản và dựng MP4 hoạt hình 2D hoặc 2.5D dọc 9:16 bằng mã và bộ ảnh minh họa, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
+description: Lập kịch bản và dựng MP4 hoạt hình 2D hoặc 2.5D dọc 9:16 bằng mã và bộ ảnh minh họa, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, animation theo pose, keyframe và chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   author: BHH Labs
 ---
 
@@ -20,7 +20,7 @@ Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https:/
 ## Quy trình thực tế
 
 1. Chốt mục đích, người xem, câu chuyện, thời lượng, tỷ lệ, phong cách, giọng và có/không nhạc. Một tình huống dễ hiểu trong đầu clip; cho hành động dẫn chuyện, không chỉ chép phụ đề lên khung tĩnh.
-2. Nếu có công cụ hình ảnh hợp lệ, dùng [BHH Image Creator](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md) tạo nền, sprite idle/talk, đạo cụ; cân nhắc ảnh người dùng cung cấp, giữ continuity. Đọc [quy trình ảnh](references/art.md). Chọn 2D hoặc 2.5D (lớp nền/nhân vật/gần camera, không phải 3D). Viết JSON theo [schema](references/timeline.md), dựa trên [mẫu code](assets/mau.json) hoặc [mẫu bằng tranh](assets/mau-art.json). Khóa định danh và bảng màu nhân vật qua các cảnh; mô tả cảnh, chuyển động, biểu cảm, câu thoại.
+2. Nếu có công cụ hình ảnh hợp lệ, dùng [BHH Image Creator](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md) tạo nền, sprite idle/talk, đạo cụ; cân nhắc ảnh người dùng cung cấp, giữ continuity. Đọc [quy trình ảnh](references/art.md). Chọn 2D hoặc 2.5D (lớp nền/nhân vật/gần camera, không phải 3D). Viết JSON theo [schema](references/timeline.md), dựa trên [mẫu code](assets/mau.json) hoặc [mẫu bằng tranh](assets/mau-art.json). Khóa định danh và bảng màu nhân vật qua các cảnh; mô tả cảnh, chuyển động, biểu cảm, câu thoại. Nếu cần tay/chân chuyển động thật, vẽ bộ frame riêng và khai báo animations/action_track/keyframes theo [quy trình chuyển động](references/motion.md), không chỉ tween một ảnh.
 3. Kiểm tra: `python scripts/render.py assets/mau.json --validate`.
 4. Xem hình ở đầu, giữa, cuối: `python scripts/render.py assets/mau.json --preview 4 --out preview.png`. Sửa nếu che mặt, sai chữ, tràn vùng an toàn.
 5. Có giọng: khai báo `voices` và `dialogue`, cài engine theo [hướng dẫn TTS](references/tts.md), chỉ thêm `--download-model` khi được phép tải lần đầu, chạy `python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render`. Script sinh từng câu, đo WAV thật, tăng thời lượng nếu cần và tạo cue theo câu. Xem [hướng dẫn TTS](references/tts.md). Phải nghe lại toàn bộ, kiểm lỗi đọc và phần kết; miệng chuyển động theo lượt nói, không gọi đây là lip-sync âm vị.

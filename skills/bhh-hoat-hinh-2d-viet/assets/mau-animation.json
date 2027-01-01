@@ -1,0 +1,136 @@
+{
+  "title": "NAM ĐI CHỢ NỔI",
+  "visual_mode": "2.5d",
+  "assets": {
+    "market": "art/cho-noi.webp",
+    "nam": "art/nam-idle.webp",
+    "mai": "art/mai-idle.webp",
+    "nam-talk": "art/nam-talk.webp",
+    "mai-talk": "art/mai-talk.webp",
+    "nam-walk-1": "art/nam-walk-1.webp",
+    "nam-walk-2": "art/nam-walk-2.webp",
+    "nam-walk-3": "art/nam-walk-3.webp",
+    "nam-walk-4": "art/nam-walk-4.webp"
+  },
+  "actors": {
+    "nam": {
+      "sprite": "nam",
+      "sprite_height": 230,
+      "talk_sprite": "nam-talk",
+      "animations": {
+        "walk": {
+          "frames": [
+            "nam-walk-1",
+            "nam-walk-2",
+            "nam-walk-3",
+            "nam-walk-4"
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      }
+    },
+    "mai": {
+      "sprite": "mai",
+      "sprite_height": 230,
+      "talk_sprite": "mai-talk"
+    }
+  },
+  "voices": {
+    "nam": "Minh Quân",
+    "mai": "Trúc Ly"
+  },
+  "scenes": [
+    {
+      "setting": "custom",
+      "background_asset": "market",
+      "seconds": 4,
+      "camera": {
+        "pan_start": -6,
+        "pan_end": 6,
+        "zoom_start": 1.02,
+        "zoom_end": 1.06
+      },
+      "dialogue": [
+        {
+          "text": "Nam bước đến bến chợ, trên tay cầm giỏ."
+        }
+      ],
+      "cast": [
+        {
+          "id": "nam",
+          "x": 70,
+          "target_x": 170,
+          "depth": 0.05,
+          "action": "idle",
+          "action_track": [
+            {
+              "start": 0,
+              "end": 3.2,
+              "action": "walk"
+            }
+          ],
+          "keyframes": [
+            {
+              "t": 0,
+              "x": 70,
+              "y": 440,
+              "scale": 1
+            },
+            {
+              "t": 3.2,
+              "x": 155,
+              "y": 440,
+              "scale": 1
+            },
+            {
+              "t": 4,
+              "x": 155,
+              "y": 440,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "id": "mai",
+          "x": 265,
+          "depth": 0.1,
+          "action": "idle"
+        }
+      ],
+      "caption": "Nam bước đến bến chợ, trên tay cầm giỏ."
+    },
+    {
+      "setting": "custom",
+      "background_asset": "market",
+      "seconds": 3,
+      "camera": {
+        "pan_start": 6,
+        "pan_end": -5,
+        "zoom_start": 1.06,
+        "zoom_end": 1.02
+      },
+      "dialogue": [
+        {
+          "speaker": "mai",
+          "text": "Anh Nam ơi, chợ nổi hôm nay vui quá!"
+        }
+      ],
+      "cast": [
+        {
+          "id": "nam",
+          "x": 155,
+          "depth": 0.05,
+          "action": "idle"
+        },
+        {
+          "id": "mai",
+          "x": 265,
+          "depth": 0.1,
+          "action": "idle"
+        }
+      ],
+      "caption": "Anh Nam ơi, chợ nổi hôm nay vui quá!"
+    }
+  ]
+}

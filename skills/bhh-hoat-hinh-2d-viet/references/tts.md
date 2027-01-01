@@ -7,7 +7,7 @@ Tích hợp tùy chọn **VieNeu-TTS v3 Turbo** bằng Python SDK `vieneu==3.9.2
 - Python 3.10+, Pillow, FFmpeg, FFprobe và font Unicode; xem [README](../README.md).
 - `python -m pip install -r requirements-tts.txt` (Windows có thể dùng `py -3`).
 - Lần đầu `python scripts/voice.py --download-model --list-voices` tải mô hình từ Hugging Face; cần đủ RAM, dung lượng đĩa và Internet. Không cần API key. Không tải nếu người dùng chưa đồng ý.
-- Mặc định script đặt `HF_HUB_OFFLINE=1`; bỏ cờ tải sau khi có cache. Nếu thiếu cache, báo lỗi; không chuyển sang API dịch vụ.
+- Mặc định script đặt `HF_HUB_OFFLINE=1`; bỏ cờ tải sau khi có cache. Bản 0.5 gọi API tắt telemetry của ONNX Runtime và tắt telemetry Hub trước khi khởi tạo engine; nếu không có API bắt buộc thì báo lỗi. Không coi cờ này là bằng chứng mọi phụ thuộc không có mạng. Nếu thiếu cache, báo lỗi; không chuyển sang API dịch vụ.
 - Mặc định ONNX CPU fp32; `--precision int8` chỉ nên thử trên CPU hỗ trợ VNNI.
 
 ## Chọn engine
@@ -40,7 +40,7 @@ TTS sinh từng câu riêng, xuất WAV mono PCM 48 kHz; đo số mẫu thật, 
 
 ## Nghiệm thu
 
-Mở nghe hết WAV và MP4; xem chữ tiếng Việt, tiếng cuối câu không bị mất, nội dung đọc đúng và không bị lặp. Kiểm tra FFprobe xác nhận video có audio, thời lượng khớp và khung 9:16. Lượt miệng nhân vật theo câu có speaker trong cast. Cue khớp ở cấp câu, chưa phải căn từng từ hoặc lip-sync âm vị. Test fixture sóng âm không chứng minh chất lượng đọc tiếng Việt. Không gọi một bản có tiếng rỗng là đã có lời nói.
+Mở nghe hết WAV và MP4; xem chữ tiếng Việt, tiếng cuối câu không bị mất, nội dung đọc đúng và không bị lặp. Kiểm tra FFprobe xác nhận video có audio, thời lượng khớp và khung 9:16. Lượt miệng theo câu có speaker trong cast khi có pose tương ứng; body animation đang đi/chạy được ưu tiên. Cue khớp ở cấp câu, chưa phải căn từng từ hoặc lip-sync âm vị. Test fixture sóng âm không chứng minh chất lượng đọc tiếng Việt. Không gọi một bản có tiếng rỗng là đã có lời nói.
 
 ### Kết quả chạy thực tế
 

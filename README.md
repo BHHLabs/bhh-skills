@@ -76,8 +76,8 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | [BHH Web QA](skills/bhh-web-qa/README.md) | Kiểm thử web/PWA trên trình duyệt thật, responsive và hồi quy. | [ZIP](downloads/bhh-web-qa-v1.0.0.zip?raw=true) |
 | [BHH Cloudflare Deploy](skills/bhh-cloudflare-deploy/README.md) | Triển khai Cloudflare Pages/Workers, domain, D1 và admin. | [ZIP](downloads/bhh-cloudflare-deploy-v1.0.0.zip?raw=true) |
 | [BHH Game Asset Studio](skills/bhh-game-asset-studio/README.md) | Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game. | [ZIP](downloads/bhh-game-asset-studio-v1.0.0.zip?raw=true) |
-| [BHH Image Creator](skills/bhh-image-creator/README.md) | Vẽ ảnh, game đa thể loại, asset phim và kiểm alpha. | [ZIP](downloads/bhh-image-creator-v0.2.0.zip?raw=true) |
-| [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/README.md) | Hoạt hình 2D/2.5D, camera parallax, nhiều giọng offline, phụ đề và MP4. | [ZIP](downloads/bhh-hoat-hinh-2d-viet-v0.4.0.zip?raw=true) |
+| [BHH Image Creator](skills/bhh-image-creator/README.md) | Vẽ ảnh, game đa thể loại, asset phim và kiểm alpha. | [ZIP](downloads/bhh-image-creator-v0.2.1.zip?raw=true) |
+| [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/README.md) | Hoạt hình 2D/2.5D, camera parallax, nhiều giọng offline, phụ đề và MP4. | [ZIP](downloads/bhh-hoat-hinh-2d-viet-v0.5.0.zip?raw=true) |
 
 [▶ Xem hai video demo 2D/2.5D](https://bhhlabs.github.io/bhh-skills/animation-demo.html) · [MP4 2D](docs/assets/animation-demo-2d.mp4?raw=true) · [MP4 2.5D](docs/assets/animation-demo-25d.mp4?raw=true)
 
@@ -141,13 +141,13 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | --- | --- | --- | --- |
 | [BHH Creative Brief](skills/bhh-creative-brief/SKILL.md) | 1.0.1 | Shot timelines, captions and declared rights | Phân cảnh, caption và trạng thái quyền sử dụng |
 | [BHH Creative Director](skills/bhh-creative-director/SKILL.md) | 0.1.0-alpha.1 | Scene planning, budget and artifact checks | Điều phối sản xuất sáng tạo, ngân sách, kiểm tra đầu ra |
-| [BHH Image Creator](skills/bhh-image-creator/SKILL.md) | 0.2.0 | Image creation, all-genre game art and animation asset packs | Vẽ ảnh, game đa thể loại và bộ tài nguyên hoạt hình |
+| [BHH Image Creator](skills/bhh-image-creator/SKILL.md) | 0.2.1 | Image creation, all-genre game art and animation asset packs | Vẽ ảnh, game đa thể loại và bộ tài nguyên hoạt hình |
 | [BHH Video Creator](skills/bhh-video-creator/SKILL.md) | 0.1.0-alpha.1 | Video production and local media QA | Sản xuất video và kiểm tra media cục bộ |
 | [BHH Viết Như Người](skills/bhh-viet-nghiem-ngat/SKILL.md) | 1.0.0 | Natural writing and editing with 12 strict rules | Viết tự nhiên, biên tập và rà lỗi theo 12 quy tắc |
 | [BHH Novel Creator Community](skills/bhh-novel-creator-community/SKILL.md) | 1.0.0 | Novel outlining, chapter drafts and continuity checks | Lập đề cương, viết chương và kiểm tra tính liên tục |
 | [BHH Logo Design Community](skills/bhh-logo-design-community/SKILL.md) | 1.1.1 | App, shop, game and mascot logo design, SVG and brand assets | Logo app, shop, game, mascot, kiểm SVG và bộ nhận diện |
 | [BHH Game Asset Studio](skills/bhh-game-asset-studio/SKILL.md) | 1.0.0 | Modular game sprites, animation, tilesets, UI, VFX and PNG export | Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game |
-| [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/SKILL.md) | 0.4.0 | Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions | Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline |
+| [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/SKILL.md) | 0.5.0 | Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions | Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline |
 
 [Tải toàn bộ thư viện ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Duyệt thư mục skill](skills/) · [Danh mục JSON](skills-catalog.json)
 

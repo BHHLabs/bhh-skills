@@ -909,7 +909,7 @@ const BHH_PROMPT_DATA = [
       {
         "vi": "Nhân vật và chuyển động",
         "en": "Characters and motion",
-        "example": "Vẽ nền và sprite Nam/Mai bằng công cụ ảnh thật; 2.5D camera pan/zoom, giữ ngoại hình."
+        "example": "Vẽ nền, sprite Nam/Mai và 4–8 pose đi bộ; khai báo FPS, cycle, action_track, keyframes; camera 2.5D, giữ ngoại hình."
       },
       {
         "vi": "Giọng đọc và phụ đề",
@@ -922,7 +922,7 @@ const BHH_PROMPT_DATA = [
         "example": "MP4 H.264 720×1280, 24 FPS; kiểm FFprobe và xem nhiều khung."
       }
     ],
-    "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera, bộ ảnh nền/sprite/đạo cụ và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
+    "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera, bộ ảnh nền/sprite/đạo cụ, pose chuyển động, action_track/keyframes và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
     "deliverable": "Kịch bản/timeline, ảnh xem trước, MP4 thật nếu môi trường hỗ trợ, kết quả FFprobe và những phần chưa kiểm chứng."
   }
 ];

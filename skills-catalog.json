@@ -171,7 +171,7 @@
     {
       "id": "bhh-image-creator",
       "name": "BHH Image Creator",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "Creative / Sáng tạo",
       "description": {
         "en": "Image creation, all-genre game art and animation asset packs",
@@ -303,7 +303,7 @@
     {
       "id": "bhh-hoat-hinh-2d-viet",
       "name": "BHH Hoạt Hình 2D/2.5D Việt",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "Creative / Sáng tạo",
       "description": {
         "en": "Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions",

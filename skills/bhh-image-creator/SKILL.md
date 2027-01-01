@@ -2,7 +2,7 @@
 name: bhh-image-creator
 description: Create or edit actual images, illustrations, banners, animation art, game assets, product imagery and transparent assets using available authorized image tools. Use for rendering, style transfer, inpainting, outpainting, visual consistency and image QA. For structured game-art production or brand identity, route to Game Asset Studio or Logo Design when available; render individual assets as needed. Return prompts alone only when requested or rendering is unavailable.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   author: BHH Labs
 ---
 
@@ -29,7 +29,7 @@ Giao tiếp bằng tiếng Việt mặc định. Xác định đầu ra: ảnh m
 4. Nếu tích hợp game (Unity, Godot, Unreal, web, Roblox hoặc engine riêng), đọc loader và source thực tế, giữ hệ UI và logic hiện hành; phối hợp BHH Game Asset Studio nếu có. Không tuyên bố đã build nếu chưa chạy.
 
 ## Hình ảnh hoạt hình 2D/2.5D
-Đọc [quy trình hình ảnh và asset pack](references/animation-art.md). Phối hợp BHH Hoạt Hình 2D/2.5D Việt; vẽ nền, các lớp, nhân vật idle/talk, đạo cụ. Tạo ảnh thực tế nếu công cụ hợp lệ; kiểm alpha, tỉ lệ, continuity, và chất lượng hình. Dùng script xuất asset pack rồi dựng thử, không dùng hình khối sơ sài thay ảnh khi có thể tạo minh họa thật.
+Đọc [quy trình hình ảnh và asset pack](references/animation-art.md). Phối hợp BHH Hoạt Hình 2D/2.5D Việt; vẽ nền, các lớp, nhân vật idle/talk, đạo cụ và bộ frame chuyển động cho mỗi action. Tạo ảnh thực tế nếu công cụ hợp lệ; kiểm alpha, tỉ lệ, continuity, và chất lượng hình. Dùng script xuất asset pack rồi dựng thử, không dùng hình khối sơ sài thay ảnh khi có thể tạo minh họa thật.
 
 ## Bàn giao
 Chỉ gửi đường dẫn file đã tạo và xác minh. Phân biệt ảnh concept, sprite sheet, sprite đã tách, ZIP và bản tích hợp. Nếu thiếu công cụ, file nguồn hoặc quyền, nêu blocker cụ thể; không giả lập thành công.

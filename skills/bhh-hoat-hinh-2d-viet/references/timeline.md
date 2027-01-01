@@ -20,6 +20,10 @@ Mỗi cảnh:
 - `speech`: danh sách mốc cục bộ `id,start,end` cho nhân vật đang nói, được voice.py tự tạo từ clip từng câu. Nếu có speech, nhân vật chỉ mấp máy trong lượt được gán. Người dẫn ngoài khung không gán miệng.
 - Chuyển cảnh là cắt trực tiếp. 2.5D là lớp ảnh 2D giả lập độ sâu, không phải renderer 3D hay hoạt ảnh xương. Miệng theo lượt không phải căn âm vị.
 
+## Animation theo nhiều pose
+
+Khai báo animations ở từng actor, action_track/keyframes ở từng cast; xem [motion.md](motion.md). Hỗ trợ cycle hoặc one-shot, vẫn tương thích mốc thoại.
+
 ## Hình minh họa tùy chọn
 
 Thêm assets, background_asset, sprite/talk_sprite và layers theo [quy trình ảnh](art.md); dự án vẫn chạy 2D/2.5D cũ nếu không có tài nguyên ảnh.
