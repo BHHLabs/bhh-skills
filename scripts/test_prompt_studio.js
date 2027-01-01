@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const root=path.join(__dirname,"..");
 const data=require("../docs/assets/prompt-data.js");
-const {buildBhhSkillPrompt}=require("../docs/assets/prompt-studio.js");
+const {buildBhhSkillPrompt,animationTitlePolicy}=require("../docs/assets/prompt-studio.js");
 const catalog=JSON.parse(fs.readFileSync(path.join(root,"skills-catalog.json"),"utf8"));
 assert.equal(data.length,catalog.count);
 assert.deepEqual(data.map(x=>x.id).sort(),catalog.skills.map(x=>x.id).sort());
@@ -49,6 +49,10 @@ for(const item of data){
   if(item.id==="bhh-hoat-hinh-2d-viet"){
     assert.ok(partial.includes("Hành trình của một giọt nước")&&partial.includes("tiếng Anh")&&partial.includes("Chỉ lập phương án"));
     const custom=buildBhhSkillPrompt(item,{values:["Tấm ảnh lúc 5 giờ","6 cảnh"],extra:"Giữ ngoại hình An"},"vi","direct");
+    const noTitle=buildBhhSkillPrompt(item,{values:["Tấm ảnh"],extra:"",titleMode:"none"},"vi","direct");
+    assert.ok(noTitle.includes("Không hiển thị tiêu đề ở bất kỳ thời điểm nào")&&!noTitle.includes("Chỉ giữ tiêu đề mở đầu"));
+    const typedTitle=animationTitlePolicy({titleMode:"opening",titleText:"Tên phim"});assert.ok(typedTitle.includes("Tên phim")&&typedTitle.includes("2–3 giây"));
+    const cinematic=animationTitlePolicy({titleMode:"none",subtitleMode:"outline",transitionMode:"fade"});assert.ok(cinematic.includes("viền mỏng, không nền")&&cinematic.includes("tan mờ tự nhiên")&&cinematic.includes("không giống slide bài giảng"));
     assert.ok(custom.includes("Tấm ảnh lúc 5 giờ")&&custom.includes("6 cảnh")&&custom.includes("Giữ ngoại hình An")&&!custom.includes("Hành trình của một giọt nước"));
   }else assert.ok(partial.includes("Thông tin chưa nhập")&&partial.includes("tiếng Anh")&&partial.includes("Chỉ lập phương án"));
   assert.ok(!partial.includes("undefined"));

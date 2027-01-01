@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "notes": "Danh mục metadata preset, không chứa model, embedding hoặc âm thanh; chọn vai là gợi ý chưa nghe kiểm. Runtime xác nhận tên có thật bằng --list-voices. Không đổi engine/giọng nếu người dùng đã chọn.",
+  "engines": {
+    "vieneu-turbo": {
+      "package": "vieneu==3.9.2",
+      "model_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+      "source_url": "https://github.com/pnnbao97/VieNeu-TTS",
+      "model_license": "Apache-2.0",
+      "default": "Thiện Minh",
+      "voices": [
+        {
+          "id": "Adam bựa",
+          "name": "Adam bựa",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Trúc Ly",
+          "name": "Trúc Ly",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Thiện Minh",
+          "name": "Thiện Minh",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách kể chuyện",
+          "aliases": [
+            "Anh Khôi"
+          ]
+        },
+        {
+          "id": "Mai Anh",
+          "name": "Mai Anh",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Hải Đăng",
+          "name": "Hải Đăng",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": [
+            "Minh Quân Pro",
+            "Minh Quân"
+          ]
+        },
+        {
+          "id": "Thùy Dung",
+          "name": "Thùy Dung",
+          "gender": "female",
+          "region": "Nam",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Thiền Tâm Đức",
+          "name": "Thiền Tâm Đức",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách kể chuyện",
+          "aliases": []
+        },
+        {
+          "id": "Ngọc Huyền",
+          "name": "Ngọc Huyền",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Giọng đọc tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Quang Sơn",
+          "name": "Quang Sơn",
+          "gender": "male",
+          "region": "Trung",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Ngọc Trân",
+          "name": "Ngọc Trân",
+          "gender": "female",
+          "region": "Trung",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Minh Đức",
+          "name": "Minh Đức",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Phạm Tuyên",
+          "name": "Phạm Tuyên",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Thái Sơn",
+          "name": "Thái Sơn",
+          "gender": "male",
+          "region": "Nam",
+          "character": "Phong cách kể chuyện",
+          "aliases": []
+        },
+        {
+          "id": "Xuân Vĩnh",
+          "name": "Xuân Vĩnh",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Thanh Bình",
+          "name": "Thanh Bình",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách kể chuyện",
+          "aliases": []
+        },
+        {
+          "id": "Ngọc Linh",
+          "name": "Ngọc Linh",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách kể chuyện",
+          "aliases": []
+        },
+        {
+          "id": "Đoan Trang",
+          "name": "Đoan Trang",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Thục Đoan",
+          "name": "Thục Đoan",
+          "gender": "female",
+          "region": "Nam",
+          "character": "Phong cách kể chuyện",
+          "aliases": []
+        },
+        {
+          "id": "Minh Triết",
+          "name": "Minh Triết",
+          "gender": "male",
+          "region": "Nam",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Mỹ Duyên",
+          "name": "Mỹ Duyên",
+          "gender": "female",
+          "region": "Nam",
+          "character": "Phong cách đọc truyện",
+          "aliases": []
+        },
+        {
+          "id": "Quỳnh Anh",
+          "name": "Quỳnh Anh",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách đọc truyện",
+          "aliases": []
+        },
+        {
+          "id": "Đức Trí",
+          "name": "Đức Trí",
+          "gender": "male",
+          "region": "Nam",
+          "character": "Phong cách đọc truyện",
+          "aliases": []
+        },
+        {
+          "id": "Kim Thanh",
+          "name": "Kim Thanh",
+          "gender": "female",
+          "region": "Nam",
+          "character": "Phong cách đọc truyện",
+          "aliases": []
+        },
+        {
+          "id": "Adam",
+          "name": "Adam",
+          "gender": "male",
+          "region": "Nam",
+          "character": "Giọng đọc tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Quốc Tuấn",
+          "name": "Quốc Tuấn",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": [
+            "Mạnh Dũng"
+          ]
+        }
+      ]
+    },
+    "vieneu-nano": {
+      "package": "vieneu==3.9.2",
+      "model_url": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano",
+      "source_url": "https://github.com/pnnbao97/VieNeu-TTS",
+      "model_license": "Apache-2.0",
+      "default": "Minh Quân",
+      "voices": [
+        {
+          "id": "Adam",
+          "name": "Adam",
+          "gender": "male",
+          "region": "Nam",
+          "character": "Giọng đọc tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Ái Hân",
+          "name": "Ái Hân",
+          "gender": "female",
+          "region": "Nam",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Mỹ Duyên",
+          "name": "Mỹ Duyên",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách đọc truyện",
+          "aliases": []
+        },
+        {
+          "id": "Đức Trí",
+          "name": "Đức Trí",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách đọc truyện",
+          "aliases": []
+        },
+        {
+          "id": "Hữu Quân",
+          "name": "Hữu Quân",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Xuân Tiên",
+          "name": "Xuân Tiên",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Mai Anh",
+          "name": "Mai Anh",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách tin tức",
+          "aliases": []
+        },
+        {
+          "id": "Trúc Ly",
+          "name": "Trúc Ly",
+          "gender": "female",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Anh Khôi",
+          "name": "Anh Khôi",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách kể chuyện",
+          "aliases": []
+        },
+        {
+          "id": "Minh Quân",
+          "name": "Minh Quân",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        },
+        {
+          "id": "Mạnh Dũng",
+          "name": "Mạnh Dũng",
+          "gender": "male",
+          "region": "Bắc",
+          "character": "Phong cách tự nhiên",
+          "aliases": []
+        }
+      ]
+    },
+    "korva": {
+      "package": "korvatts==0.1.3",
+      "model_url": "https://huggingface.co/dogenthq/KorvaTTS",
+      "source_url": "https://github.com/dogenthq/KorvaTTS",
+      "model_license": "Apache-2.0",
+      "default": "gia_bao",
+      "voices": [
+        {
+          "id": "gia_bao",
+          "name": "Gia Bảo",
+          "gender": "male",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "hoang_nam",
+          "name": "Hoàng Nam",
+          "gender": "male",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "huu_dat",
+          "name": "Hữu Đạt",
+          "gender": "male",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "quang_huy",
+          "name": "Quang Huy",
+          "gender": "male",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "thanh_phong",
+          "name": "Thanh Phong",
+          "gender": "male",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "bao_kim",
+          "name": "Bảo Kim",
+          "gender": "female",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "khanh_vy",
+          "name": "Khánh Vy",
+          "gender": "female",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "ngoc_huyen",
+          "name": "Ngọc Huyền",
+          "gender": "female",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "phuong_linh",
+          "name": "Phương Linh",
+          "gender": "female",
+          "region": null,
+          "character": null,
+          "aliases": []
+        },
+        {
+          "id": "quynh_nhu",
+          "name": "Quỳnh Như",
+          "gender": "female",
+          "region": null,
+          "character": null,
+          "aliases": []
+        }
+      ]
+    }
+  },
+  "suggested_roles": {
+    "vieneu-turbo": {
+      "narrator_male": "Thiện Minh",
+      "narrator_female": "Trúc Ly",
+      "science_male": "Minh Đức",
+      "science_female": "Mai Anh",
+      "south_male": "Thái Sơn",
+      "south_female": "Mỹ Duyên",
+      "central_male": "Quang Sơn",
+      "central_female": "Ngọc Trân"
+    },
+    "vieneu-nano": {
+      "narrator_male": "Minh Quân",
+      "narrator_female": "Trúc Ly",
+      "science_male": "Hữu Quân",
+      "science_female": "Mai Anh",
+      "south_male": "Adam",
+      "south_female": "Ái Hân"
+    },
+    "korva": {
+      "narrator_male": "gia_bao",
+      "narrator_female": "khanh_vy",
+      "science_male": "quang_huy",
+      "science_female": "phuong_linh"
+    }
+  }
+}

@@ -1,10 +1,12 @@
-# BHH Hoạt Hình 2D/2.5D Việt v0.5.0
+# BHH Hoạt Hình 2D/2.5D Việt v0.5.2
 
 Dựng clip hoạt hình 2D hoặc 2.5D dọc bằng Python/Pillow/FFmpeg, có 5 bối cảnh mẫu đời sống Việt Nam, nhân vật nhất quán, chuyển động, phụ đề theo mốc và tùy chọn tạo giọng Việt offline bằng VieNeu-TTS Turbo/Nano hoặc KorvaTTS, hoặc nhập tệp giọng đọc đã được phép. Không cần API trả phí.
 
 [SKILL.md](SKILL.md) · [Thông số timeline](references/timeline.md) · [Nguồn tham khảo](references/credit.md)
 
 ## Cài vào AI
+
+Đọc [bảng tương thích và cách dùng đa nền tảng](references/platforms.md). Bộ Universal chứa cả hai thư mục skill để cài cùng, nhưng mỗi ZIP riêng vẫn dùng được. Sau khi giải nén, preflight cục bộ bằng `python scripts/preflight.py` để kiểm phụ thuộc; không tự tải model.
 
 1. Tải ZIP của skill, giải nén và giữ nguyên cả thư mục `bhh-hoat-hinh-2d-viet/`. Không chỉ sao chép SKILL.md nếu cần dựng MP4.
 2. Chọn theo ứng dụng:
@@ -103,3 +105,9 @@ Tham khảo [Hoạt hình 2D Việt của Lương Việt Hoàng](https://github.
 **Bản 0.4.0:** đã dựng MP4 thật từ bộ tranh nền/nhân vật idle/talk, Nano offline, 720×1280, 24 FPS, 144 khung, 6 giây, H.264/AAC 48 kHz. Kiểm tra preflight alpha, đường dẫn, file tài nguyên và preview. Chưa phải rig hay lip-sync âm vị.
 
 **Bản 0.5.0:** 48 ca test skill đạt, dựng clip đi bộ 4 pose trên tranh thật 720×1280, 24 FPS, 168 khung, 7 giây, H.264 không tiếng; giữ ba engine TTS ở bản trước, thêm tắt telemetry theo tài liệu ONNX Runtime. Chưa chạy lại TTS sau thay đổi này; không tuyên bố âm thanh của clip thử.
+
+**Bản 0.5.2:** màn hình sạch: tiêu đề chỉ xuất hiện 2,5 giây đầu theo thời gian toàn phim (có thể chọn 2–3 giây hoặc 0), không số cảnh, huy hiệu, thanh tiến trình hay dòng thương hiệu tự động, phụ đề ở phía dưới. Đã dựng lại mẫu 2.5D với WAV có sẵn: 720×1280, 24 FPS, 144 khung, 6 giây, H.264/AAC. Kiểm khung 0,3 và 3,5 giây; không tạo giọng mới. 54 ca test skill đạt. Bổ sung subtitle_style tùy chọn và preflight; có gói Universal cài cả hai skill.
+
+## Danh mục giọng tích hợp
+
+[Xem 46 preset theo engine](references/voices.md). Chạy `python scripts/voice_catalog.py --engine vieneu-turbo` để đọc trực tiếp danh mục, không cần tải model. Nếu dựng WAV, phải có engine và cache hợp lệ như hướng dẫn TTS.

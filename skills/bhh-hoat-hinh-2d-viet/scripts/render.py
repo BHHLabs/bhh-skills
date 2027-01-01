@@ -55,6 +55,9 @@ def validate(project):
         raise ValueError("Cần danh sách scenes không rỗng")
     if len(project["scenes"])>60: raise ValueError("Tối đa 60 cảnh")
     if not isinstance(project.get("title",""),str): raise ValueError("title phải là chuỗi")
+    if project.get("subtitle_style","minimal") not in ("minimal","outline","soft"):raise ValueError("subtitle_style chỉ nhận minimal, outline hoặc soft")
+    title_seconds=project.get("title_seconds",2.5)
+    if isinstance(title_seconds,bool) or not isinstance(title_seconds,(int,float)) or not math.isfinite(title_seconds) or not (title_seconds==0 or 2<=title_seconds<=3):raise ValueError("title_seconds phải là 0 (ẩn) hoặc 2–3 giây")
     if project.get("visual_mode","2d") not in ("2d","2.5d"):raise ValueError("visual_mode chỉ nhận 2d hoặc 2.5d")
     assets=project.get("assets",{})
     if not isinstance(assets,dict) or len(assets)>48:raise ValueError("Tối đa 48 ảnh/dự án")
@@ -319,7 +322,17 @@ def motion_at(actor,t,action,duration,ground):
         q=(t-a["t"])/(b["t"]-a["t"])
     return tuple(a.get(k,d)+(b.get(k,d)-a.get(k,d))*q for k,d in (("x",180),("y",ground),("scale",1),("opacity",1)))
 
-def art_frame(project,s,t,font_path,size):
+def title_visible(project,s,t,elapsed=None):
+    if elapsed is None:
+        elapsed=t
+        for candidate in project["scenes"]:
+            if candidate is s:break
+            elapsed+=candidate["seconds"]
+        else:
+            elapsed=t
+    return bool(project.get("title","")) and 0<=elapsed<project.get("title_seconds",2.5)
+
+def art_frame(project,s,t,font_path,size,elapsed=None):
     # Artwork renders at the requested native output size, not a 360px upscale.
     images=getattr(project,"asset_images",None)
     if images is None:raise ValueError("Chưa đọc ảnh: dùng load(project.json)")
@@ -370,9 +383,10 @@ def art_frame(project,s,t,font_path,size):
     f=lambda n:font(font_path,max(1,round(n*factor)))
     def rect(xy,fill):d.rounded_rectangle(tuple(round(v*factor) for v in xy),radius=round(8*factor),fill=fill)
     def txt(x,y,text,n,fill):d.text((round(x*factor),round(y*factor)),text,font=f(n),fill=fill,anchor="mm")
-    title=project.get("title","BHH · Hoạt hình")
-    if d.textlength(title,font=f(15))>300*factor:title=title[:33]+"…"
-    rect((22,25,338,58),(16,39,40,210));txt(180,41,title,15,"#fff5d7")
+    if title_visible(project,s,t,elapsed):
+        title=project["title"]
+        while d.textlength(title,font=f(15))>300*factor and len(title)>1:title=title[:-2]+"…"
+        rect((22,25,338,58),(16,39,40,210));txt(180,41,title,15,"#fff5d7")
     cap=s.get("caption","")
     if s.get("cues"):cap=next((c["text"] for c in s["cues"] if c["start"]<=t<c["end"]),"")
     if cap:
@@ -380,14 +394,16 @@ def art_frame(project,s,t,font_path,size):
         if len(lines)>4:sizefont=14;lines=wrap(d,cap,f(sizefont),286*factor)
         if len(lines)>4:raise ValueError("Phụ đề vượt vùng an toàn")
         top=560-len(lines)*22
-        rect((24,top-8,336,top+len(lines)*22+8),(16,39,40,220))
-        for i,l in enumerate(lines):txt(180,top+i*22+11,l,sizefont,"#fff5d7")
-    txt(180,606,"BHH LABS  •  HOẠT HÌNH",10,"#fff3de")
+        subtitle_style=project.get("subtitle_style","minimal")
+        if subtitle_style=="soft":
+            rect((24,top-8,336,top+len(lines)*22+8),(16,39,40,180))
+        for i,l in enumerate(lines):
+            d.text((round(180*factor),round((top+i*22+11)*factor)),l,font=f(sizefont),fill="#fff5d7",anchor="mm",stroke_width=max(1,round(factor*(1.25 if subtitle_style=="outline" else .8))),stroke_fill="#253634")
     canvas.alpha_composite(ui)
     return canvas.convert("RGB")
 
-def frame(project,s,t,font_path,size=None):
-    if asset_scene(project,s):return art_frame(project,s,t,font_path,size or (W,H))
+def frame(project,s,t,font_path,size=None,elapsed=None):
+    if asset_scene(project,s):return art_frame(project,s,t,font_path,size or (W,H),elapsed)
     f=lambda n:font(font_path,n)
     im=background(s,t,f)
     depth_mode=s.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
@@ -408,10 +424,11 @@ def frame(project,s,t,font_path,size=None):
             draw_actor(im,a,project.get("actors",{})[a["id"]],t,s["seconds"],speaking)
     if depth_mode and s.get("camera",{}).get("foreground",True):foreground(im,pan)
     d=ImageDraw.Draw(im)
-    box(d,(21,24,339,60),"#284b45")
-    title=project.get("title","BHH · Hoạt hình 2D")
-    if d.textlength(title,font=f(15))>300: title=title[:33]+"…"
-    label(d,(180,42),title,f(15),"#fff2d8")
+    if title_visible(project,s,t,elapsed):
+        box(d,(21,24,339,60),"#284b45")
+        title=project["title"]
+        while d.textlength(title,font=f(15))>300 and len(title)>1:title=title[:-2]+"…"
+        label(d,(180,42),title,f(15),"#fff2d8")
     caption=s.get("caption","")
     if s.get("cues"):
         caption=next((c["text"] for c in s["cues"] if c["start"]<=t<c["end"]),"")
@@ -419,10 +436,10 @@ def frame(project,s,t,font_path,size=None):
         cf=f(17);lines=wrap(d,caption,cf,286)
         if len(lines)>4:cf=f(14);lines=wrap(d,caption,cf,286)
         if len(lines)>4:raise ValueError("Phụ đề vượt vùng an toàn, chia cue ngắn hơn")
-        top=500-len(lines)*21
-        box(d,(24,top-10,336,top+len(lines)*21+10),"#263d3c")
-        for i,l in enumerate(lines):label(d,(180,top+i*21+10),l,cf,"#fff4df")
-    label(d,(180,565),"BHH LABS  •  HOẠT HÌNH 2D",f(10),"#536b65")
+        top=560-len(lines)*21
+        subtitle_style=project.get("subtitle_style","minimal")
+        if subtitle_style=="soft":box(d,(24,top-10,336,top+len(lines)*21+10),"#263d3c")
+        for i,l in enumerate(lines):d.text((180,top+i*21+10),l,font=cf,fill="#fff4df",anchor="mm",stroke_width=2 if subtitle_style=="outline" else 1,stroke_fill="#263d3c")
     return im
 def load(p):
     path=Path(p).resolve();data=json.loads(path.read_text(encoding="utf-8"))
@@ -452,11 +469,12 @@ def render(project,out,font_path,width=720,height=1280,fps=24,audio=None):
         cmd+=["-c:v","libx264","-threads","2","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-movflags","+faststart",str(temp)]
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=subprocess.PIPE)
         try:
+            frame_index=0
             for s in project["scenes"]:
                 for n in range(round(s["seconds"]*fps)):
-                    im=frame(project,s,n/fps,font_path,(width,height))
+                    im=frame(project,s,n/fps,font_path,(width,height),elapsed=frame_index/fps)
                     if im.size!=(width,height):im=im.resize((width,height),Image.Resampling.LANCZOS)
-                    p.stdin.write(im.tobytes())
+                    p.stdin.write(im.tobytes());frame_index+=1
             p.stdin.close();err=p.stderr.read();code=p.wait()
             if code:raise RuntimeError(err.decode(errors="replace"))
         except BaseException:
@@ -481,7 +499,7 @@ def main():
             if t<s["seconds"]:
                 path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True)
                 if path.exists():raise FileExistsError(path)
-                frame(project,s,t,a.font,(720,1280)).resize((720,1280),Image.Resampling.LANCZOS).save(path);print(path);return
+                frame(project,s,t,a.font,(720,1280),elapsed=a.preview).resize((720,1280),Image.Resampling.LANCZOS).save(path);print(path);return
             t-=s["seconds"]
         p.error("Mốc vượt thời lượng")
     print(json.dumps(render(project,a.out,a.font,a.width,a.width*16//9,a.fps,a.audio),ensure_ascii=False))

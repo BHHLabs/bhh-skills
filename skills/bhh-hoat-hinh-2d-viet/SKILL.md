@@ -2,7 +2,7 @@
 name: bhh-hoat-hinh-2d-viet
 description: Lập kịch bản và dựng MP4 hoạt hình 2D hoặc 2.5D dọc 9:16 bằng mã và bộ ảnh minh họa, ưu tiên cảnh đời sống Việt, nhân vật nhất quán, animation theo pose, keyframe và chuyển động có mốc, giọng tổng hợp tiếng Việt offline và phụ đề. Dùng khi người dùng muốn clip kể chuyện TikTok/Reels/Shorts 2D hoặc mẫu hoạt hình chạy cục bộ miễn phí. Không dùng để tạo video người thật, bắt chước giọng chưa được phép hoặc sản xuất 3D.
 metadata:
-  version: 0.5.0
+  version: 0.5.2
   author: BHH Labs
 ---
 
@@ -10,11 +10,15 @@ metadata:
 
 Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https://github.com/lvhoang90/hoat-hinh-2d-viet) của Lương Việt Hoàng. Renderer kèm theo do BHH Labs triển khai riêng bằng Python, Pillow và FFmpeg; không đi kèm mã, hình hoặc nhạc của kho tham khảo. Xem [ghi công](references/credit.md).
 
+## Khả năng nền tảng
+
+Đọc [hướng dẫn đa nền tảng](references/platforms.md) nếu trợ lý không truy cập GitHub hoặc không nhận dạng được skill. Dùng TXT nếu chỉ đọc hướng dẫn, ZIP nếu cần mã. Chạy preflight nếu có shell; không tự tải model, không khai báo đã cài/chạy nếu chưa có bằng chứng.
+
 ## Chọn chế độ
 
 - **Kịch bản:** giao lời kể và storyboard nếu người dùng chỉ muốn kế hoạch.
 - **Dựng mẫu:** chạy renderer để giao MP4 thật có hình chuyển động và phụ đề.
-- **Dựng có giọng:** dùng VieNeu-TTS v3 Turbo/Nano hoặc KorvaTTS ngoại tuyến qua `scripts/voice.py`, hoặc nhập giọng hợp lệ. Chỉ dùng preset được phép; không clone giọng. Cài mô hình riêng khi người dùng đồng ý tải lần đầu, không gọi API trả phí.
+- **Dựng có giọng:** dùng VieNeu-TTS v3 Turbo/Nano hoặc KorvaTTS ngoại tuyến qua `scripts/voice.py`, hoặc nhập giọng hợp lệ. Chọn trực tiếp từ [danh mục 46 preset theo engine](references/voices.md) hoặc assets/voice-catalog.json, kiểm mã bằng scripts/voice_catalog.py; không cần tra website. Chỉ dùng preset được phép; không clone giọng. Cài mô hình riêng khi người dùng đồng ý tải lần đầu, không gọi API trả phí.
 - Nếu cần nhân vật/bối cảnh ngoài 5 mẫu có sẵn, bổ sung mã vẽ và kiểm thử; không coi bản mẫu như giới hạn sáng tạo.
 
 ## Quy trình thực tế
@@ -25,7 +29,7 @@ Skill độc lập tham khảo quy trình của [Hoạt hình 2D Việt](https:/
 4. Xem hình ở đầu, giữa, cuối: `python scripts/render.py assets/mau.json --preview 4 --out preview.png`. Sửa nếu che mặt, sai chữ, tràn vùng an toàn.
 5. Có giọng: khai báo `voices` và `dialogue`, cài engine theo [hướng dẫn TTS](references/tts.md), chỉ thêm `--download-model` khi được phép tải lần đầu, chạy `python scripts/voice.py assets/mau-giong.json --out-dir voice-build --render`. Script sinh từng câu, đo WAV thật, tăng thời lượng nếu cần và tạo cue theo câu. Xem [hướng dẫn TTS](references/tts.md). Phải nghe lại toàn bộ, kiểm lỗi đọc và phần kết; miệng chuyển động theo lượt nói, không gọi đây là lip-sync âm vị.
 6. Dựng: `python scripts/render.py assets/mau.json --out clip.mp4 --width 720 --fps 24`. Có giọng hợp lệ thì thêm `--audio voice.wav`. Chọn 1080 nếu môi trường cho phép.
-7. Kiểm tra FFprobe: khung dọc, thời lượng, FPS, codec, số luồng video/audio; xem nhiều khung, nghe đầy đủ nếu có giọng. Giao MP4 và nói rõ kết quả thật: đây là bản không tiếng hay đã có giọng, những gì chưa kiểm thử. Không ghi đè file đầu ra.
+7. Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Chỉ giữ tiêu đề mở đầu ở 2–3 giây đầu và phụ đề tiếng Việt sạch ở phía dưới. Dùng title_seconds=2.5 (mặc định), 0 để tắt hẳn khi người dùng chọn bỏ tiêu đề; không viết watermark lên video. Nếu người dùng chọn kiểu phụ đề hoặc chuyển cảnh riêng, tuân thủ; không tuyên bố renderer đã hỗ trợ hiệu ứng chưa triển khai. Kiểm tra FFprobe: khung dọc, thời lượng, FPS, codec, số luồng video/audio; xem nhiều khung, nghe đầy đủ nếu có giọng. Giao MP4 và nói rõ kết quả thật: đây là bản không tiếng hay đã có giọng, những gì chưa kiểm thử. Không ghi đè file đầu ra.
 8. Chỉ chuẩn bị bản đăng, không tự phát hành. Tin thực tế phải có nguồn chính thống và ngày cụ thể; phân biệt cảnh minh họa với footage thật. Nếu nền tảng yêu cầu, ghi nhãn nội dung AI.
 
 ## Chạy cục bộ

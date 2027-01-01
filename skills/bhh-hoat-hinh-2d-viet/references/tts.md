@@ -24,6 +24,10 @@ Ví dụ lần đầu `python scripts/voice.py --engine vieneu-nano --download-m
 - [VietTTS](https://github.com/dangvansam/viet-tts) code Apache-2.0, cần kiểm riêng giấy phép các model/giọng và phần cứng trước khi dùng.
 - [eSpeak NG](https://github.com/espeak-ng/espeak-ng) nhẹ, GPL-3.0+, hỗ trợ tiếng Việt, chất giọng tổng hợp cơ bản. Chỉ tham khảo, không dùng thay khi lỗi.
 
+## Danh mục giọng tích hợp
+
+Đọc [46 preset theo engine](voices.md) và assets/voice-catalog.json. Dùng scripts/voice_catalog.py không cần model để chọn mã, sau đó --list-voices khi engine đã cài để xác minh. Giữ giọng nhất quán trong timeline; không tự đổi giọng.
+
 ## Khai báo giọng
 
 Trong JSON cấp dự án: `"voices":{"nam":"Thiện Minh","mai":"Trúc Ly"}`.

@@ -1,5 +1,14 @@
 "use strict";
 const ANIMATION_SKILL_ID="bhh-hoat-hinh-2d-viet";
+function animationTitlePolicy(d={}){
+  const base="Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình.";
+  const title=String(d.titleText||"").trim();
+  const titleRule=d.titleMode==="none"?"Không hiển thị tiêu đề ở bất kỳ thời điểm nào.":"Chỉ giữ tiêu đề mở đầu ở 2–3 giây đầu"+(title?" với nội dung “"+title+"”":" (dùng tên chủ đề)")+", sau đó ẩn hoàn toàn tiêu đề.";
+  const subtitles=d.subtitleMode==="outline"?"Chỉ dùng phụ đề tiếng Việt sạch ở phía dưới, chữ có viền mỏng, không nền.":d.subtitleMode==="soft"?"Giữ phụ đề tiếng Việt phía dưới, nền mờ nhẹ, không đóng khung cứng.":"Giữ phụ đề tiếng Việt sạch ở phía dưới, kiểu chữ/UI tối giản như phim ngắn, không đóng khung cứng.";
+  const transition=d.transitionMode==="fade"?"Chuyển cảnh bằng tan mờ tự nhiên, giữ khung hình sạch toàn màn hình.":d.transitionMode==="cut"?"Cắt cảnh theo hành động liên tục, không dùng thẻ chuyển cảnh dạng slide.":"Chuyển cảnh mượt bằng chuyển động camera hoặc tan mờ, giữ khung hình sạch toàn màn hình.";
+  return [base,titleRule,subtitles,transition,"Tạo cảm giác phim hoạt hình điện ảnh liền mạch, không giống slide bài giảng."].join(" ");
+}
+
 function buildAnimationPrompt(current,d,answerLanguage,workMode){
   const raw=current.fields.map((f,i)=>String((d.values||[])[i]||"").trim());
   const filled=raw.some(Boolean);
@@ -12,7 +21,7 @@ function buildAnimationPrompt(current,d,answerLanguage,workMode){
     "Đọc nội dung hai SKILL.md và dùng đúng thư mục, script đi kèm. Nếu AI không đọc được GitHub, dùng bản TXT hướng dẫn hoặc yêu cầu người dùng đính kèm hai ZIP. TXT cung cấp hướng dẫn, ZIP có mã/script. Không giả vờ đã cài hoặc chạy skill.",
     "Yêu cầu: "+(v[1]||"Lập 4–6 cảnh nối tiếp theo chủ đề, chọn thời lượng và tỉ lệ phù hợp, nêu giả định nếu chưa ấn định. Không tự đổi nội dung quan trọng."),
     (v[2]||"Vẽ nền, nhân vật và đạo cụ bằng công cụ tạo ảnh thực tế nếu có. Giữ ngoại hình nhất quán; tách lớp, tạo animation pose/keyframe, parallax nếu chọn 2.5D.")+" Không dùng hình khối sơ sài thay tranh minh họa khi có công cụ phù hợp.",
-    "Không chèn nhãn đánh số cảnh (01/06, Bước 1…), không thêm huy hiệu góc màn hình hay thanh tiến trình. Chỉ giữ tiêu đề mở đầu ở 2–3 giây đầu và phụ đề tiếng Việt sạch ở phía dưới.",
+    animationTitlePolicy(d),
     v[3]||"Nếu cần giọng, dùng VieNeu-TTS hoặc KorvaTTS offline, chỉ tải model nếu được phép. Căn timeline và phụ đề từ WAV thực; không tạo nhạc hoặc giọng trái phép.",
     v[4]||"Xuất MP4 dọc 9:16, 1080×1920 nếu môi trường cho phép. Kiểm tra khung đầu, giữa, cuối, phụ đề, âm thanh và FFprobe; nêu rõ những phần chưa kiểm chứng."
   ];
@@ -34,7 +43,7 @@ function buildBhhSkillPrompt(current,d,answerLanguage,workMode){
   parts.push("Trả lời bằng "+(answerLanguage==="en"?"tiếng Anh":"tiếng Việt")+". Không bịa số liệu, tệp, kết quả kiểm thử hoặc quyền truy cập. Không sử dụng dữ liệu riêng tư, token hoặc dịch vụ trả phí nếu chưa được phép. Nêu kết quả thực, hạn chế và bước tiếp theo.");
   return parts.join("\n")
  }
-if(typeof module==="object"&&module.exports)module.exports={buildBhhSkillPrompt};
+if(typeof module==="object"&&module.exports)module.exports={buildBhhSkillPrompt,animationTitlePolicy};
 if(typeof document!=="undefined")(function(){
  const data=BHH_PROMPT_DATA;
  const el=id=>document.getElementById(id);
@@ -48,18 +57,27 @@ if(typeof document!=="undefined")(function(){
  function option(value,label){const o=document.createElement("option");o.value=value;o.textContent=label;return o}
  function buildGroups(selected="all"){group.replaceChildren(option("all",nameCategory("all")),...categories.map(c=>option(c,nameCategory(c))));group.value=selected}
  function buildSkills(selected){const list=group.value==="all"?data:data.filter(x=>x.category===group.value);skill.replaceChildren(...list.map(x=>option(x.id,x.name)));skill.value=list.some(x=>x.id===selected)?selected:list[0].id}
- function saved(id){if(!drafts.has(id))drafts.set(id,{values:["","",""],extra:""});return drafts.get(id)}
- function capture(){if(!current)return;const d=saved(current.id);d.values=[...fields.querySelectorAll("textarea,select")].map(x=>x.value);d.extra=extra.value}
- function describe(){el("ps-desc").textContent=current.description[lang()];el("ps-source").href="https://github.com/BHHLabs/bhh-skills/blob/main/skills/"+current.id+"/SKILL.md";el("ps-install").href="install.html?skill="+encodeURIComponent(current.id);const demo=el("ps-animation-demo");if(demo){demo.hidden=current.id!=="bhh-hoat-hinh-2d-viet";if(demo.hidden){demo.open=false;demo.querySelectorAll("video").forEach(v=>v.pause())}}const templates=el("ps-animation-templates");if(templates)templates.hidden=current.id!=="bhh-hoat-hinh-2d-viet";const install=el("ps-animation-install");if(install)install.hidden=current.id!=="bhh-hoat-hinh-2d-viet";}
+ function saved(id){if(!drafts.has(id))drafts.set(id,{values:["","",""],extra:"",titleMode:"opening",titleText:"",subtitleMode:"minimal",transitionMode:"smooth"});return drafts.get(id)}
+ function capture(){if(!current)return;const d=saved(current.id);d.values=[...fields.querySelectorAll("textarea,select")].map(x=>x.value);d.extra=extra.value;if(current.id===ANIMATION_SKILL_ID){d.titleMode=el("ps-animation-title-mode").value;d.titleText=el("ps-animation-title-text").value;d.subtitleMode=el("ps-animation-subtitle-mode").value;d.transitionMode=el("ps-animation-transition-mode").value}}
+ function describe(){el("ps-desc").textContent=current.description[lang()];el("ps-source").href="https://github.com/BHHLabs/bhh-skills/blob/main/skills/"+current.id+"/SKILL.md";el("ps-install").href="install.html?skill="+encodeURIComponent(current.id);const demo=el("ps-animation-demo");if(demo){demo.hidden=current.id!=="bhh-hoat-hinh-2d-viet";if(demo.hidden){demo.open=false;demo.querySelectorAll("video").forEach(v=>v.pause())}}const templates=el("ps-animation-templates");if(templates)templates.hidden=current.id!=="bhh-hoat-hinh-2d-viet";const install=el("ps-animation-install");if(install)install.hidden=current.id!=="bhh-hoat-hinh-2d-viet";const title=el("ps-animation-title-options");if(title)title.hidden=current.id!==ANIMATION_SKILL_ID;}
  function drawFields(){const d=saved(current.id);fields.replaceChildren();current.fields.forEach((f,i)=>{
   const label=document.createElement("label"),span=document.createElement("span"),ta=document.createElement(f.choices?"select":"textarea");
   span.textContent=f[lang()];ta.id="ps-input-"+i;if(f.choices){ta.append(option("",tr("Chọn nếu phù hợp","Select if applicable")),...f.choices.map(x=>option(x,x)))}else{ta.rows=3;ta.placeholder=f.example}ta.value=d.values[i]||"";ta.addEventListener("input",()=>{capture();generate()});label.append(span,ta);fields.append(label)
- });extra.value=d.extra;describe()}
+ });extra.value=d.extra;
+ if(current.id===ANIMATION_SKILL_ID){el("ps-animation-title-mode").value=d.titleMode||"opening";el("ps-animation-title-text").value=d.titleText||"";el("ps-animation-subtitle-mode").value=d.subtitleMode||"minimal";el("ps-animation-transition-mode").value=d.transitionMode||"smooth";syncTitleTemplates(d)}
+ describe()}
+ function syncTitleTemplates(d){
+   const mode=d.titleMode==="none";
+   el("ps-animation-title-text-wrap").hidden=mode;el("ps-animation-title-text").disabled=mode;
+   const policy=animationTitlePolicy(d);
+   document.querySelectorAll("#ps-animation-templates textarea").forEach(t=>{if(!t.dataset.baseTemplate)t.dataset.baseTemplate=t.value;t.value=t.dataset.baseTemplate.replace(/Không chèn nhãn đánh số cảnh[^\n]*/u,policy)});
+ }
  function promptText(){return buildBhhSkillPrompt(current,saved(current.id),response.value,mode.value)}
  function generate(){manual=false;out.value=promptText();status.textContent=""}
  function selectSkill(){capture();current=data.find(x=>x.id===skill.value);drawFields();generate()}
  group.addEventListener("change",()=>{capture();buildSkills(current?.id);selectSkill()});
  skill.addEventListener("change",selectSkill);
+ ["ps-animation-title-mode","ps-animation-title-text","ps-animation-subtitle-mode","ps-animation-transition-mode"].forEach(id=>{const x=el(id);if(x)x.addEventListener(id.endsWith("mode")?"change":"input",()=>{capture();syncTitleTemplates(saved(current.id));generate()})});
  extra.addEventListener("input",()=>{capture();generate()});mode.addEventListener("change",generate);response.addEventListener("change",generate);
  el("ps-example").addEventListener("click",()=>{const d=saved(current.id);d.values=current.fields.map(f=>f.example);d.extra="";drawFields();generate();status.textContent=tr("Đã điền ví dụ; bạn có thể chỉnh sửa.","Example filled; edit as needed.")});
  el("ps-reset").addEventListener("click",()=>{drafts.delete(current.id);drawFields();generate();status.textContent=tr("Đã xóa nội dung của skill này.","Fields cleared for this skill.")});
