@@ -1,0 +1,4 @@
+interface:
+  display_name: BHH Anime Studio
+  short_description: Dựng phim anime từ chuỗi drawing và thoại thật
+  default_prompt: "Dùng $bhh-anime-studio lập storyboard, tạo khung hình nguyên bản, căn thoại và xuất MP4 với FPS thực nếu đủ công cụ."

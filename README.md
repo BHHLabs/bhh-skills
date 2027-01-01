@@ -6,11 +6,11 @@
 
 BHH Skills cung cấp các hướng dẫn AI có thể sử dụng lại. Bạn có thể chọn đúng kỹ năng cho nhu cầu của mình, từ soạn giáo án, luyện tập và ra đề đến lập trình, thiết kế website, viết truyện và quản lý công việc.
 
-**29 skill Community · 8 gói giáo dục · 4 cấp học · MIT License**
+**30 skill Community · 8 gói giáo dục · 4 cấp học · MIT License**
 
 ## Bắt đầu nhanh
 
-- [Tạo prompt mẫu cho 29 skill Community](https://bhhlabs.github.io/bhh-skills/prompt-studio.html): chọn công việc, điền dữ kiện, sao chép hoặc tải TXT. Nội dung tạo cục bộ, không tự gọi AI.
+- [Tạo prompt mẫu cho 30 skill Community](https://bhhlabs.github.io/bhh-skills/prompt-studio.html): chọn công việc, điền dữ kiện, sao chép hoặc tải TXT. Nội dung tạo cục bộ, không tự gọi AI.
 
 - Dùng **ChatGPT, Claude hoặc Gemini**: mở skill cần dùng, sao chép toàn bộ SKILL.md vào cuộc trò chuyện mới. Nếu tài khoản có tính năng lưu kỹ năng, bạn có thể lưu rồi thử trong chat khác.
 - Dùng **Claude Code, Codex hoặc Antigravity**: xem [hướng dẫn cài đặt theo nền tảng](docs/multi-agent-install.md).
@@ -49,9 +49,9 @@ Tài nguyên bổ trợ THCS–THPT, tìm nguồn gốc tin và kiểm tra câu 
 
 Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nhi đồng; 12 thành ngữ và 12 tục ngữ, kèm ý nghĩa, ví dụ và prompt thực hành. [Mở trang](https://bhhlabs.github.io/bhh-skills/van-hoa.html) · [Tải skill ZIP](education/bhh-gia-tri-song-v1.0.2/BHH-Gia-Tri-Song-v1.0.2.zip?raw=true).
 
-## BHH Community · v1.9.0
+## BHH Community · v1.10.0
 
-**29 kỹ năng miễn phí** giúp bạn làm việc có phương pháp, từ ý tưởng đến kết quả. Thư viện gồm bốn nhóm:
+**30 kỹ năng miễn phí** giúp bạn làm việc có phương pháp, từ ý tưởng đến kết quả. Thư viện gồm bốn nhóm:
 
 | Nhóm | Công việc |
 | --- | --- |
@@ -60,7 +60,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | Tri thức & chatbot | Quản lý ngữ cảnh, khai thác tài liệu, thiết kế chatbot và theo dõi thông tin thị trường. |
 | Sáng tạo | Viết văn bản, phát triển truyện, lập kịch bản, thiết kế ảnh và dựng video. |
 
-[Bảng chọn đúng skill theo công việc](docs/skill-routing.md) · [Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 29 skill](#all-29-community-skills--danh-mục-29-skill-miễn-phí)
+[Bảng chọn đúng skill theo công việc](docs/skill-routing.md) · [Khám phá toàn bộ thư viện](https://bhhlabs.github.io/bhh-skills/skills.html) · [Danh mục 30 skill](#all-30-community-skills--danh-mục-30-skill-miễn-phí)
 
 ### Kỹ năng nổi bật
 
@@ -79,6 +79,7 @@ Tài nguyên học tập bổ trợ: 5 điều Bác Hồ dạy thiếu niên, nh
 | [BHH Image Creator](skills/bhh-image-creator/README.md) | Vẽ ảnh, game đa thể loại, asset phim và kiểm alpha. | [ZIP](downloads/bhh-image-creator-v0.2.1.zip?raw=true) |
 | [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/README.md) | Hoạt hình 2D/2.5D, camera parallax, nhiều giọng offline, phụ đề và MP4. | [ZIP](downloads/bhh-hoat-hinh-2d-viet-v0.5.2.zip?raw=true) |
 | [BHH Voice Studio](skills/bhh-voice-studio/README.md) | Giọng Việt offline, 46 preset, WAV và SRT. | [ZIP](downloads/bhh-voice-studio-v0.1.0.zip?raw=true) |
+| [BHH Anime Studio](skills/bhh-anime-studio/README.md) | Anime nguyên bản, drawing sequence và xuất MP4 60fps. | [ZIP](downloads/bhh-anime-studio-v0.1.0.zip?raw=true) |
 
 [Bộ cài đa nền tảng Universal](downloads/bhh-animation-universal-v0.5.2.zip?raw=true) · [Hướng dẫn Universal](tools/animation-universal/README.md) · [▶ Xem hai video demo 2D/2.5D](https://bhhlabs.github.io/bhh-skills/animation-demo.html) · [MP4 2D](docs/assets/animation-demo-2d.mp4?raw=true) · [MP4 2.5D](docs/assets/animation-demo-25d.mp4?raw=true)
 
@@ -95,7 +96,7 @@ Chọn cách phù hợp với ứng dụng AI của bạn. Các gói Giáo dục
 
 > Việc cài trực tiếp tùy phiên bản và tài khoản AI; chưa kiểm thử trên mọi nền tảng. Nếu không có chức năng cài skill, dùng cách dán SKILL.md vào chat.
 
-## All 29 Community skills / Danh mục 29 skill miễn phí
+## All 30 Community skills / Danh mục 30 skill miễn phí
 
 [Development / Lập trình](#development--lập-trình) · [Agents & automation / Agent và tự động hóa](#agents--automation--agent-và-tự-động-hóa) · [Knowledge & chatbot / Tri thức và chatbot](#knowledge--chatbot--tri-thức-và-chatbot) · [Creative / Sáng tạo](#creative--sáng-tạo)
 
@@ -150,6 +151,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 | [BHH Game Asset Studio](skills/bhh-game-asset-studio/SKILL.md) | 1.0.0 | Modular game sprites, animation, tilesets, UI, VFX and PNG export | Vẽ sprite tách lớp, animation, tileset, UI, VFX và xuất PNG game |
 | [BHH Hoạt Hình 2D/2.5D Việt](skills/bhh-hoat-hinh-2d-viet/SKILL.md) | 0.5.2 | Vietnamese 2D/2.5D animation, multiple offline TTS engines and captions | Dựng hoạt hình 2D/2.5D Việt 9:16, nhiều engine giọng offline |
 | [BHH Voice Studio](skills/bhh-voice-studio/SKILL.md) | 0.1.0 | Vietnamese offline voiceover, 46 preset choices, WAV and timed SRT | Giọng Việt offline, 46 lựa chọn preset, xuất WAV và SRT đồng bộ |
+| [BHH Anime Studio](skills/bhh-anime-studio/SKILL.md) | 0.1.0 | Original anime film workflow, drawing sequences, audio, subtitles and MP4 up to 60fps | Dựng phim anime nguyên bản từ chuỗi khung vẽ, âm thanh và phụ đề, xuất MP4 đến 60fps |
 
 [Tải toàn bộ thư viện ZIP](https://github.com/BHHLabs/bhh-skills/archive/refs/heads/main.zip) · [Duyệt thư mục skill](skills/) · [Danh mục JSON](skills-catalog.json)
 
@@ -164,7 +166,7 @@ Chọn tên skill để đọc hướng dẫn, chức năng và ví dụ. Nhãn 
 
 [Rà soát toàn bộ thư viện ngày 25/12/2026](docs/public-audit-2026-12-25.md) · [Kiểm tra gói, metadata và liên kết](scripts/verify_public_library.py) · [Kiểm prompt](scripts/test_page_prompts.js).
 
-- [Nhật ký phát hành v1.9.0](docs/community-v1.9.0.md) · [v1.8.0](docs/community-v1.8.0.md) · [v1.7.0](docs/community-v1.7.0.md) · [v1.6.0](docs/community-v1.6.0.md) · [v1.5.0](docs/community-v1.5.0.md) · [v1.4.0](docs/community-v1.4.0.md) · [v1.3.0](docs/community-v1.3.0.md) · [v1.2.0](docs/community-v1.2.0.md) · [v1.1.0](docs/community-v1.1.0.md)
+- [Nhật ký phát hành v1.10.0](docs/community-v1.10.0.md) · [v1.9.0](docs/community-v1.9.0.md) · [v1.8.0](docs/community-v1.8.0.md) · [v1.7.0](docs/community-v1.7.0.md) · [v1.6.0](docs/community-v1.6.0.md) · [v1.5.0](docs/community-v1.5.0.md) · [v1.4.0](docs/community-v1.4.0.md) · [v1.3.0](docs/community-v1.3.0.md) · [v1.2.0](docs/community-v1.2.0.md) · [v1.1.0](docs/community-v1.1.0.md)
 - [BHH Agent & Chatbot](docs/agent-chatbot-pack.md) · [Ví dụ tiếng Việt](docs/agent-chatbot-examples.md)
 - [Hướng dẫn Community Expansion](docs/community-expansion.md)
 - [Kiểm tra cấu trúc và các bộ test cục bộ](scripts/verify_community.py) · [Hướng dẫn kỹ thuật Skill Doctor (Việt–Anh)](docs/skill-doctor-install.md)

@@ -107,7 +107,7 @@ def audit(root):
         zp = root / "downloads" / basename
         if not zp.exists():
             # Skills without standalone ZIPs are supplied via the complete source pack.
-            if name in {"bhh-code-loop-community", "bhh-web-studio-community", "bhh-novel-creator-community", "bhh-stock-watch-community", "bhh-viet-nghiem-ngat", "bhh-logo-design-community", "bhh-minecraft-pack-bridge", "bhh-web-qa", "bhh-cloudflare-deploy", "bhh-game-asset-studio", "bhh-hoat-hinh-2d-viet", "bhh-voice-studio"}:
+            if name in {"bhh-code-loop-community", "bhh-web-studio-community", "bhh-novel-creator-community", "bhh-stock-watch-community", "bhh-viet-nghiem-ngat", "bhh-logo-design-community", "bhh-minecraft-pack-bridge", "bhh-web-qa", "bhh-cloudflare-deploy", "bhh-game-asset-studio", "bhh-hoat-hinh-2d-viet", "bhh-voice-studio", "bhh-anime-studio"}:
                 errors.append(f"missing active download {basename}")
             continue
         def one():

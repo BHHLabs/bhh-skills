@@ -1,7 +1,7 @@
 {
   "edition": "community",
   "license": "MIT",
-  "count": 29,
+  "count": 30,
   "skills": [
     {
       "id": "bhh-developer-workflow",
@@ -321,6 +321,17 @@
         "vi": "Giọng Việt offline, 46 lựa chọn preset, xuất WAV và SRT đồng bộ"
       },
       "entrypoint": "skills/bhh-voice-studio/SKILL.md"
+    },
+    {
+      "id": "bhh-anime-studio",
+      "name": "BHH Anime Studio",
+      "version": "0.1.0",
+      "category": "Creative / Sáng tạo",
+      "description": {
+        "en": "Original anime film workflow, drawing sequences, audio, subtitles and MP4 up to 60fps",
+        "vi": "Dựng phim anime nguyên bản từ chuỗi khung vẽ, âm thanh và phụ đề, xuất MP4 đến 60fps"
+      },
+      "entrypoint": "skills/bhh-anime-studio/SKILL.md"
     }
   ]
 }

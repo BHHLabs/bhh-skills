@@ -958,6 +958,46 @@ const BHH_PROMPT_DATA = [
     ],
     "rule": "Ưu tiên model VieNeu Turbo. Dùng danh mục 46 preset trong assets/voice-catalog.json, chọn mã hợp lệ theo engine, kiểm cache và phụ thuộc trước khi tạo giọng. Chỉ tải model nếu được phép, không tự đổi giọng, không gọi API trả phí. Chia câu 1–150 ký tự; đo WAV thật, kiểm phụ đề, nghe lại. TXT không có runtime thì báo rõ không thể xuất WAV.",
     "deliverable": "WAV thật, WAV từng câu, SRT và report.json; ghi engine, giọng, thời lượng, giới hạn và kết quả kiểm tra thực."
+  },
+  {
+    "id": "bhh-anime-studio",
+    "name": "BHH Anime Studio",
+    "category": "Creative / Sáng tạo",
+    "description": {
+      "en": "Original anime film workflow, drawing sequences, audio, subtitles and MP4 up to 60fps",
+      "vi": "Dựng phim anime nguyên bản từ chuỗi khung vẽ, âm thanh và phụ đề, xuất MP4 đến 60fps"
+    },
+    "fields": [
+      {
+        "vi": "Chủ đề / kịch bản",
+        "en": "Topic / script",
+        "example": "Một cô bé tìm thấy bức thư của người đi xa bên dòng sông quê Việt Nam."
+      },
+      {
+        "vi": "Định dạng và FPS xuất",
+        "en": "Aspect ratio and output FPS",
+        "example": "9:16, 45–60 giây, 30fps",
+        "choices": [
+          "9:16, 45–60 giây, 24fps",
+          "9:16, 45–60 giây, 30fps",
+          "9:16, 45–60 giây, 60fps",
+          "16:9, 60–90 giây, 24fps",
+          "16:9, 60–90 giây, 60fps"
+        ]
+      },
+      {
+        "vi": "Nhân vật, art và chuyển động",
+        "en": "Characters, art and animation",
+        "example": "Anime nguyên bản, khóa character bible, chuyển động biểu cảm, tóc, tay/chân, tạo key pose và in-between thật."
+      },
+      {
+        "vi": "Giọng và phụ đề",
+        "en": "Voice and captions",
+        "example": "Ưu tiên VieNeu-TTS Turbo offline, giữ giọng nhất quán, WAV thật và phụ đề sạch."
+      }
+    ],
+    "rule": "Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-anime-studio/SKILL.md lập storyboard và continuity; tạo từng drawing hoặc render frame thực bằng công cụ có sẵn, không chỉ zoom/pan ảnh. Phân biệt drawing FPS và output FPS. Dựng chuỗi frame cùng timeline WAV/SRT, kiểm FFprobe và số drawing độc lập. Không số cảnh, huy hiệu hay progress; không giả lập anime, 3D, âm thanh hoặc dữ liệu. Không mất phí.",
+    "deliverable": "Storyboard, manifest frame, MP4 thật có tiếng nếu đủ công cụ, kết quả FFprobe và những phần chưa kiểm chứng. Nếu chỉ có TXT, giao kế hoạch và báo rõ giới hạn."
   }
 ];
 if(typeof module==="object"&&module.exports)module.exports=BHH_PROMPT_DATA;

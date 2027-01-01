@@ -1,0 +1,15 @@
+{
+  "fps": 30,
+  "size": [720,1280],
+  "require_audio": true,
+  "audio": "voice.wav",
+  "subtitles": "subtitles.srt",
+  "shots": [
+    {"id":"scene-one","drawing_fps":12,"frames":[
+      {"file":"frames/scene-one/0001.png","exposure":6},
+      {"file":"frames/scene-one/0002.png","exposure":6},
+      {"file":"frames/scene-one/0003.png","exposure":6},
+      {"file":"frames/scene-one/0004.png","exposure":6}
+    ]}
+  ]
+}
