@@ -1,12 +1,12 @@
-BHH ANIME STUDIO · GEMINI
+BHH ANIME STUDIO v0.2.0 · GEMINI
 
-Tạo chat mới, đính kèm TXT này, yêu cầu Gemini thiết lập quy trình anime cho cuộc trò chuyện. TXT chỉ là hướng dẫn; không nói đã chạy renderer khi chưa có ZIP và công cụ thực. Sau đó gửi chủ đề hoặc kịch bản.
+Tạo chat mới, đính kèm TXT rồi yêu cầu thiết lập quy trình. TXT chỉ chứa hướng dẫn; cần ZIP và asset thật để chạy.
 
 ---
 name: bhh-anime-studio
 description: Lập phim hoạt hình kiểu anime nguyên bản, tạo storyboard, nhân vật nhất quán, bộ key pose và in-between, ghép chuỗi khung hình thực tế thành MP4 24/25/30/60fps có thoại và phụ đề. Dùng cho phim ngắn nhiều cảnh; không giả lập chuyển động hoặc mô hình 3D.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   author: BHH Labs
 ---
 # BHH Anime Studio
@@ -15,10 +15,13 @@ Một quy trình làm phim dựa trên khung hình đã vẽ, không phải bộ
 
 1. Chốt chủ đề, tỷ lệ, thời lượng, phong cách gốc, nhân vật, bối cảnh. Lập continuity sheet, shot list và đường hành động; đọc [quy trình sản xuất](references/production.md).
 2. Tạo hoặc dùng asset hợp lệ. Render từng frame/pose bằng công cụ ảnh, animation hoặc 3D thực tế nếu có. Giữ tỷ lệ, màu, trang phục, ánh sáng, hướng nhìn, trục chuyển động và pivot. Chỉ tạo frame mới từ key pose khi có công cụ thực; không tự gọi tween ảnh tĩnh là anime hoàn chỉnh.
-3. Chuẩn bị lời thoại và giọng thật bằng [BHH Voice Studio](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-voice-studio/SKILL.md) hoặc engine offline phù hợp. Ưu tiên VieNeu-TTS; kiểm âm thanh, thoại đúng tiếng, căn từng cue từ WAV. Không clone giọng, không dùng API trả phí hoặc nhạc không có quyền.
-4. Chuẩn bị manifest theo [README](README.md), ví dụ [assets/project.example.json](assets/project.example.json); full-frame ảnh tổng hợp hoàn chỉnh, đồng tỷ lệ, các exposure cho từng drawing. Kiểm bằng `python scripts/anime_frames.py project.json --validate`. Nếu chỉ có sprite/lớp ảnh, dùng [BHH Hoạt Hình 2D/2.5D Việt](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md) để composite trước; nếu muốn ảnh nguồn nguyên bản dùng [BHH Image Creator](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md) tùy chọn.
-5. Dựng `python scripts/anime_frames.py project.json --out clip.mp4`; video có FPS thực đã kiểm bằng FFprobe. Phân biệt drawing FPS và output FPS. Nếu video 60 fps chứa hình giữ lâu, không khẳng định có 60 tranh mới mỗi giây.
-6. Xem đầu/giữa/cuối, kiểm hình và chuyển động thực, kiểm âm thanh/subtitle, không số cảnh, huy hiệu, thanh tiến trình; chỉ tiêu đề đầu 2–3 giây nếu yêu cầu. Không tự tạo nhạc. Báo giới hạn; nếu thiếu tranh khung hình hoặc TTS, không giao tệp giả như phim hoàn chỉnh.
+3. Khi cần chuyển động cơ thể và miệng theo thoại, đọc [rig chuyển động](references/rig-motion.md), dùng ảnh bộ phận thật, keyframe/pivot cha-con, 3 trạng thái miệng theo WAV hoặc mốc khẩu hình đã có. Chạy `python scripts/anime_motion.py rig.json --out rig-build` để tạo frame và manifest. Không gọi amplitude mouth là lip-sync âm vị.
+4. Chuẩn bị lời thoại và giọng thật bằng [BHH Voice Studio](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-voice-studio/SKILL.md) hoặc engine offline phù hợp. Ưu tiên VieNeu-TTS; kiểm âm thanh, thoại đúng tiếng, căn từng cue từ WAV. Không clone giọng, không dùng API trả phí hoặc nhạc không có quyền.
+5. Chuẩn bị manifest theo [README](README.md), ví dụ [assets/project.example.json](assets/project.example.json); full-frame ảnh tổng hợp hoàn chỉnh, đồng tỷ lệ, các exposure cho từng drawing. Kiểm bằng `python scripts/anime_frames.py project.json --validate`. Nếu chỉ có sprite/lớp ảnh, dùng [BHH Hoạt Hình 2D/2.5D Việt](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-hoat-hinh-2d-viet/SKILL.md) để composite trước; nếu muốn ảnh nguồn nguyên bản dùng [BHH Image Creator](https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-image-creator/SKILL.md) tùy chọn.
+6. Dựng `python scripts/anime_frames.py project.json --out clip.mp4`; video có FPS thực đã kiểm bằng FFprobe. Phân biệt drawing FPS và output FPS. Nếu video 60 fps chứa hình giữ lâu, không khẳng định có 60 tranh mới mỗi giây.
+7. Xem đầu/giữa/cuối, kiểm hình và chuyển động thực, kiểm âm thanh/subtitle, không số cảnh, huy hiệu, thanh tiến trình; chỉ tiêu đề đầu 2–3 giây nếu yêu cầu. Không tự tạo nhạc. Báo giới hạn; nếu thiếu tranh khung hình hoặc TTS, không giao tệp giả như phim hoàn chỉnh.
+
+Mẫu yêu cầu có thể sao chép từ [prompt chung](assets/PROMPT.txt) hoặc [prompt ngang 16:9](assets/PROMPT-NGANG.txt).
 
 
 # Quy trình anime nguyên bản
@@ -40,5 +43,38 @@ Một quy trình làm phim dựa trên khung hình đã vẽ, không phải bộ
 ## 4. Nghiệm thu
 Bằng chứng: số drawing độc lập, số changes, thời lượng, FPS, độ phân giải, audio stream. Xem đủ các shot và kiểm chuyển động, so sánh với character bible, nghe âm thanh, đọc phụ đề. Báo rõ nguồn hình, model giọng, frame giữ lại, hạn chế. Chỉ dùng tài sản gốc/hợp pháp, không tự tải nhạc hoặc sao chép nhân vật/franchise.
 
+Khi có bộ phận tách lớp, áp dụng [rig chuyển động cơ thể và miệng](rig-motion.md): keyframe cha/con, pose mouth 3 trạng thái, xác định lượt nói. Không thay chuyển động hình thể bằng pan.
 
-PROMPT: Dùng BHH Anime Studio dựng phim anime nguyên bản chủ đề [CHỦ ĐỀ], 9:16, 45–60 giây, 30fps. Tạo kịch bản và storyboard, khóa character bible, tạo key pose và khung trung gian bằng công cụ thực tế. Chuẩn bị chuỗi frame, ưu tiên VieNeu-TTS tạo WAV thật, căn phụ đề. Xuất MP4 có tiếng nếu chạy được, kiểm FFprobe và số drawing độc lập. Không số cảnh, không huy hiệu, không mất phí, không giả lập. Nếu chỉ có TXT, giao kế hoạch và báo rõ giới hạn.
+
+# Rig chuyển động cơ thể và miệng (v0.2.0)
+
+Tách bộ phận PNG/WebP alpha thật: đầu, cổ, thân, tóc, tay trên/tay dưới, bàn tay, chân trên/chân dưới, bàn chân. Miệng là lớp riêng 3 trạng thái cùng kích thước: closed, mid, open. Vẽ khuôn mặt nền không có miệng chồng. Giữ cùng nhân vật, tỷ lệ và ánh sáng. Đừng cắt tay/chân từ một ảnh nếu phần che khuất không đủ; tạo lại asset gốc.
+
+## Rig JSON
+[assets/rig.example.json](../assets/rig.example.json) là ví dụ schema, cần cung cấp ảnh và WAV thật trước khi chạy.
+- size: kích thước video. fps: 24/25/30/60; drawing_fps: số khung composite / giây (nên 12–24).
+- seconds phải chia hết theo drawing FPS. background là ảnh hoàn chỉnh đúng tỷ lệ.
+- parts: mỗi bộ phận có id, parent (bộ phận cha), anchor [x,y] tính từ pivot cha, pivot [x,y] trên ảnh bộ phận. Part gốc có anchor theo tọa độ màn hình. Độ sâu z nhỏ vẽ trước.
+- keyframes theo giây tăng dần: t, x/y dịch tương đối từ anchor, angle (độ, chiều kim đồng hồ trong hệ tọa độ ảnh), scale, ease linear/smooth. Giá trị chưa đổi được giữ, nội suy giữa 2 keyframe. Cha xoay thì con đi theo. Tạo động tác đi, vẫy tay, quay đầu, cúi người bằng keyframe riêng từng khớp. Đây là rig cứng 2D, không skin weights, IK hay mô phỏng tóc tự động.
+- mouth: mode audio chọn closed/mid/open từ RMS WAV theo từng drawing. WAV PCM16 mono/stereo 8–48 kHz, thời lượng khớp. speaker_windows khoanh đoạn thực sự nói để nhân vật khác không mở miệng. Nếu hơn một mouth audio, bắt buộc có speaker_windows cho từng nhân vật. Dùng đoạn WAV tiếng nói riêng, không trộn nhạc/tiếng ồn trước bước này.
+- mouth: mode cues cho phép dùng các trạng thái hình miệng bất kỳ đã cung cấp từ mốc khẩu hình thật (start,end,state); ngoài mốc dùng closed. Script không tự nhận dạng âm vị. RMS không phải kiểm chứng lip-sync âm vị, chỉ nhép theo âm lượng.
+
+## Chạy
+```sh
+python scripts/anime_motion.py rig.json --validate
+python scripts/anime_motion.py rig.json --out rig-build
+python scripts/anime_frames.py rig-build/project.json --out anime.mp4
+```
+Rig xuất PNG full-frame và manifest; copy audio/SRT để ghép. Bước cuối kiểm FPS/codec/audio bằng FFprobe. Nếu thoại dài hơn thời lượng, chỉnh timeline trước. Kiểm thân/tay/chân không rời khớp và mouth đúng lượt; thêm pose nguyên bản cho chuyển động phức tạp. Với phim anime frame-by-frame thật, vẫn có thể dùng chuỗi drawing riêng thay cho rig.
+
+## Nghiệm thu kỹ thuật
+Linux: 17/17 test gồm 9 test renderer + 8 rig tests. Test tích hợp đã tạo 12 drawing và MP4 30fps có audio từ fixture hình học/âm thanh (không phải anime hoặc TTS). Kiểm riêng bằng WAV VieNeu Turbo đã tạo lần trước: 4 giây, 48 drawing, 120 output frames, H.264 có audio; hai mouth đều đổi 10 lần và không mở ngoài lượt được gán. Không có demo anime art mới, chưa nghiệm thu lip-sync âm vị hoặc chất lượng phim bằng người xem.
+
+Kiểm thử riêng màn hình ngang: 1280×720 30fps và 1920×1080 60fps có audio fixture, không phải demo anime. [Rig ngang](../assets/rig-landscape.example.json).
+
+
+PROMPT CHUẨN
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-anime-studio/SKILL.md dựng phim hoạt hình anime chủ đề [ĐIỀN CHỦ ĐỀ]. Duy trì nhân vật và bối cảnh nhất quán, tạo timeline nối tiếp. Tách cơ thể thành đầu, thân, tay, chân, tóc và các lớp miệng; đặt khớp và pivot, tạo keyframe cho quay đầu, cử động tay chân, biểu cảm và hành động phù hợp, không chỉ zoom hay trượt cả ảnh. Dùng VieNeu-TTS Turbo ưu tiên để tạo thoại tiếng Việt thật; làm khẩu hình bằng các sprite closed/mid/open theo WAV và lượt nói, hoặc mốc viseme thật nếu có. Căn phụ đề, xuất MP4 có tiếng theo tỷ lệ chọn: dọc 9:16 (720×1280/1080×1920) hoặc ngang 16:9 (1280×720/1920×1080), 24/30/60fps; kiểm FFprobe, các khung đầu/giữa/cuối, số drawing, chuyển động và âm thanh. Không đánh số cảnh, không huy hiệu, không thanh tiến trình. Không mất phí, không clone giọng, không tự tải nhạc bản quyền, không giả lập kết quả. Nếu thiếu asset/công cụ, báo đúng phần chưa chạy.
+
+PROMPT NGANG
+Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-anime-studio/SKILL.md dựng phim anime chủ đề [CHỦ ĐỀ] màn hình ngang 16:9, 1920×1080, 30fps (hoặc 1280×720/60fps tùy yêu cầu). Tạo storyboard, bố cục rộng, nhân vật nhất quán, tách cơ thể và mouth poses, bố trí pivot cha-con và keyframe cử động tay/chân/đầu. Ưu tiên VieNeu-TTS tạo thoại WAV thật, miệng theo WAV và đúng lượt nói, căn SRT. Giữ trọng tâm trong khung ngang, không kéo giãn hay cắt từ bản dọc. Xuất MP4 có tiếng nếu chạy được, kiểm FFprobe xác nhận tỷ lệ 16:9, FPS và audio; xem đầu/giữa/cuối. Không số cảnh, huy hiệu, không mất phí, không giả lập kết quả.

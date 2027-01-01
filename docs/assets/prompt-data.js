@@ -964,8 +964,8 @@ const BHH_PROMPT_DATA = [
     "name": "BHH Anime Studio",
     "category": "Creative / Sáng tạo",
     "description": {
-      "en": "Original anime film workflow, drawing sequences, audio, subtitles and MP4 up to 60fps",
-      "vi": "Dựng phim anime nguyên bản từ chuỗi khung vẽ, âm thanh và phụ đề, xuất MP4 đến 60fps"
+      "vi": "Anime nguyên bản, rig cơ thể và miệng theo WAV, MP4 đến 60fps",
+      "en": "Original anime, body rig and WAV-driven mouth poses, MP4 up to 60fps"
     },
     "fields": [
       {
@@ -981,23 +981,24 @@ const BHH_PROMPT_DATA = [
           "9:16, 45–60 giây, 24fps",
           "9:16, 45–60 giây, 30fps",
           "9:16, 45–60 giây, 60fps",
-          "16:9, 60–90 giây, 24fps",
-          "16:9, 60–90 giây, 60fps"
+          "16:9, 1280×720, 24fps",
+          "16:9, 1920×1080, 30fps",
+          "16:9, 1920×1080, 60fps"
         ]
       },
       {
         "vi": "Nhân vật, art và chuyển động",
         "en": "Characters, art and animation",
-        "example": "Anime nguyên bản, khóa character bible, chuyển động biểu cảm, tóc, tay/chân, tạo key pose và in-between thật."
+        "example": "Anime nguyên bản, khóa thiết kế. Tách đầu, thân, tay, chân, tóc và miệng; đặt pivot, keyframe cơ thể và pose đóng/mở miệng theo lượt nói."
       },
       {
         "vi": "Giọng và phụ đề",
         "en": "Voice and captions",
-        "example": "Ưu tiên VieNeu-TTS Turbo offline, giữ giọng nhất quán, WAV thật và phụ đề sạch."
+        "example": "Ưu tiên VieNeu-TTS Turbo offline, WAV thật; dùng mouth closed/mid/open theo biên độ WAV hoặc cues khẩu hình thật. Giữ giọng nhất quán, phụ đề sạch."
       }
     ],
-    "rule": "Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-anime-studio/SKILL.md lập storyboard và continuity; tạo từng drawing hoặc render frame thực bằng công cụ có sẵn, không chỉ zoom/pan ảnh. Phân biệt drawing FPS và output FPS. Dựng chuỗi frame cùng timeline WAV/SRT, kiểm FFprobe và số drawing độc lập. Không số cảnh, huy hiệu hay progress; không giả lập anime, 3D, âm thanh hoặc dữ liệu. Không mất phí.",
-    "deliverable": "Storyboard, manifest frame, MP4 thật có tiếng nếu đủ công cụ, kết quả FFprobe và những phần chưa kiểm chứng. Nếu chỉ có TXT, giao kế hoạch và báo rõ giới hạn."
+    "rule": "Dùng https://github.com/BHHLabs/bhh-skills/blob/main/skills/bhh-anime-studio/SKILL.md lập storyboard, tạo frame/rig thực. Tách bộ phận, đặt pivot và keyframe cha-con; tạo cử động tay chân, quay đầu, miệng theo WAV và lượt nói. Dùng anime_motion.py dựng chuỗi khung từ asset thật, anime_frames.py xuất MP4 có tiếng, kiểm FFprobe. Phân biệt drawing FPS và output FPS; không gọi amplitude mouth là lip-sync âm vị. Không chỉ zoom/pan ảnh. Không số cảnh, huy hiệu, progress; không mất phí, không giả lập.",
+    "deliverable": "Storyboard, rig/timeline và frame thật, WAV/SRT, MP4 có tiếng nếu đủ công cụ, kiểm FFprobe và lượt miệng; ghi rõ phần chưa chạy."
   }
 ];
 if(typeof module==="object"&&module.exports)module.exports=BHH_PROMPT_DATA;

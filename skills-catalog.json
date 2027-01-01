@@ -325,11 +325,11 @@
     {
       "id": "bhh-anime-studio",
       "name": "BHH Anime Studio",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "Creative / Sáng tạo",
       "description": {
-        "en": "Original anime film workflow, drawing sequences, audio, subtitles and MP4 up to 60fps",
-        "vi": "Dựng phim anime nguyên bản từ chuỗi khung vẽ, âm thanh và phụ đề, xuất MP4 đến 60fps"
+        "vi": "Anime nguyên bản, rig cơ thể và miệng theo WAV, MP4 đến 60fps",
+        "en": "Original anime, body rig and WAV-driven mouth poses, MP4 up to 60fps"
       },
       "entrypoint": "skills/bhh-anime-studio/SKILL.md"
     }

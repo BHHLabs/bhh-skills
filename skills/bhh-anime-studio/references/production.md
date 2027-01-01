@@ -16,3 +16,5 @@
 
 ## 4. Nghiệm thu
 Bằng chứng: số drawing độc lập, số changes, thời lượng, FPS, độ phân giải, audio stream. Xem đủ các shot và kiểm chuyển động, so sánh với character bible, nghe âm thanh, đọc phụ đề. Báo rõ nguồn hình, model giọng, frame giữ lại, hạn chế. Chỉ dùng tài sản gốc/hợp pháp, không tự tải nhạc hoặc sao chép nhân vật/franchise.
+
+Khi có bộ phận tách lớp, áp dụng [rig chuyển động cơ thể và miệng](rig-motion.md): keyframe cha/con, pose mouth 3 trạng thái, xác định lượt nói. Không thay chuyển động hình thể bằng pan.

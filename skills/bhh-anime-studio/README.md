@@ -1,4 +1,4 @@
-# BHH Anime Studio v0.1.0
+# BHH Anime Studio v0.2.0
 
 Frame assembler offline cho phim ngắn 2D, 2.5D hoặc khung hình từ phần mềm 3D. Đây không phải mô hình sinh anime, không phải Blender và không tự vẽ in-between. Tách quy trình vẽ/hoạt họa khỏi xuất video. Chọn 24/25/30/60 FPS đầu ra; 4–60 drawing FPS. 9:16 hoặc 16:9. H.264/yuv420p, AAC nếu có âm thanh. Tự kiểm FFprobe.
 
@@ -19,3 +19,11 @@ Không API key. Chỉ tải thư viện/model khi được phép. Linux đã ki�
 
 ## Chất lượng
 Mẫu test hình học chỉ xác nhận thời lượng, số khung, audio mux, xử lý lỗi. Chưa có anime art demo mới ở bản này; không gọi fixture là anime. Sau khi có frame thật, chạy kiểm nghiệm continuity, tay/chân, biểu cảm và nghe thoại, rồi xuất MP4. Không yêu cầu video mô phỏng người thật hoặc bản nhạc/vật liệu chưa được phép.
+
+## Chuyển động cơ thể và khẩu hình
+
+Dùng [rig cơ thể](references/rig-motion.md) và [manifest mẫu](assets/rig.example.json) khi có bộ ảnh tách lớp. Rig tạo chuỗi frame từ pivot, keyframe cha/con, mouth poses theo WAV hoặc cue thật. [Prompt chuẩn](assets/PROMPT.txt). Nghiệm thu v0.2.0: 17/17 test kỹ thuật; WAV VieNeu đã có được dùng kiểm lượt miệng và mux thực. Chưa có anime art demo mới.
+
+## Màn hình ngang YouTube
+
+Dùng 16:9 với size [1280,720] hoặc [1920,1080], fps 24/25/30/60. Dùng nền ngang đúng tỷ lệ, đặt lại anchor và camera/bố cục; không kéo giãn bản dọc. [Rig mẫu ngang](assets/rig-landscape.example.json) · [Prompt ngang](assets/PROMPT-NGANG.txt).

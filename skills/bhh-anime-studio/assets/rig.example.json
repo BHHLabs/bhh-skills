@@ -1,0 +1,11 @@
+{
+  "size":[720,1280],"fps":30,"drawing_fps":12,"seconds":4,
+  "background":"art/background.png","audio":"voice.wav","subtitles":"subtitles.srt","require_audio":true,
+  "parts":[
+    {"id":"body","image":"art/body.png","anchor":[360,740],"pivot":[120,140],"z":1,"keyframes":[{"t":0,"angle":0},{"t":2,"y":-10,"angle":5,"ease":"smooth"},{"t":4,"y":0,"angle":0}]},
+    {"id":"head","parent":"body","image":"art/head.png","anchor":[0,-200],"pivot":[80,135],"z":4,"keyframes":[{"t":0,"angle":0},{"t":2,"angle":-7},{"t":4,"angle":0}]},
+    {"id":"upper-arm","parent":"body","image":"art/upper-arm.png","anchor":[100,-130],"pivot":[25,20],"z":2,"keyframes":[{"t":0,"angle":0},{"t":1,"angle":-60,"ease":"smooth"},{"t":3,"angle":-10}]},
+    {"id":"forearm","parent":"upper-arm","image":"art/forearm.png","anchor":[0,120],"pivot":[25,10],"z":3,"keyframes":[{"t":0,"angle":0},{"t":1,"angle":-45},{"t":3,"angle":0}]},
+    {"id":"mouth","parent":"head","anchor":[0,-25],"pivot":[25,14],"z":5,"mouth":{"mode":"audio","states":{"closed":"art/mouth-closed.png","mid":"art/mouth-mid.png","open":"art/mouth-open.png"},"speaker_windows":[{"start":0.3,"end":3.6}]}}
+  ]
+}
