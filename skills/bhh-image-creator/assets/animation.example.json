@@ -1,0 +1,8 @@
+{
+  "assets": [
+    {"id":"market","path":"source/market.webp","kind":"background","provenance":"original artwork"},
+    {"id":"actor_idle","path":"source/actor-idle.png","kind":"sprite","provenance":"original artwork"},
+    {"id":"actor_talk","path":"source/actor-talk.png","kind":"sprite","provenance":"original artwork"},
+    {"id":"basket","path":"source/basket.png","kind":"prop","provenance":"original artwork"}
+  ]
+}

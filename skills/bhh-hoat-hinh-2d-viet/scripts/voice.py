@@ -12,7 +12,7 @@ import tempfile
 import wave
 from pathlib import Path
 
-from render import load, validate, render
+from render import load, validate, render, copy_project_assets
 
 RATE = 48000
 DEFAULT_VOICE = "Thiện Minh"
@@ -113,13 +113,14 @@ def make_voice(project, out_dir, synth, fps=24, default=DEFAULT_VOICE):
         raise ValueError("Dự án không có lời thoại")
     if sum(len(s) for s in scripts)>300:
         raise ValueError("Tối đa 300 câu thoại mỗi clip")
-    result = copy.deepcopy(project)
+    result = copy.deepcopy(dict(project))
     out_dir.parent.mkdir(parents=True,exist_ok=True)
     total_frames=0
     line_count=0
     with tempfile.TemporaryDirectory(dir=out_dir.parent) as tmp:
         temp=Path(tmp)
         stage=temp/"result"; stage.mkdir()
+        copy_project_assets(project,stage)
         with wave.open(str(stage/"voice.wav"),"wb") as dest:
             dest.setnchannels(1); dest.setsampwidth(2); dest.setframerate(RATE)
             for scene, lines in zip(result["scenes"],scripts):

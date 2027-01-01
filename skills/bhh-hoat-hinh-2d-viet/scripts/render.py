@@ -2,21 +2,73 @@
 """Original BHH 2D renderer: deterministic vector-like Pillow scenes + FFmpeg."""
 import argparse, json, math, os, shutil, subprocess, tempfile
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 SCENES={"cho-noi","hem-sai-gon","san-que","tiem-tap-hoa","nha-tro"}
 ACTIONS={"idle","walk","wave","talk","surprise"}
 EXPRESSIONS={"vui","buon","ngac-nhien","thuong"}
 W,H=360,640
+class Project(dict):
+    """JSON mapping with trusted local source directory and decoded images as attributes."""
+
+def safe_asset(project,path):
+    root=getattr(project,"asset_root",None)
+    if root is None:raise ValueError("Cần đọc project từ JSON để xác định thư mục ảnh")
+    p=(root/path).resolve()
+    if not p.is_relative_to(root) or not p.is_file():raise ValueError("Ảnh ngoài thư mục dự án hoặc không tồn tại: "+path)
+    return p
+
+def validate_asset_path(path):
+    if not isinstance(path,str) or not path or len(path)>240 or ":" in path or chr(92) in path:
+        raise ValueError("Đường dẫn ảnh phải tương đối POSIX")
+    p=Path(path)
+    if p.is_absolute() or any(x in ("","..",".") for x in path.split("/")) or p.suffix.lower() not in (".png",".jpg",".jpeg",".webp"):
+        raise ValueError("Đường dẫn ảnh không hợp lệ")
+
+def open_assets(project):
+    images={};total_pixels=0;total_bytes=0
+    alpha_needed={a[k] for a in project.get("actors",{}).values() for k in ("sprite","talk_sprite") if k in a}
+    alpha_needed.update(l["asset"] for s in project["scenes"] for l in s.get("layers",[]) if l.get("role","behind")!="background")
+    for key,path in project.get("assets",{}).items():
+        p=safe_asset(project,path)
+        n=p.stat().st_size;total_bytes+=n
+        if n>20*1024*1024 or total_bytes>80*1024*1024:raise ValueError("Ảnh vượt dung lượng giới hạn: "+key)
+        with Image.open(p) as im:
+            n=im.width*im.height;total_pixels+=n
+            if n>16_000_000 or total_pixels>40_000_000 or getattr(im,"n_frames",1)!=1:raise ValueError("Ảnh quá lớn hoặc nhiều khung: "+key)
+            im.load();img=im.convert("RGBA")
+        if key in alpha_needed and (img.getchannel("A").getextrema()[0]==255 or img.getchannel("A").getextrema()[1]==0):
+            raise ValueError("Sprite/đạo cụ cần alpha thật: "+key)
+        images[key]=img
+    project.asset_images=images
+
+def copy_project_assets(project,destination):
+    for path in set(project.get("assets",{}).values()):
+        src=safe_asset(project,path)
+        dst=Path(destination)/path
+        dst.parent.mkdir(parents=True,exist_ok=True)
+        if dst.exists():raise ValueError("Ảnh trùng đường dẫn đầu ra: "+path)
+        shutil.copyfile(src,dst)
+
 def validate(project):
     if not isinstance(project,dict) or not isinstance(project.get("scenes"),list) or not project["scenes"]:
         raise ValueError("Cần danh sách scenes không rỗng")
     if len(project["scenes"])>60: raise ValueError("Tối đa 60 cảnh")
     if not isinstance(project.get("title",""),str): raise ValueError("title phải là chuỗi")
     if project.get("visual_mode","2d") not in ("2d","2.5d"):raise ValueError("visual_mode chỉ nhận 2d hoặc 2.5d")
+    assets=project.get("assets",{})
+    if not isinstance(assets,dict) or len(assets)>48:raise ValueError("Tối đa 48 ảnh/dự án")
+    for k,path in assets.items():
+        if not isinstance(k,str) or not k or len(k)>80:raise ValueError("ID ảnh không hợp lệ")
+        validate_asset_path(path)
     actors=project.get("actors",{})
     if not isinstance(actors,dict): raise ValueError("actors phải là đối tượng")
     for k,v in actors.items():
         if not isinstance(k,str) or not isinstance(v,dict): raise ValueError("Nhân vật không hợp lệ")
+        for key in ("sprite","talk_sprite"):
+            if key in v and (not isinstance(v[key],str) or v[key] not in assets):raise ValueError("Sprite chưa khai báo")
+        if "talk_sprite" in v and "sprite" not in v:raise ValueError("talk_sprite cần sprite chính")
+        sh=v.get("sprite_height",180)
+        if isinstance(sh,bool) or not isinstance(sh,(int,float)) or not math.isfinite(sh) or not 60<=sh<=350:raise ValueError("sprite_height ngoài phạm vi")
         for field in ("shirt","hair","skin"):
             if field in v:
                 from PIL import ImageColor
@@ -27,7 +79,15 @@ def validate(project):
         duration=s.get("seconds")
         if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or not .5<=duration<=60:
             raise ValueError("seconds phải từ 0.5 đến 60")
-        if s.get("setting") not in SCENES: raise ValueError("Bối cảnh không hỗ trợ")
+        if s.get("setting") not in SCENES and not (s.get("setting")=="custom" and "background_asset" in s): raise ValueError("Bối cảnh không hỗ trợ")
+        if "background_asset" in s and (not isinstance(s["background_asset"],str) or s["background_asset"] not in assets):raise ValueError("Ảnh nền chưa khai báo")
+        layers=s.get("layers",[])
+        if not isinstance(layers,list) or len(layers)>20:raise ValueError("Tối đa 20 lớp ảnh/cảnh")
+        for l in layers:
+            if not isinstance(l,dict) or not isinstance(l.get("asset"),str) or l["asset"] not in assets or l.get("role","behind") not in ("behind","front","background"):raise ValueError("Lớp ảnh không hợp lệ")
+            for k,lo,hi,default in (("x",-180,540,180),("y",-320,960,440),("target_x",-180,540,l.get("x",180)),("height",1,640,100),("depth",-1,1,0),("opacity",0,1,1)):
+                v=l.get(k,default)
+                if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or not lo<=v<=hi:raise ValueError("Thông số lớp ảnh ngoài phạm vi: "+k)
         if s.get("visual_mode",project.get("visual_mode","2d")) not in ("2d","2.5d"):raise ValueError("visual_mode của cảnh không hợp lệ")
         camera=s.get("camera",{})
         if not isinstance(camera,dict) or set(camera)-{"pan_start","pan_end","zoom_start","zoom_end","foreground"}:raise ValueError("Camera 2.5D không hợp lệ")
@@ -195,7 +255,78 @@ def foreground(im,pan):
             d.ellipse((px-18,405+j*9,px+18,463+j*12),fill=(29,69,59,110))
     im.paste(overlay,(0,0),overlay)
 
-def frame(project,s,t,font_path):
+def asset_scene(project,s):
+    return bool(s.get("background_asset") or s.get("layers") or any(project["actors"][a["id"]].get("sprite") for a in s.get("cast",[])))
+
+def art_frame(project,s,t,font_path,size):
+    # Artwork renders at the requested native output size, not a 360px upscale.
+    images=getattr(project,"asset_images",None)
+    if images is None:raise ValueError("Chưa đọc ảnh: dùng load(project.json)")
+    width,height=size; factor=width/W; depth=s.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
+    pan,zoom=camera_state(s,t) if depth else (0,1)
+    if s.get("background_asset"):
+        src=images[s["background_asset"]]
+        overscan=1.12*zoom if depth else 1
+        bw,bh=round(width*overscan),round(height*overscan)
+        big=ImageOps.fit(src,(bw,bh),Image.Resampling.LANCZOS)
+        x=max(0,min(bw-width,round((bw-width)/2+pan*.25*factor)))
+        y=(bh-height)//2
+        canvas=big.crop((x,y,x+width,y+height)).convert("RGBA")
+    else:
+        canvas=background(s,t,lambda n:font(font_path,n)).resize(size,Image.Resampling.LANCZOS).convert("RGBA")
+    def paste_img(img,x,y,h,opacity=1):
+        h=max(1,round(h*factor));w=max(1,round(img.width*h/img.height))
+        part=img.resize((w,h),Image.Resampling.LANCZOS)
+        if opacity<1:part.putalpha(part.getchannel("A").point(lambda v:round(v*opacity)))
+        canvas.alpha_composite(part,(round(x*factor-w/2),round(y*factor-h)))
+    def layer(l):
+        q=max(0,min(1,t/s["seconds"]));z=l.get("depth",0)
+        x=l.get("x",180)+(l.get("target_x",l.get("x",180))-l.get("x",180))*q
+        if depth:x=180+(x-180)*zoom-pan*(.65+.35*z)
+        paste_img(images[l["asset"]],x,l.get("y",440),l.get("height",100)*zoom*(1+.22*z if depth else 1),l.get("opacity",1))
+    for l in sorted(s.get("layers",[]),key=lambda v:v.get("depth",0)):
+        if l.get("role","behind")!="front":layer(l)
+    order=sorted(s.get("cast",[]),key=lambda a:(a.get("depth",0),a.get("scale",1)))
+    for a in order:
+        style=project["actors"][a["id"]];z=a.get("depth",0);q=max(0,min(1,t/s["seconds"]))
+        speaking=any(m["id"]==a["id"] and m["start"]<=t<m["end"] for m in s.get("speech",[])) if "speech" in s else a.get("action")=="talk"
+        if style.get("sprite"):
+            x=a.get("x",180)
+            if a.get("action")=="walk":x+=(a.get("target_x",x)-x)*q
+            if depth:x=180+(x-180)*zoom-pan*(.65+.35*z)
+            h=style.get("sprite_height",180)*a.get("scale",1)*zoom*(1+.22*z if depth else 1)
+            img=images[style.get("talk_sprite",style["sprite"]) if speaking and int(t*9)%2==0 else style["sprite"]]
+            # Feet anchor; preserve aspect ratio and keep the sprite inside frame.
+            h=min(h,355);margin=min(170,h*img.width/img.height/2);x=max(margin,min(W-margin,x))
+            ground=440+(z*22 if depth else 0)+math.sin(t*9)*(2 if a.get("action")=="walk" else .6)
+            paste_img(img,x,ground,h)
+        else:
+            layer_img=Image.new("RGBA",(W,H),(0,0,0,0));draw_actor(layer_img,a,style,t,s["seconds"],speaking)
+            canvas.alpha_composite(layer_img.resize(size,Image.Resampling.LANCZOS))
+    for l in sorted(s.get("layers",[]),key=lambda v:v.get("depth",0)):
+        if l.get("role","behind")=="front":layer(l)
+    ui=Image.new("RGBA",size,(0,0,0,0));d=ImageDraw.Draw(ui)
+    f=lambda n:font(font_path,max(1,round(n*factor)))
+    def rect(xy,fill):d.rounded_rectangle(tuple(round(v*factor) for v in xy),radius=round(8*factor),fill=fill)
+    def txt(x,y,text,n,fill):d.text((round(x*factor),round(y*factor)),text,font=f(n),fill=fill,anchor="mm")
+    title=project.get("title","BHH · Hoạt hình")
+    if d.textlength(title,font=f(15))>300*factor:title=title[:33]+"…"
+    rect((22,25,338,58),(16,39,40,210));txt(180,41,title,15,"#fff5d7")
+    cap=s.get("caption","")
+    if s.get("cues"):cap=next((c["text"] for c in s["cues"] if c["start"]<=t<c["end"]),"")
+    if cap:
+        sizefont=17;lines=wrap(d,cap,f(sizefont),286*factor)
+        if len(lines)>4:sizefont=14;lines=wrap(d,cap,f(sizefont),286*factor)
+        if len(lines)>4:raise ValueError("Phụ đề vượt vùng an toàn")
+        top=560-len(lines)*22
+        rect((24,top-8,336,top+len(lines)*22+8),(16,39,40,220))
+        for i,l in enumerate(lines):txt(180,top+i*22+11,l,sizefont,"#fff5d7")
+    txt(180,606,"BHH LABS  •  HOẠT HÌNH",10,"#fff3de")
+    canvas.alpha_composite(ui)
+    return canvas.convert("RGB")
+
+def frame(project,s,t,font_path,size=None):
+    if asset_scene(project,s):return art_frame(project,s,t,font_path,size or (W,H))
     f=lambda n:font(font_path,n)
     im=background(s,t,f)
     depth_mode=s.get("visual_mode",project.get("visual_mode","2d"))=="2.5d"
@@ -232,7 +363,12 @@ def frame(project,s,t,font_path):
         for i,l in enumerate(lines):label(d,(180,top+i*21+10),l,cf,"#fff4df")
     label(d,(180,565),"BHH LABS  •  HOẠT HÌNH 2D",f(10),"#536b65")
     return im
-def load(p):return validate(json.loads(Path(p).read_text(encoding="utf-8")))
+def load(p):
+    path=Path(p).resolve();data=json.loads(path.read_text(encoding="utf-8"))
+    validate(data)
+    project=Project(data);project.asset_root=path.parent
+    if project.get("assets"):open_assets(project)
+    return project
 def ffprobe(p):
     return json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(p)],text=True))
 def render(project,out,font_path,width=720,height=1280,fps=24,audio=None):
@@ -257,7 +393,8 @@ def render(project,out,font_path,width=720,height=1280,fps=24,audio=None):
         try:
             for s in project["scenes"]:
                 for n in range(round(s["seconds"]*fps)):
-                    im=frame(project,s,n/fps,font_path).resize((width,height),Image.Resampling.LANCZOS)
+                    im=frame(project,s,n/fps,font_path,(width,height))
+                    if im.size!=(width,height):im=im.resize((width,height),Image.Resampling.LANCZOS)
                     p.stdin.write(im.tobytes())
             p.stdin.close();err=p.stderr.read();code=p.wait()
             if code:raise RuntimeError(err.decode(errors="replace"))
@@ -283,7 +420,7 @@ def main():
             if t<s["seconds"]:
                 path=Path(a.out);path.parent.mkdir(parents=True,exist_ok=True)
                 if path.exists():raise FileExistsError(path)
-                frame(project,s,t,a.font).resize((720,1280),Image.Resampling.LANCZOS).save(path);print(path);return
+                frame(project,s,t,a.font,(720,1280)).resize((720,1280),Image.Resampling.LANCZOS).save(path);print(path);return
             t-=s["seconds"]
         p.error("Mốc vượt thời lượng")
     print(json.dumps(render(project,a.out,a.font,a.width,a.width*16//9,a.fps,a.audio),ensure_ascii=False))

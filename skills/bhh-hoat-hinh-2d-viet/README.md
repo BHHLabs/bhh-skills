@@ -1,4 +1,4 @@
-# BHH Hoạt Hình 2D/2.5D Việt v0.3.0
+# BHH Hoạt Hình 2D/2.5D Việt v0.4.0
 
 Dựng clip hoạt hình 2D hoặc 2.5D dọc bằng Python/Pillow/FFmpeg, có 5 bối cảnh mẫu đời sống Việt Nam, nhân vật nhất quán, chuyển động, phụ đề theo mốc và tùy chọn tạo giọng Việt offline bằng VieNeu-TTS Turbo/Nano hoặc KorvaTTS, hoặc nhập tệp giọng đọc đã được phép. Không cần API trả phí.
 
@@ -72,6 +72,16 @@ python scripts/voice.py assets/mau-25d.json --engine vieneu-nano --out-dir demo2
 
 Thêm `"visual_mode":"2.5d"` vào dự án hoặc từng cảnh; điều chỉnh `camera` (pan/zoom) và `depth` cho nhân vật. Chế độ cũ vẫn mặc định 2D. 2.5D là mô phỏng độ sâu bằng các lớp đồ họa 2D (không phải mô hình 3D). Xem [timeline](references/timeline.md).
 
+## Dựng bằng hình minh họa
+
+Có sẵn bộ tranh chợ nổi nguyên bản từ công cụ tạo ảnh: nền, Nam và Mai với trạng thái idle/talk. Hỗ trợ ảnh do người dùng cung cấp hoặc asset của BHH Image Creator, PNG/JPEG/WebP, nền và lớp đạo cụ, ghép tại độ phân giải đầu ra. Không tự động gọi dịch vụ tạo ảnh. Đọc [quy trình hình ảnh](references/art.md).
+
+```bash
+python scripts/render.py assets/mau-art.json --validate
+python scripts/render.py assets/mau-art.json --preview 1 --out art.png
+python scripts/voice.py assets/mau-art.json --engine vieneu-nano --out-dir art-build --render --width 720
+```
+
 ## Kiểm thử
 
 `python -m unittest discover -s tests -v` (chạy từ thư mục skill). Trên Linux, 13 ca kiểm thử đạt, render mẫu MP4 9 giây 720×1280 / 24 FPS, 216 khung H.264. Ghép audio đã thử bằng WAV im lặng, từ chối audio lệch thời lượng và ghi đè. Chưa thử cài trên Windows/macOS. Bản 0.2.0: 21 ca kiểm thử skill đạt (8 ca TTS dùng tín hiệu fixture đo timing). Đã chạy thật VieNeu-TTS 3.9.2 v3 Turbo ONNX INT8 ngoại tuyến với preset Thiện Minh và Trúc Ly; 2 lời thoại tạo WAV mono 48 kHz, xuất MP4 H.264/AAC 360×640, 24 FPS, 100 khung, 4,167 giây. FFprobe xác nhận thời lượng khớp và âm thanh không im lặng. Chưa nghiệm thu nghe chủ quan hoặc căn từng từ.
@@ -81,3 +91,5 @@ Thêm `"visual_mode":"2.5d"` vào dự án hoặc từng cảnh; điều chỉnh
 ## Ghi công
 
 Tham khảo [Hoạt hình 2D Việt của Lương Việt Hoàng](https://github.com/lvhoang90/hoat-hinh-2d-viet) (MIT). BHH viết renderer độc lập; không đóng gói mã, hình, nhạc, phông hoặc mô hình giọng của dự án tham khảo. Xem [ghi công](references/credit.md).
+
+**Bản 0.4.0:** đã dựng MP4 thật từ bộ tranh nền/nhân vật idle/talk, Nano offline, 720×1280, 24 FPS, 144 khung, 6 giây, H.264/AAC 48 kHz. Kiểm tra preflight alpha, đường dẫn, file tài nguyên và preview. Chưa phải rig hay lip-sync âm vị.

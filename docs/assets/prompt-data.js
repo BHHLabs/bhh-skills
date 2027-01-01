@@ -424,27 +424,27 @@ const BHH_PROMPT_DATA = [
     "name": "BHH Image Creator",
     "category": "Creative / Sáng tạo",
     "description": {
-      "en": "Image production and sprite export",
-      "vi": "Tạo ảnh và xuất tài nguyên sprite"
+      "en": "Image creation, all-genre game art and animation asset packs",
+      "vi": "Vẽ ảnh, game đa thể loại và bộ tài nguyên hoạt hình"
     },
     "fields": [
       {
         "vi": "Ảnh hoặc sprite cần tạo",
         "en": "Image or sprite goal",
-        "example": "6×6 sprite sheet nhân vật chibi nguyên bản."
+        "example": "Bộ nhân vật, bản đồ và HUD cho game RPG top-down nguyên bản."
       },
       {
         "vi": "Phong cách, bố cục và nội dung",
         "en": "Style, composition and content",
-        "example": "35 mảnh, ô cuối trống; đầu/thân/chân tách rời."
+        "example": "Pixel art 32 px, góc nhìn trên xuống, thiết kế nhất quán; hoặc tranh nền/nhân vật hoạt hình."
       },
       {
         "vi": "Định dạng và kiểm tra",
         "en": "Output and QA",
-        "example": "PNG alpha, 3204×3204, ô 534×534; không chồng mảnh."
+        "example": "PNG/WebP alpha, kích thước và pivot theo engine; kiểm tra riêng từng asset."
       }
     ],
-    "rule": "Tạo hoặc chỉnh ảnh theo yêu cầu nếu có công cụ, bảo toàn bố cục và quyền; kiểm kích thước/alpha, phân biệt prompt và file thật. Với bộ asset game modular, animation hoặc tileset, dùng Game Asset Studio nếu có.",
+    "rule": "Tạo hoặc chỉnh ảnh theo yêu cầu nếu có công cụ, bảo toàn bố cục và quyền; kiểm kích thước/alpha, phân biệt prompt và file thật. Chọn theo thể loại, góc nhìn, engine và định dạng, không mặc định game nào; dùng Game Asset Studio cho bộ lớn. Với hoạt hình, xuất manifest nền/sprite/đạo cụ.",
     "deliverable": "Ảnh/sprite thật nếu có công cụ, cấu trúc file, thông số và kiểm ảnh."
   },
   {
@@ -909,7 +909,7 @@ const BHH_PROMPT_DATA = [
       {
         "vi": "Nhân vật và chuyển động",
         "en": "Characters and motion",
-        "example": "Nam áo cam, Mai áo xanh; 2.5D camera pan/zoom, lớp gần/xa; giữ ngoại hình."
+        "example": "Vẽ nền và sprite Nam/Mai bằng công cụ ảnh thật; 2.5D camera pan/zoom, giữ ngoại hình."
       },
       {
         "vi": "Giọng đọc và phụ đề",
@@ -922,7 +922,7 @@ const BHH_PROMPT_DATA = [
         "example": "MP4 H.264 720×1280, 24 FPS; kiểm FFprobe và xem nhiều khung."
       }
     ],
-    "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
+    "rule": "Viết timeline JSON, chọn 2D/2.5D, nhân vật, camera, bộ ảnh nền/sprite/đạo cụ và lời thoại. TTS offline bằng VieNeu Turbo/Nano hoặc Korva, chỉ tải model nếu được phép; kiểm tra WAV, mốc cue, khung, phụ đề và MP4 thật. Không clone giọng chưa được phép, không tự tải nhạc, không báo đã dựng nếu chỉ có kịch bản.",
     "deliverable": "Kịch bản/timeline, ảnh xem trước, MP4 thật nếu môi trường hỗ trợ, kết quả FFprobe và những phần chưa kiểm chứng."
   }
 ];

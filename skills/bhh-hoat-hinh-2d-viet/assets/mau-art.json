@@ -1,0 +1,92 @@
+{
+  "title": "CHỢ NỔI BUỔI SỚM",
+  "visual_mode": "2.5d",
+  "assets": {
+    "market": "art/cho-noi.webp",
+    "nam": "art/nam-idle.webp",
+    "mai": "art/mai-idle.webp",
+    "nam-talk": "art/nam-talk.webp",
+    "mai-talk": "art/mai-talk.webp"
+  },
+  "actors": {
+    "nam": {
+      "sprite": "nam",
+      "sprite_height": 230,
+      "talk_sprite": "nam-talk"
+    },
+    "mai": {
+      "sprite": "mai",
+      "sprite_height": 230,
+      "talk_sprite": "mai-talk"
+    }
+  },
+  "voices": {
+    "nam": "Minh Quân",
+    "mai": "Trúc Ly"
+  },
+  "scenes": [
+    {
+      "setting": "custom",
+      "background_asset": "market",
+      "seconds": 3,
+      "camera": {
+        "pan_start": -6,
+        "pan_end": 6,
+        "zoom_start": 1.02,
+        "zoom_end": 1.06
+      },
+      "dialogue": [
+        {
+          "speaker": "nam",
+          "text": "Chào buổi sáng, Mai!"
+        }
+      ],
+      "cast": [
+        {
+          "id": "nam",
+          "x": 96,
+          "target_x": 120,
+          "depth": 0.05,
+          "action": "walk"
+        },
+        {
+          "id": "mai",
+          "x": 255,
+          "depth": 0.1,
+          "action": "idle"
+        }
+      ]
+    },
+    {
+      "setting": "custom",
+      "background_asset": "market",
+      "seconds": 3,
+      "camera": {
+        "pan_start": 6,
+        "pan_end": -5,
+        "zoom_start": 1.06,
+        "zoom_end": 1.02
+      },
+      "dialogue": [
+        {
+          "speaker": "mai",
+          "text": "Anh Nam ơi, chợ nổi hôm nay vui quá!"
+        }
+      ],
+      "cast": [
+        {
+          "id": "nam",
+          "x": 120,
+          "depth": 0.05,
+          "action": "idle"
+        },
+        {
+          "id": "mai",
+          "x": 255,
+          "depth": 0.1,
+          "action": "idle"
+        }
+      ]
+    }
+  ]
+}

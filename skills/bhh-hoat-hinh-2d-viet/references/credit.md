@@ -10,3 +10,7 @@
 ## Nguồn bổ sung v0.3.0
 
 [VieNeu-TTS v3 Nano](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano) (Phạm Nguyễn Ngọc Bảo) và [KorvaTTS](https://github.com/dogenthq/KorvaTTS) (dogenthq) được sử dụng như phụ thuộc tùy chọn, không phân phối trọng số. KorvaTTS ghi công Supertonic, BlueTTS/BlueCodec và PhoAudiobook; xem giấy phép và NOTICE của dự án. BHH tự phát triển renderer 2D/2.5D và timeline.
+
+## Bộ tranh mẫu v0.4.0
+
+Nền chợ nổi, nhân vật Nam/Mai và trạng thái idle/talk là tranh minh họa nguyên bản được BHH chuẩn bị bằng công cụ tạo ảnh; không lấy hình của kho tham khảo hay IP game.
