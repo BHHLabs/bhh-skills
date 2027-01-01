@@ -7,3 +7,5 @@
 .animation-inline video{display:block;width:100%;aspect-ratio:9/16;max-height:270px;border-radius:8px;background:#102d2e;object-fit:contain}
 .animation-inline .demo-details-link{display:block;font-size:13px;margin-top:8px}
 @media(max-width:340px){.animation-inline .demo-media-grid{grid-template-columns:1fr}.animation-inline video{max-height:220px}}
+
+.animation-templates .animation-template{margin-top:14px}.animation-template h4{font-size:14px;margin:0 0 6px}.animation-template textarea{width:100%;resize:vertical;font:inherit;font-size:13px;line-height:1.5;padding:10px;min-height:120px;border-radius:8px;background:var(--panel,#8881);color:inherit;border:1px solid var(--line,#aaa5)}.animation-template button{margin-top:6px}.animation-templates p{font-size:13px;margin:8px 0}
